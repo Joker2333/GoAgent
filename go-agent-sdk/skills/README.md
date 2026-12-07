@@ -14,8 +14,8 @@ A normal tool result is not standing instructions. In particular, returning a bo
 
 ```go
 import (
-    agent "github.com/crawford/agent-runtime"
-    "github.com/crawford/agent-runtime/skills"
+    agent "github.com/Joker2333/GoAgent/go-agent-sdk"
+    "github.com/Joker2333/GoAgent/go-agent-sdk/skills"
 )
 
 func reviewedDefinition(root string, selected []string, base agent.AgentDefinition) (agent.AgentDefinition, error) {

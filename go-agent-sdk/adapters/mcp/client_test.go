@@ -15,7 +15,7 @@ import (
 	"testing"
 	"time"
 
-	agent "github.com/crawford/agent-runtime"
+	agent "github.com/Joker2333/GoAgent/go-agent-sdk"
 )
 
 // TestStdioFixture is a real subprocess, not an HTTP surrogate or in-memory

@@ -4,7 +4,7 @@ import (
 	"context"
 	"fmt"
 
-	agent "github.com/crawford/agent-runtime"
+	agent "github.com/Joker2333/GoAgent/go-agent-sdk"
 )
 
 // This example uses explicitly human-authored candidates, not model output.

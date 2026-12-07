@@ -8,7 +8,7 @@ import (
 	"reflect"
 	"strconv"
 
-	agent "github.com/crawford/agent-runtime"
+	agent "github.com/Joker2333/GoAgent/go-agent-sdk"
 )
 
 // writeStateDelta still writes the complete schema-2 snapshot and validates its

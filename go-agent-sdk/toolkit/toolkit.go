@@ -16,7 +16,7 @@ import (
 	"sync"
 	"time"
 
-	agent "github.com/crawford/agent-runtime"
+	agent "github.com/Joker2333/GoAgent/go-agent-sdk"
 )
 
 // Version is the tool schema/behavior version, independent of the SDK version.

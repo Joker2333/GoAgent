@@ -12,7 +12,7 @@ import (
 	"sync/atomic"
 	"testing"
 
-	agent "github.com/crawford/agent-runtime"
+	agent "github.com/Joker2333/GoAgent/go-agent-sdk"
 )
 
 func sse(kind, payload string) string { return "event: " + kind + "\ndata: " + payload + "\n\n" }

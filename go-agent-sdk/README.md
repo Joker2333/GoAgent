@@ -2,7 +2,7 @@
 
 这是一个受信宿主内嵌的 Go Agent 运行时：模型和策略提出决策，Engine、单写入者 controller、ToolGateway 和 Store 管理授权、预算、执行与恢复。v0.7 增加副作用前的整批决策准入、SHA 绑定的字节分页/JSON/检索工具、可复用非流模型与缓存计量、内容完成和可信计量分离、监督历史投影与授权回读，以及更明确的上下文诊断。保留原摘要质量门、canonical 回读、限代重建和 token 估计信任声明。保持**最小 Agent 执行单元**的定位，不引入完整系统的编排平台或跨会话记忆服务。这是实际实现交付，不是生产成熟度认证。
 
-最低 Go 版本为 1.23。当前 module path 为 `github.com/crawford/agent-runtime`，是交付源码的暂定导入路径，不代表对应仓库已经发布。模型、工具、策略及其他 Go 扩展均是受信宿主代码；逻辑隔离不是 OS 沙箱。
+最低 Go 版本为 1.23。module path 为 `github.com/Joker2333/GoAgent/go-agent-sdk`，对应已发布仓库 [Joker2333/GoAgent](https://github.com/Joker2333/GoAgent) 下的 `go-agent-sdk/` 子目录；子目录模块的版本标签形如 `go-agent-sdk/v0.7.0`。模型、工具、策略及其他 Go 扩展均是受信宿主代码；逻辑隔离不是 OS 沙箱。
 
 ## 立即运行与阅读
 
@@ -52,7 +52,7 @@ go run ./cmd/agent -prompt '验证接入' -stream
 
 ## 最小接入：显式配置，先注册角色再 Start
 
-宿主提供实际 Model、Store、Authorizer 和可信容量元数据。以下是保留的底层接口；单模型应用可选 `kit.New` 减少样板，多角色／监督继续配置原 Engine。以下函数使用真实公共类型；导入 `context` 和根包 `agent "github.com/crawford/agent-runtime"` 即可纳入应用。函数参数可接本版可选模型适配器和工具；完整可运行夹具见上述 examples。使用逻辑模型别名时显式 `kit.BindModel`，不要把 main/compact 当成供应商真实模型 ID。
+宿主提供实际 Model、Store、Authorizer 和可信容量元数据。以下是保留的底层接口；单模型应用可选 `kit.New` 减少样板，多角色／监督继续配置原 Engine。以下函数使用真实公共类型；导入 `context` 和根包 `agent "github.com/Joker2333/GoAgent/go-agent-sdk"` 即可纳入应用。函数参数可接本版可选模型适配器和工具；完整可运行夹具见上述 examples。使用逻辑模型别名时显式 `kit.BindModel`，不要把 main/compact 当成供应商真实模型 ID。
 
 ```go
 func start(ctx context.Context, store agent.Store,
@@ -183,7 +183,7 @@ store, err := sqlite.OpenWithOptions(dbPath, sqlite.Options{
 // 或在已打开 Store 上显式执行：err = store.Backup(ctx, newBackupPath)
 ```
 
-以上使用 `github.com/crawford/agent-runtime/adapters/sqlite`。**`sqlite.Open` 或空 Options 默认不自动备份**；宿主必须安排备份。备份用 SQLite `VACUUM INTO` 含已提交 WAL，不覆盖已存在目标；数据库备份不包含外置 Artifact 目录，宿主须另外协调保存，不能只复制活库主文件。
+以上使用 `github.com/Joker2333/GoAgent/go-agent-sdk/adapters/sqlite`。**`sqlite.Open` 或空 Options 默认不自动备份**；宿主必须安排备份。备份用 SQLite `VACUUM INTO` 含已提交 WAL，不覆盖已存在目标；数据库备份不包含外置 Artifact 目录，宿主须另外协调保存，不能只复制活库主文件。
 
 计划保存后退出：对 root `RequestPause` → 用 `InspectTree` 确认所有非终态节点都已 `Suspended`（保留孩子原审批）→ `Close` → 重开同一 Store 和 Artifact 目录并提供兼容实现 → `InspectTree` 取当前 Version → `ResumeTree(ctx, rootID, scope, expectedVersion)`。它只清 recovery hold 并恢复 crash-recovery 安全节点，**不清人工暂停、不批准、不输入、不对账**；原 root 人工暂停仍需 `SignalContinue`，child 审批仍逐一 Signal。
 

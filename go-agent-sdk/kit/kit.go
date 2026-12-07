@@ -9,7 +9,7 @@ import (
 	"reflect"
 	"strings"
 
-	agent "github.com/crawford/agent-runtime"
+	agent "github.com/Joker2333/GoAgent/go-agent-sdk"
 )
 
 // Config configures a single-model agent. Store and ModelName are deliberately

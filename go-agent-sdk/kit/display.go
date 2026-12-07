@@ -5,7 +5,7 @@ import (
 	"fmt"
 	"sync"
 
-	agent "github.com/crawford/agent-runtime"
+	agent "github.com/Joker2333/GoAgent/go-agent-sdk"
 )
 
 // DisplayDelta is unverified, ephemeral model text, NOT an execution result,

@@ -7,7 +7,7 @@ import (
 	"fmt"
 	"strings"
 
-	agent "github.com/crawford/agent-runtime"
+	agent "github.com/Joker2333/GoAgent/go-agent-sdk"
 )
 
 // ToolOptions is host policy. Effects keys are exact remote names, not generated

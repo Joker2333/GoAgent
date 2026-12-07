@@ -19,8 +19,8 @@ import (
 	"strings"
 	"sync"
 
-	agent "github.com/crawford/agent-runtime"
-	"github.com/crawford/agent-runtime/internal/notify"
+	agent "github.com/Joker2333/GoAgent/go-agent-sdk"
+	"github.com/Joker2333/GoAgent/go-agent-sdk/internal/notify"
 	_ "modernc.org/sqlite"
 )
 

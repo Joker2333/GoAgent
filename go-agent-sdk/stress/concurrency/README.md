@@ -1,6 +1,6 @@
 # Agent Runtime concurrency stress harness
 
-This standalone `main` program benchmarks the public `github.com/crawford/agent-runtime` API with a deterministic, offline `ModelFunc`, a real `ToolGateway` payload tool, and either `NewMemoryStore` or the SQLite adapter. It is self-contained under `stress/concurrency/`; it does not edit runtime code or existing tests. One Engine and one Store are shared by all root sessions. `-tasks` is the **total** number of root sessions/runs; `-concurrency` caps how many roots are active simultaneously. All sessions are created before a shared start gate releases the workers.
+This standalone `main` program benchmarks the public `github.com/Joker2333/GoAgent/go-agent-sdk` API with a deterministic, offline `ModelFunc`, a real `ToolGateway` payload tool, and either `NewMemoryStore` or the SQLite adapter. It is self-contained under `stress/concurrency/`; it does not edit runtime code or existing tests. One Engine and one Store are shared by all root sessions. `-tasks` is the **total** number of root sessions/runs; `-concurrency` caps how many roots are active simultaneously. All sessions are created before a shared start gate releases the workers.
 
 ## Build
 

@@ -7,7 +7,7 @@ import (
     "net/http"
     "time"
 
-    "github.com/crawford/agent-runtime/adapters/anthropic"
+    "github.com/Joker2333/GoAgent/go-agent-sdk/adapters/anthropic"
 )
 
 model, err := anthropic.New(anthropic.Config{

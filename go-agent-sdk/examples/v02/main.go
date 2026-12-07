@@ -16,9 +16,9 @@ import (
 	"strings"
 	"time"
 
-	agent "github.com/crawford/agent-runtime"
-	"github.com/crawford/agent-runtime/adapters/artifact"
-	"github.com/crawford/agent-runtime/adapters/sqlite"
+	agent "github.com/Joker2333/GoAgent/go-agent-sdk"
+	"github.com/Joker2333/GoAgent/go-agent-sdk/adapters/artifact"
+	"github.com/Joker2333/GoAgent/go-agent-sdk/adapters/sqlite"
 )
 
 var markerPattern = regexp.MustCompile(`part_[1-4]|business_receipt`)

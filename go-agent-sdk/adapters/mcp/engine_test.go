@@ -9,7 +9,7 @@ import (
 	"testing"
 	"time"
 
-	agent "github.com/crawford/agent-runtime"
+	agent "github.com/Joker2333/GoAgent/go-agent-sdk"
 )
 
 func engineFixture(t *testing.T, tools []agent.Tool, calls []agent.ToolCall, auth agent.Authorizer) (*agent.Engine, *agent.Session, *agent.MemoryStore) {

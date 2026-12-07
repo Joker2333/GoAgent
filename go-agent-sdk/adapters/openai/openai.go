@@ -27,7 +27,7 @@ import (
 	"net/url"
 	"strings"
 
-	agent "github.com/crawford/agent-runtime"
+	agent "github.com/Joker2333/GoAgent/go-agent-sdk"
 )
 
 // Config configures an immutable, concurrently usable Model. BaseURL defaults to

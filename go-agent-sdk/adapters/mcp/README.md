@@ -7,8 +7,8 @@ This package implements the MCP **2025-06-18 stdio tools subset**, using only Go
 ```go
 import (
     "context"
-    agent "github.com/crawford/agent-runtime"
-    "github.com/crawford/agent-runtime/adapters/mcp"
+    agent "github.com/Joker2333/GoAgent/go-agent-sdk"
+    "github.com/Joker2333/GoAgent/go-agent-sdk/adapters/mcp"
 )
 
 // Keep lifetimeCtx alive until the host is finished using these tools.

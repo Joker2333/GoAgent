@@ -11,10 +11,10 @@ import (
 	"strings"
 	"time"
 
-	agent "github.com/crawford/agent-runtime"
-	"github.com/crawford/agent-runtime/kit"
-	"github.com/crawford/agent-runtime/skills"
-	"github.com/crawford/agent-runtime/toolkit"
+	agent "github.com/Joker2333/GoAgent/go-agent-sdk"
+	"github.com/Joker2333/GoAgent/go-agent-sdk/kit"
+	"github.com/Joker2333/GoAgent/go-agent-sdk/skills"
+	"github.com/Joker2333/GoAgent/go-agent-sdk/toolkit"
 )
 
 func main() {

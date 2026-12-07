@@ -19,7 +19,7 @@ for line in (results / 'coverage.out').read_text().splitlines()[1:]:
 coverage = collections.defaultdict(lambda: [0, 0])
 for (location, statements), count in blocks.items():
     file = location.split(':')[0]
-    relative = file.removeprefix('github.com/crawford/agent-runtime/')
+    relative = file.removeprefix('github.com/Joker2333/GoAgent/go-agent-sdk/')
     if relative.startswith('adapters/'):
         group = '/'.join(relative.split('/')[:2])
     elif relative.startswith('examples/'):

@@ -13,7 +13,7 @@ import (
 	"strings"
 	"unicode/utf8"
 
-	agent "github.com/crawford/agent-runtime"
+	agent "github.com/Joker2333/GoAgent/go-agent-sdk"
 )
 
 // Limits apply to decompressed wire bytes, including ignored SSE metadata.

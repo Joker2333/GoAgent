@@ -19,14 +19,14 @@ import (
 	"syscall"
 	"time"
 
-	agent "github.com/crawford/agent-runtime"
-	"github.com/crawford/agent-runtime/adapters/anthropic"
-	"github.com/crawford/agent-runtime/adapters/mcp"
-	"github.com/crawford/agent-runtime/adapters/openai"
-	"github.com/crawford/agent-runtime/adapters/sqlite"
-	"github.com/crawford/agent-runtime/kit"
-	"github.com/crawford/agent-runtime/skills"
-	"github.com/crawford/agent-runtime/toolkit"
+	agent "github.com/Joker2333/GoAgent/go-agent-sdk"
+	"github.com/Joker2333/GoAgent/go-agent-sdk/adapters/anthropic"
+	"github.com/Joker2333/GoAgent/go-agent-sdk/adapters/mcp"
+	"github.com/Joker2333/GoAgent/go-agent-sdk/adapters/openai"
+	"github.com/Joker2333/GoAgent/go-agent-sdk/adapters/sqlite"
+	"github.com/Joker2333/GoAgent/go-agent-sdk/kit"
+	"github.com/Joker2333/GoAgent/go-agent-sdk/skills"
+	"github.com/Joker2333/GoAgent/go-agent-sdk/toolkit"
 )
 
 type stringsFlag []string

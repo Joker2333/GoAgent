@@ -9,7 +9,7 @@ import (
 	"strings"
 	"unicode/utf8"
 
-	agent "github.com/crawford/agent-runtime"
+	agent "github.com/Joker2333/GoAgent/go-agent-sdk"
 )
 
 // PagingTools is an independent opt-in set. It does not change Tools(), enable

@@ -13,8 +13,8 @@ import (
 	"testing"
 	"time"
 
-	agent "github.com/crawford/agent-runtime"
-	"github.com/crawford/agent-runtime/adapters/sqlite"
+	agent "github.com/Joker2333/GoAgent/go-agent-sdk"
+	"github.com/Joker2333/GoAgent/go-agent-sdk/adapters/sqlite"
 )
 
 // 本文件仅使用本地 SQLite 与 fsync 磁盘工具，不调用外部 API。

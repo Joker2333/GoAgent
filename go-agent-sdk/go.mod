@@ -1,4 +1,4 @@
-module github.com/crawford/agent-runtime
+module github.com/Joker2333/GoAgent/go-agent-sdk
 
 go 1.23.0
 

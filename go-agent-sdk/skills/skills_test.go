@@ -14,8 +14,8 @@ import (
 	"testing"
 	"testing/fstest"
 
-	agent "github.com/crawford/agent-runtime"
-	"github.com/crawford/agent-runtime/skills"
+	agent "github.com/Joker2333/GoAgent/go-agent-sdk"
+	"github.com/Joker2333/GoAgent/go-agent-sdk/skills"
 )
 
 func source(name, header, body string) skills.Source {

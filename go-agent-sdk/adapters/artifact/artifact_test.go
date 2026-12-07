@@ -12,7 +12,7 @@ import (
 	"sync"
 	"testing"
 
-	agent "github.com/crawford/agent-runtime"
+	agent "github.com/Joker2333/GoAgent/go-agent-sdk"
 )
 
 var alice = agent.Scope{Namespace: "tenant-a", Subject: "alice"}

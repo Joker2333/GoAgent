@@ -23,7 +23,7 @@ import (
 	"net/url"
 	"strings"
 
-	agent "github.com/crawford/agent-runtime"
+	agent "github.com/Joker2333/GoAgent/go-agent-sdk"
 )
 
 // Config is copied by New. BaseURL defaults to https://api.anthropic.com/v1;

@@ -1,6 +1,6 @@
 # Context / compaction 离线端到端压测
 
-独立 Go command，仅导入 `github.com/crawford/agent-runtime` 公开 API 与 `adapters/sqlite`、`adapters/artifact`。不调用网络或付费 LLM，不修改 runtime，不注入 State，不清 canonical 或 budget ledger。
+独立 Go command，仅导入 `github.com/Joker2333/GoAgent/go-agent-sdk` 公开 API 与 `adapters/sqlite`、`adapters/artifact`。不调用网络或付费 LLM，不修改 runtime，不注入 State，不清 canonical 或 budget ledger。
 
 ## 编译与运行
 

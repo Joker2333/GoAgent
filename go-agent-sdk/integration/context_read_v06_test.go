@@ -10,8 +10,8 @@ import (
 	"testing"
 	"time"
 
-	agent "github.com/crawford/agent-runtime"
-	"github.com/crawford/agent-runtime/adapters/sqlite"
+	agent "github.com/Joker2333/GoAgent/go-agent-sdk"
+	"github.com/Joker2333/GoAgent/go-agent-sdk/adapters/sqlite"
 )
 
 type readContextV06SQLiteManager struct{}

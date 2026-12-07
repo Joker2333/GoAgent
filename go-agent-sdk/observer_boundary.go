@@ -4,7 +4,7 @@ import (
 	"context"
 	"time"
 
-	"github.com/crawford/agent-runtime/internal/notify"
+	"github.com/Joker2333/GoAgent/go-agent-sdk/internal/notify"
 )
 
 // observerSignals carries only error/close wake-up hints, never execution state.

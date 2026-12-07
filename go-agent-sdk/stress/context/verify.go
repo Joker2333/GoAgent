@@ -10,7 +10,7 @@ import (
 	"sort"
 	"time"
 
-	agent "github.com/crawford/agent-runtime"
+	agent "github.com/Joker2333/GoAgent/go-agent-sdk"
 )
 
 // groups independently checks whole parallel tool exchanges, not SDK Plan output.

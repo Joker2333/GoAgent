@@ -6,8 +6,8 @@ import (
 	"reflect"
 	"testing"
 
-	agent "github.com/crawford/agent-runtime"
-	"github.com/crawford/agent-runtime/kit"
+	agent "github.com/Joker2333/GoAgent/go-agent-sdk"
+	"github.com/Joker2333/GoAgent/go-agent-sdk/kit"
 )
 
 func TestBindModelPreservesLogicalRequestAndOneAttempt(t *testing.T) {

@@ -5,7 +5,7 @@ import (
 	"fmt"
 	"strings"
 
-	agent "github.com/crawford/agent-runtime"
+	agent "github.com/Joker2333/GoAgent/go-agent-sdk"
 )
 
 // BindModel binds a host's logical registration to an actual wire model name.

@@ -12,7 +12,7 @@ import (
 	"testing"
 	"unicode/utf8"
 
-	agent "github.com/crawford/agent-runtime"
+	agent "github.com/Joker2333/GoAgent/go-agent-sdk"
 )
 
 func pagingInvoke(t *testing.T, k *Toolkit, name string, args any) (agent.ToolResult, error) {
