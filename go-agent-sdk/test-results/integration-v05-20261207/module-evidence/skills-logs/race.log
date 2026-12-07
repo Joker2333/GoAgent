@@ -1,0 +1,3 @@
+$ GOTOOLCHAIN=go1.23.12 go test -race -count=1 ./skills
+ok  	github.com/crawford/agent-runtime/skills	1.299s
+exit=0

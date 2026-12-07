@@ -1,0 +1,156 @@
+--- FAIL: TestOrchestrationV02NestedCoordinatorSingleSlot (4.11s)
+    orchestration_v02_test.go:661: context deadline exceeded
+panic: test timed out after 2m0s
+	running tests:
+		TestOrchestrationV02SpawnWaitAnyAll (2s)
+		TestOrchestrationV02SpawnWaitAnyAll/concurrency_1 (2s)
+
+goroutine 1276 [running]:
+testing.(*M).startAlarm.func1()
+	/usr/local/go/src/testing/testing.go:2961 +0x490
+created by time.goFunc
+	/usr/local/go/src/time/sleep.go:182 +0x44
+
+goroutine 1 [chan receive]:
+testing.(*T).Run(0xc00036eb48, {0x40fb1b, 0x23}, 0x7ae7e0)
+	/usr/local/go/src/testing/testing.go:2268 +0x7dc
+testing.runTests.func1(0xc00036eb48)
+	/usr/local/go/src/testing/testing.go:2744 +0x78
+testing.tRunner(0xc00036eb48, 0xc000031a28)
+	/usr/local/go/src/testing/testing.go:2195 +0x168
+testing.runTests({0x40e7fe, 0x21}, {0x40e7fe, 0x21}, 0xc0000133c8, {0x7e2b20, 0x6d, 0x6d}, {0x0?, 0xc0002f4898?, ...})
+	/usr/local/go/src/testing/testing.go:2742 +0x7a4
+testing.(*M).Run(0xc000108e60)
+	/usr/local/go/src/testing/testing.go:2602 +0xb3c
+main.main()
+	_testmain.go:262 +0x104
+
+goroutine 1243 [runnable]:
+encoding/json/jsontext.(*encoderState).reformatValue(0xc000612500, {0xc0003aa000, 0x6023, 0xa000}, {0xc00010d57e, 0x20, 0x82}, 0x8)
+	/usr/local/go/src/encoding/json/jsontext/encode.go:668 +0xaac
+encoding/json/jsontext.(*encoderState).reformatObject(0xc000612500, {0xc0003aa000, 0x5b25, 0xa000}, {0xc00010d080, 0x51e, 0x580}, 0x7)
+	/usr/local/go/src/encoding/json/jsontext/encode.go:792 +0xf8c
+encoding/json/jsontext.(*encoderState).reformatValue(0xc000612500, {0xc0003aa000, 0x5b25, 0xa000}, {0xc00010d080, 0x51e, 0x580}, 0x7)
+	/usr/local/go/src/encoding/json/jsontext/encode.go:705 +0x5b4
+encoding/json/jsontext.(*encoderState).WriteValue(0xc000612500, {0xc00010d080, 0x51e, 0x580})
+	/usr/local/go/src/encoding/json/jsontext/encode.go:543 +0x4e8
+encoding/json/jsontext.(*Encoder).WriteValue(...)
+	/usr/local/go/src/encoding/json/jsontext/encode.go:525
+encoding/json/v2.makeMethodArshaler.func3(0xc000612500, {{0x785978?, 0xc000361938?, 0x3?}, 0x52?}, 0xc0006125c8)
+	/usr/local/go/src/encoding/json/v2/arshal_methods.go:248 +0x46c
+encoding/json/v2.makeStructArshaler.func2(0xc000612500, {{0x790268?, 0xc000361908?, 0x0?}, 0x80?}, 0xc0006125c8)
+	/usr/local/go/src/encoding/json/v2/arshal_default.go:1231 +0xb88
+encoding/json/v2.makeSliceArshaler.func2(0xc000612500, {{0x73f500?, 0xc0001f2b28?, 0x9?}, 0x98?}, 0xc0006125c8)
+	/usr/local/go/src/encoding/json/v2/arshal_default.go:1531 +0x944
+encoding/json/v2.makeStructArshaler.func2(0xc000612500, {{0x7a0e98?, 0xc0001f2a80?, 0x0?}, 0x38?}, 0xc0006125c8)
+	/usr/local/go/src/encoding/json/v2/arshal_default.go:1231 +0xb88
+encoding/json/v2.makeStructArshaler.func2(0xc000612500, {{0x79b208?, 0xc0001f2a80?, 0x79b208?}, 0x0?}, 0xc0006125c8)
+	/usr/local/go/src/encoding/json/v2/arshal_default.go:1231 +0xb88
+encoding/json/v2.makeMapArshaler.func2(0xc000612500, {{0x746758?, 0xc0002a3100?, 0x4?}, 0x98?}, 0xc0006125c8)
+	/usr/local/go/src/encoding/json/v2/arshal_default.go:901 +0x1b4c
+encoding/json/v2.makeStructArshaler.func2(0xc000612500, {{0x79f940?, 0xc0002a3080?, 0x79f940?}, 0xc0?}, 0xc0006125c8)
+	/usr/local/go/src/encoding/json/v2/arshal_default.go:1231 +0xb88
+encoding/json/v2.marshalEncode(0xc000612500, {0x79f940, 0xc0002a2fc0}, 0xc0006125c8)
+	/usr/local/go/src/encoding/json/v2/arshal.go:248 +0x25c
+encoding/json/v2.Marshal({0x79f940, 0xc0002a2fc0}, {0xc0000ba9b0, 0x1, 0x1})
+	/usr/local/go/src/encoding/json/v2/arshal.go:168 +0x150
+encoding/json.Marshal(...)
+	/usr/local/go/src/encoding/json/v2_encode.go:186
+github.com/crawford/agent-runtime.clone[...]({{0xc000364b40, 0xc000364b70, 0xc000364ba0, 0xc000364bd0, 0xc000364c00, 0xc000364c30, 0xc000364c60, 0xc000364c90, 0xc000364cf0, 0xc000364d20, ...}, ...})
+	/home/ubuntu/go-agent-sdk/store.go:14 +0xb0
+github.com/crawford/agent-runtime.(*MemoryStore).Load(0xc0004d4ea0, {0x7add10, 0x80e000})
+	/home/ubuntu/go-agent-sdk/store.go:43 +0x194
+github.com/crawford/agent-runtime.(*Engine).schedule(0xc0002c61a0)
+	/home/ubuntu/go-agent-sdk/scheduler.go:86 +0x118
+github.com/crawford/agent-runtime.(*Engine).schedulerLoop(0xc0002c61a0)
+	/home/ubuntu/go-agent-sdk/scheduler.go:48 +0x19c
+created by github.com/crawford/agent-runtime.NewEngine in goroutine 1242
+	/home/ubuntu/go-agent-sdk/engine.go:120 +0x1004
+
+goroutine 1242 [sync.Mutex.Lock]:
+internal/sync.runtime_SemacquireMutex(0xc00014e8d8?, 0xb8?, 0xc00014e908?)
+	/usr/local/go/src/runtime/sema.go:95 +0x28
+internal/sync.(*Mutex).lockSlow(0xc0004d4ea0)
+	/usr/local/go/src/internal/sync/mutex.go:149 +0x1e0
+internal/sync.(*Mutex).Lock(0xc0004d4ea0)
+	/usr/local/go/src/internal/sync/mutex.go:70 +0x4c
+sync.(*Mutex).Lock(0xc000364b40?)
+	/usr/local/go/src/sync/mutex.go:46 +0x20
+github.com/crawford/agent-runtime.(*MemoryStore).Load(0xc0004d4ea0, {0x7add10, 0x80e000})
+	/home/ubuntu/go-agent-sdk/store.go:35 +0x64
+github.com/crawford/agent-runtime.orchestrationV02Snapshot(0xc00036e248, 0xc0002c61a0)
+	/home/ubuntu/go-agent-sdk/orchestration_v02_test.go:97 +0xb0
+github.com/crawford/agent-runtime.orchestrationV02Eventually(0xc00036e248, 0xc0002c61a0, {0x4144df, 0x2b}, 0xc000151b70)
+	/home/ubuntu/go-agent-sdk/orchestration_v02_test.go:110 +0x108
+github.com/crawford/agent-runtime.TestOrchestrationV02SpawnWaitAnyAll.func1(0xc00036e248)
+	/home/ubuntu/go-agent-sdk/orchestration_v02_test.go:290 +0xb88
+testing.tRunner(0xc00036e248, 0xc000014e00)
+	/usr/local/go/src/testing/testing.go:2195 +0x168
+created by testing.(*T).Run in goroutine 1241
+	/usr/local/go/src/testing/testing.go:2260 +0x7c0
+
+goroutine 1241 [chan receive]:
+testing.(*T).Run(0xc00036e008, {0xc000014de3, 0xd}, 0xc000014e00)
+	/usr/local/go/src/testing/testing.go:2268 +0x7dc
+github.com/crawford/agent-runtime.TestOrchestrationV02SpawnWaitAnyAll(0xc00036e008)
+	/home/ubuntu/go-agent-sdk/orchestration_v02_test.go:191 +0x104
+testing.tRunner(0xc00036e008, 0x7ae7e0)
+	/usr/local/go/src/testing/testing.go:2195 +0x168
+created by testing.(*T).Run in goroutine 1
+	/usr/local/go/src/testing/testing.go:2260 +0x7c0
+
+goroutine 1282 [sync.Mutex.Lock]:
+internal/sync.runtime_SemacquireMutex(0xc00045c078?, 0xb8?, 0xc00045c0a8?)
+	/usr/local/go/src/runtime/sema.go:95 +0x28
+internal/sync.(*Mutex).lockSlow(0xc0004d4ea0)
+	/usr/local/go/src/internal/sync/mutex.go:149 +0x1e0
+internal/sync.(*Mutex).Lock(0xc0004d4ea0)
+	/usr/local/go/src/internal/sync/mutex.go:70 +0x4c
+sync.(*Mutex).Lock(0x1f?)
+	/usr/local/go/src/sync/mutex.go:46 +0x20
+github.com/crawford/agent-runtime.(*MemoryStore).Load(0xc0004d4ea0, {0x7add10, 0x80e000})
+	/home/ubuntu/go-agent-sdk/store.go:35 +0x64
+github.com/crawford/agent-runtime.(*controller).state(...)
+	/home/ubuntu/go-agent-sdk/controller.go:325
+github.com/crawford/agent-runtime.(*controller).timeBudgetExceeded(0xc000417c08)
+	/home/ubuntu/go-agent-sdk/controller.go:340 +0xa0
+github.com/crawford/agent-runtime.(*controller).next(0xc000417c08)
+	/home/ubuntu/go-agent-sdk/controller.go:384 +0x40
+github.com/crawford/agent-runtime.(*controller).loop(0xc000417c08)
+	/home/ubuntu/go-agent-sdk/controller.go:126 +0x26c
+created by github.com/crawford/agent-runtime.(*Engine).launchLocked in goroutine 1243
+	/home/ubuntu/go-agent-sdk/engine.go:389 +0x288
+
+goroutine 1249 [sync.Mutex.Lock]:
+internal/sync.runtime_SemacquireMutex(0xc0001a76a8?, 0xb8?, 0xc0001a76d8?)
+	/usr/local/go/src/runtime/sema.go:95 +0x28
+internal/sync.(*Mutex).lockSlow(0xc0004d4ea0)
+	/usr/local/go/src/internal/sync/mutex.go:149 +0x1e0
+internal/sync.(*Mutex).Lock(0xc0004d4ea0)
+	/usr/local/go/src/internal/sync/mutex.go:70 +0x4c
+sync.(*Mutex).Lock(0xc0001a77b8?)
+	/usr/local/go/src/sync/mutex.go:46 +0x20
+github.com/crawford/agent-runtime.(*MemoryStore).Update(0xc0004d4ea0, {0x7add10, 0x80e000}, 0xc00039e3f0)
+	/home/ubuntu/go-agent-sdk/store.go:46 +0x48
+github.com/crawford/agent-runtime.(*controller).commit(0xc000417508, {0x404950, 0xf}, {0x0, 0x0}, {0xc00001c2a0, 0x20}, 0xc0002ae000)
+	/home/ubuntu/go-agent-sdk/controller.go:176 +0x348
+github.com/crawford/agent-runtime.(*controller).launchModelRequest(0xc000417508, {{{0x0, 0x0}, 0x0, 0x0}, {0x0, 0x0}, {0x0, 0x0}, {0xc00031c160, ...}, ...})
+	/home/ubuntu/go-agent-sdk/request.go:88 +0x65c
+github.com/crawford/agent-runtime.(*controller).buildRequest(0xc000417508, {0x400345, 0x4}, 0x0)
+	/home/ubuntu/go-agent-sdk/request.go:62 +0x8f4
+github.com/crawford/agent-runtime.(*controller).request(...)
+	/home/ubuntu/go-agent-sdk/controller.go:464
+github.com/crawford/agent-runtime.(*controller).next(0xc000417508)
+	/home/ubuntu/go-agent-sdk/controller.go:455 +0x1624
+github.com/crawford/agent-runtime.(*controller).loop(0xc000417508)
+	/home/ubuntu/go-agent-sdk/controller.go:126 +0x26c
+created by github.com/crawford/agent-runtime.(*Engine).launchLocked in goroutine 1243
+	/home/ubuntu/go-agent-sdk/engine.go:389 +0x288
+FAIL	github.com/crawford/agent-runtime	120.051s
+ok  	github.com/crawford/agent-runtime/adapters/artifact	1.704s
+ok  	github.com/crawford/agent-runtime/adapters/openai	2.910s
+ok  	github.com/crawford/agent-runtime/adapters/sqlite	7.772s
+?   	github.com/crawford/agent-runtime/examples/demo	[no test files]
+?   	github.com/crawford/agent-runtime/examples/v02	[no test files]
+ok  	github.com/crawford/agent-runtime/integration	86.197s
+FAIL

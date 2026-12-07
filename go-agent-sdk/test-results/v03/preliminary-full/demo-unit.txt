@@ -1,0 +1,6 @@
+Deterministic host functions, not a real LLM; no network or external effects.
+child prompt: Which label should the offline child use?
+before host input: agent=unit@1 state=suspended reason=need_input active_requests=0 unknown=0 queue=0 host_actions=[provide_input] budget_accounts=2
+completed child: agent=unit@1 state=completed reason= active_requests=0 unknown=0 queue=0 host_actions=[] budget_accounts=2
+completed root: agent=unit@1 state=completed reason= active_requests=0 unknown=0 queue=0 host_actions=[] budget_accounts=1
+root joined same-unit child: offline child received label: blue

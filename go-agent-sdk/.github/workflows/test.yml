@@ -1,0 +1,25 @@
+name: runtime-contracts
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        go: ['1.23.x', '1.27.x']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: ${{ matrix.go }}
+          cache: true
+      - run: go mod verify
+      - run: go test ./... -count=1 -timeout=120s
+      - run: go test -race ./... -count=1 -timeout=180s
+      - run: go vet ./...
+      - run: CGO_ENABLED=0 go test ./... -count=1 -timeout=120s
+      - run: go run ./examples/demo
+      - run: go run ./examples/v02

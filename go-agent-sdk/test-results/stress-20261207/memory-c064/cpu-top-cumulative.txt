@@ -1,0 +1,27 @@
+File: concurrency
+Build ID: 25f23483e7330dab3247a83e28d36a90e5e86ac7
+Type: cpu
+Time: 2026-12-07 02:50:16 UTC
+Duration: 36.45s, Total samples = 45.69s (125.36%)
+Showing nodes accounting for 3.29s, 7.20% of 45.69s total
+Dropped 541 nodes (cum <= 0.23s)
+Showing top 18 nodes out of 186
+      flat  flat%   sum%        cum   cum%
+         0     0%     0%     28.99s 63.45%  github.com/crawford/agent-runtime.(*controller).loop
+         0     0%     0%     25.80s 56.47%  github.com/crawford/agent-runtime.(*MemoryStore).Update
+         0     0%     0%     25.80s 56.47%  main.(*measuredStore).Update
+         0     0%     0%     25.57s 55.96%  github.com/crawford/agent-runtime.(*controller).commit
+         0     0%     0%     21.75s 47.60%  github.com/crawford/agent-runtime.(*controller).commit.func1
+         0     0%     0%     21.73s 47.56%  encoding/json.Marshal (inline)
+         0     0%     0%     21.73s 47.56%  encoding/json/v2.Marshal
+         0     0%     0%     21.58s 47.23%  github.com/crawford/agent-runtime.checkStateBytes
+         0     0%     0%     20.76s 45.44%  encoding/json/v2.marshalEncode
+     3.10s  6.78%  6.78%     20.73s 45.37%  encoding/json/v2.makeStructArshaler.func2
+         0     0%  6.78%     19.89s 43.53%  github.com/crawford/agent-runtime.(*controller).observe
+     0.02s 0.044%  6.83%     18.26s 39.96%  encoding/json/v2.makeMapArshaler.func2
+         0     0%  6.83%     13.59s 29.74%  runtime.systemstack
+     0.08s  0.18%  7.00%     11.57s 25.32%  encoding/json/v2.makeSliceArshaler.func2
+     0.01s 0.022%  7.03%     10.79s 23.62%  runtime.gcBgMarkWorker
+         0     0%  7.03%     10.51s 23.00%  runtime.gcBgMarkWorker.func2
+     0.08s  0.18%  7.20%     10.51s 23.00%  runtime.gcDrain
+         0     0%  7.20%      9.85s 21.56%  github.com/crawford/agent-runtime.(*controller).observeModel

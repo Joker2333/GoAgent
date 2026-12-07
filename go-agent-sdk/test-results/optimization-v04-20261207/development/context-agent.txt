@@ -1,0 +1,868 @@
+# github.com/crawford/agent-runtime [github.com/crawford/agent-runtime.test]
+./observer_boundary.go:17:5: e.observerSignals undefined (type *Engine has no field or method observerSignals)
+./observer_boundary.go:21:5: e.observerSignals undefined (type *Engine has no field or method observerSignals)
+./observer_boundary.go:34:36: h.engine.observerSignals undefined (type *Engine has no field or method observerSignals)
+./observer_boundary.go:35:42: h.engine.observerSignals undefined (type *Engine has no field or method observerSignals)
+./context_v04_test.go:307:14: use of promoted field StateV02.Compactions in struct literal of type State requires go1.27 or later (-lang was set to go1.23; check go.mod)
+./scheduler_v04_test.go:28:85: use of promoted field EngineConfigV02.Limits in struct literal of type EngineConfig requires go1.27 or later (-lang was set to go1.23; check go.mod)
+FAIL	github.com/crawford/agent-runtime [build failed]
+FAIL
+
+=== context unit/compatibility run 2026-12-07T04:16:58+00:00 ===
+=== RUN   TestContextV02PolicyNormalization
+=== RUN   TestContextV02PolicyNormalization/unknown_window
+=== RUN   TestContextV02PolicyNormalization/unknown_protocol
+=== RUN   TestContextV02PolicyNormalization/negative
+=== RUN   TestContextV02PolicyNormalization/target
+=== RUN   TestContextV02PolicyNormalization/percent
+=== RUN   TestContextV02PolicyNormalization/reversed_limits
+=== RUN   TestContextV02PolicyNormalization/no_input
+=== RUN   TestContextV02PolicyNormalization/preview
+--- PASS: TestContextV02PolicyNormalization (0.00s)
+    --- PASS: TestContextV02PolicyNormalization/unknown_window (0.00s)
+    --- PASS: TestContextV02PolicyNormalization/unknown_protocol (0.00s)
+    --- PASS: TestContextV02PolicyNormalization/negative (0.00s)
+    --- PASS: TestContextV02PolicyNormalization/target (0.00s)
+    --- PASS: TestContextV02PolicyNormalization/percent (0.00s)
+    --- PASS: TestContextV02PolicyNormalization/reversed_limits (0.00s)
+    --- PASS: TestContextV02PolicyNormalization/no_input (0.00s)
+    --- PASS: TestContextV02PolicyNormalization/preview (0.00s)
+=== RUN   TestContextV02EstimationCountsCompleteRequest
+--- PASS: TestContextV02EstimationCountsCompleteRequest (0.00s)
+=== RUN   TestContextV02ToolGroupsAndPinnedRecentAreProtected
+--- PASS: TestContextV02ToolGroupsAndPinnedRecentAreProtected (0.00s)
+=== RUN   TestContextV02MicrocompactRequiresStoredArtifact
+--- PASS: TestContextV02MicrocompactRequiresStoredArtifact (0.00s)
+=== RUN   TestContextV02SummaryProtocolAndInputTrust
+--- PASS: TestContextV02SummaryProtocolAndInputTrust (0.00s)
+=== RUN   TestContextV02ProjectionSourceRevisionSuffixAndPin
+--- PASS: TestContextV02ProjectionSourceRevisionSuffixAndPin (0.00s)
+=== RUN   TestContextV02ManifestPreservesReferences
+--- PASS: TestContextV02ManifestPreservesReferences (0.00s)
+=== RUN   TestContextV02CommitAndFailureArePersistentAndHistoryImmutable
+=== RUN   TestContextV02CommitAndFailureArePersistentAndHistoryImmutable/success
+=== RUN   TestContextV02CommitAndFailureArePersistentAndHistoryImmutable/invalid_reference
+=== RUN   TestContextV02CommitAndFailureArePersistentAndHistoryImmutable/tool_call
+=== RUN   TestContextV02CommitAndFailureArePersistentAndHistoryImmutable/empty
+--- PASS: TestContextV02CommitAndFailureArePersistentAndHistoryImmutable (0.01s)
+    --- PASS: TestContextV02CommitAndFailureArePersistentAndHistoryImmutable/success (0.00s)
+    --- PASS: TestContextV02CommitAndFailureArePersistentAndHistoryImmutable/invalid_reference (0.00s)
+    --- PASS: TestContextV02CommitAndFailureArePersistentAndHistoryImmutable/tool_call (0.00s)
+    --- PASS: TestContextV02CommitAndFailureArePersistentAndHistoryImmutable/empty (0.00s)
+=== RUN   TestContextV02CASRejectsRewriteButAcceptsSuffix
+=== RUN   TestContextV02CASRejectsRewriteButAcceptsSuffix/false
+=== RUN   TestContextV02CASRejectsRewriteButAcceptsSuffix/true
+--- PASS: TestContextV02CASRejectsRewriteButAcceptsSuffix (0.00s)
+    --- PASS: TestContextV02CASRejectsRewriteButAcceptsSuffix/false (0.00s)
+    --- PASS: TestContextV02CASRejectsRewriteButAcceptsSuffix/true (0.00s)
+=== RUN   TestContextV02InstallPersistenceFailureRetainsOldView
+--- PASS: TestContextV02InstallPersistenceFailureRetainsOldView (0.00s)
+=== RUN   TestContextV02ForkUsesValidatedProjection
+--- PASS: TestContextV02ForkUsesValidatedProjection (0.00s)
+=== RUN   TestContextV02SummaryFailureRetainsExistingView
+--- PASS: TestContextV02SummaryFailureRetainsExistingView (0.00s)
+=== RUN   TestContextV02NonReducingSummaryRejected
+--- PASS: TestContextV02NonReducingSummaryRejected (0.00s)
+=== RUN   TestContextV02SummaryRequestLimitsPauseBeforeDispatch
+=== RUN   TestContextV02SummaryRequestLimitsPauseBeforeDispatch/run
+=== RUN   TestContextV02SummaryRequestLimitsPauseBeforeDispatch/cycle
+--- PASS: TestContextV02SummaryRequestLimitsPauseBeforeDispatch (0.00s)
+    --- PASS: TestContextV02SummaryRequestLimitsPauseBeforeDispatch/run (0.00s)
+    --- PASS: TestContextV02SummaryRequestLimitsPauseBeforeDispatch/cycle (0.00s)
+=== RUN   TestContextV02UnfittablePinnedContextPauses
+--- PASS: TestContextV02UnfittablePinnedContextPauses (0.00s)
+=== RUN   TestContextV02UnknownToolStateAndWholeRecentTurnProtected
+--- PASS: TestContextV02UnknownToolStateAndWholeRecentTurnProtected (0.00s)
+=== RUN   TestContextV02MicrocompactControllerStoresBeforeInstall
+=== RUN   TestContextV02MicrocompactControllerStoresBeforeInstall/success
+=== RUN   TestContextV02MicrocompactControllerStoresBeforeInstall/put_failure
+=== RUN   TestContextV02MicrocompactControllerStoresBeforeInstall/corrupt_read
+--- PASS: TestContextV02MicrocompactControllerStoresBeforeInstall (0.01s)
+    --- PASS: TestContextV02MicrocompactControllerStoresBeforeInstall/success (0.00s)
+    --- PASS: TestContextV02MicrocompactControllerStoresBeforeInstall/put_failure (0.00s)
+    --- PASS: TestContextV02MicrocompactControllerStoresBeforeInstall/corrupt_read (0.00s)
+=== RUN   TestContextV02EngineCompactionUsesSharedLedger
+=== RUN   TestContextV02EngineCompactionUsesSharedLedger/success
+=== RUN   TestContextV02EngineCompactionUsesSharedLedger/forbidden_tools
+=== RUN   TestContextV02EngineCompactionUsesSharedLedger/invalid_summary
+=== RUN   TestContextV02EngineCompactionUsesSharedLedger/unknown_usage
+--- PASS: TestContextV02EngineCompactionUsesSharedLedger (0.07s)
+    --- PASS: TestContextV02EngineCompactionUsesSharedLedger/success (0.02s)
+    --- PASS: TestContextV02EngineCompactionUsesSharedLedger/forbidden_tools (0.02s)
+    --- PASS: TestContextV02EngineCompactionUsesSharedLedger/invalid_summary (0.03s)
+    --- PASS: TestContextV02EngineCompactionUsesSharedLedger/unknown_usage (0.01s)
+=== RUN   TestContextV02SummaryCarriesArchivedArtifactIntoForkProjection
+--- PASS: TestContextV02SummaryCarriesArchivedArtifactIntoForkProjection (0.00s)
+=== RUN   TestContextV02AutonomousFallbackKeepsConfiguredSettledExchanges
+=== RUN   TestContextV02AutonomousFallbackKeepsConfiguredSettledExchanges/keep-1
+=== RUN   TestContextV02AutonomousFallbackKeepsConfiguredSettledExchanges/keep-2
+=== RUN   TestContextV02AutonomousFallbackKeepsConfiguredSettledExchanges/keep-3
+=== RUN   TestContextV02AutonomousFallbackKeepsConfiguredSettledExchanges/keep-4
+=== RUN   TestContextV02AutonomousFallbackKeepsConfiguredSettledExchanges/keep-5
+--- PASS: TestContextV02AutonomousFallbackKeepsConfiguredSettledExchanges (0.01s)
+    --- PASS: TestContextV02AutonomousFallbackKeepsConfiguredSettledExchanges/keep-1 (0.00s)
+    --- PASS: TestContextV02AutonomousFallbackKeepsConfiguredSettledExchanges/keep-2 (0.00s)
+    --- PASS: TestContextV02AutonomousFallbackKeepsConfiguredSettledExchanges/keep-3 (0.00s)
+    --- PASS: TestContextV02AutonomousFallbackKeepsConfiguredSettledExchanges/keep-4 (0.00s)
+    --- PASS: TestContextV02AutonomousFallbackKeepsConfiguredSettledExchanges/keep-5 (0.00s)
+=== RUN   TestContextV02AutonomousFallbackProtectsPinsUnsafeAndUnsettledGroups
+=== RUN   TestContextV02AutonomousFallbackProtectsPinsUnsafeAndUnsettledGroups/pinned_decision
+=== RUN   TestContextV02AutonomousFallbackProtectsPinsUnsafeAndUnsettledGroups/pinned_sibling
+=== RUN   TestContextV02AutonomousFallbackProtectsPinsUnsafeAndUnsettledGroups/snapshot_pinned_sibling
+=== RUN   TestContextV02AutonomousFallbackProtectsPinsUnsafeAndUnsettledGroups/unsafe_decision
+=== RUN   TestContextV02AutonomousFallbackProtectsPinsUnsafeAndUnsettledGroups/unsafe_sibling
+=== RUN   TestContextV02AutonomousFallbackProtectsPinsUnsafeAndUnsettledGroups/unknown_sibling
+=== RUN   TestContextV02AutonomousFallbackProtectsPinsUnsafeAndUnsettledGroups/prepared_sibling
+=== RUN   TestContextV02AutonomousFallbackProtectsPinsUnsafeAndUnsettledGroups/in-flight_sibling
+=== RUN   TestContextV02AutonomousFallbackProtectsPinsUnsafeAndUnsettledGroups/missing_state
+=== RUN   TestContextV02AutonomousFallbackProtectsPinsUnsafeAndUnsettledGroups/empty_state
+=== RUN   TestContextV02AutonomousFallbackProtectsPinsUnsafeAndUnsettledGroups/unrecognized_state
+=== RUN   TestContextV02AutonomousFallbackProtectsPinsUnsafeAndUnsettledGroups/missing_operation
+--- PASS: TestContextV02AutonomousFallbackProtectsPinsUnsafeAndUnsettledGroups (0.01s)
+    --- PASS: TestContextV02AutonomousFallbackProtectsPinsUnsafeAndUnsettledGroups/pinned_decision (0.00s)
+    --- PASS: TestContextV02AutonomousFallbackProtectsPinsUnsafeAndUnsettledGroups/pinned_sibling (0.00s)
+    --- PASS: TestContextV02AutonomousFallbackProtectsPinsUnsafeAndUnsettledGroups/snapshot_pinned_sibling (0.00s)
+    --- PASS: TestContextV02AutonomousFallbackProtectsPinsUnsafeAndUnsettledGroups/unsafe_decision (0.00s)
+    --- PASS: TestContextV02AutonomousFallbackProtectsPinsUnsafeAndUnsettledGroups/unsafe_sibling (0.00s)
+    --- PASS: TestContextV02AutonomousFallbackProtectsPinsUnsafeAndUnsettledGroups/unknown_sibling (0.00s)
+    --- PASS: TestContextV02AutonomousFallbackProtectsPinsUnsafeAndUnsettledGroups/prepared_sibling (0.00s)
+    --- PASS: TestContextV02AutonomousFallbackProtectsPinsUnsafeAndUnsettledGroups/in-flight_sibling (0.00s)
+    --- PASS: TestContextV02AutonomousFallbackProtectsPinsUnsafeAndUnsettledGroups/missing_state (0.00s)
+    --- PASS: TestContextV02AutonomousFallbackProtectsPinsUnsafeAndUnsettledGroups/empty_state (0.00s)
+    --- PASS: TestContextV02AutonomousFallbackProtectsPinsUnsafeAndUnsettledGroups/unrecognized_state (0.00s)
+    --- PASS: TestContextV02AutonomousFallbackProtectsPinsUnsafeAndUnsettledGroups/missing_operation (0.00s)
+=== RUN   TestContextV02AutonomousFallbackCountsOnlySettledExchanges
+=== RUN   TestContextV02AutonomousFallbackCountsOnlySettledExchanges/succeeded
+=== RUN   TestContextV02AutonomousFallbackCountsOnlySettledExchanges/failed_known
+=== RUN   TestContextV02AutonomousFallbackCountsOnlySettledExchanges/denied
+=== RUN   TestContextV02AutonomousFallbackCountsOnlySettledExchanges/unsettled-latest-unsafe-false
+=== RUN   TestContextV02AutonomousFallbackCountsOnlySettledExchanges/unsettled-latest-unsafe-true
+--- PASS: TestContextV02AutonomousFallbackCountsOnlySettledExchanges (0.01s)
+    --- PASS: TestContextV02AutonomousFallbackCountsOnlySettledExchanges/succeeded (0.00s)
+    --- PASS: TestContextV02AutonomousFallbackCountsOnlySettledExchanges/failed_known (0.00s)
+    --- PASS: TestContextV02AutonomousFallbackCountsOnlySettledExchanges/denied (0.00s)
+    --- PASS: TestContextV02AutonomousFallbackCountsOnlySettledExchanges/unsettled-latest-unsafe-false (0.00s)
+    --- PASS: TestContextV02AutonomousFallbackCountsOnlySettledExchanges/unsettled-latest-unsafe-true (0.00s)
+=== RUN   TestContextV02AutonomousFallbackLeavesStandaloneMessagesRaw
+--- PASS: TestContextV02AutonomousFallbackLeavesStandaloneMessagesRaw (0.00s)
+=== RUN   TestContextV02AutonomousFallbackRejectsIncompleteAndMalformedGroups
+=== RUN   TestContextV02AutonomousFallbackRejectsIncompleteAndMalformedGroups/missing_old_sibling
+=== RUN   TestContextV02AutonomousFallbackRejectsIncompleteAndMalformedGroups/missing_latest_sibling
+=== RUN   TestContextV02AutonomousFallbackRejectsIncompleteAndMalformedGroups/duplicate_sibling
+=== RUN   TestContextV02AutonomousFallbackRejectsIncompleteAndMalformedGroups/unmatched_sibling
+=== RUN   TestContextV02AutonomousFallbackRejectsIncompleteAndMalformedGroups/non-assistant_decision
+=== RUN   TestContextV02AutonomousFallbackRejectsIncompleteAndMalformedGroups/orphan_result
+--- PASS: TestContextV02AutonomousFallbackRejectsIncompleteAndMalformedGroups (0.00s)
+    --- PASS: TestContextV02AutonomousFallbackRejectsIncompleteAndMalformedGroups/missing_old_sibling (0.00s)
+    --- PASS: TestContextV02AutonomousFallbackRejectsIncompleteAndMalformedGroups/missing_latest_sibling (0.00s)
+    --- PASS: TestContextV02AutonomousFallbackRejectsIncompleteAndMalformedGroups/duplicate_sibling (0.00s)
+    --- PASS: TestContextV02AutonomousFallbackRejectsIncompleteAndMalformedGroups/unmatched_sibling (0.00s)
+    --- PASS: TestContextV02AutonomousFallbackRejectsIncompleteAndMalformedGroups/non-assistant_decision (0.00s)
+    --- PASS: TestContextV02AutonomousFallbackRejectsIncompleteAndMalformedGroups/orphan_result (0.00s)
+=== RUN   TestContextV02RealUserTurnsDisableAutonomousFallback
+=== RUN   TestContextV02RealUserTurnsDisableAutonomousFallback/origin--keep-1
+=== RUN   TestContextV02RealUserTurnsDisableAutonomousFallback/origin--keep-2
+=== RUN   TestContextV02RealUserTurnsDisableAutonomousFallback/origin--keep-3
+=== RUN   TestContextV02RealUserTurnsDisableAutonomousFallback/origin-host_input-keep-1
+=== RUN   TestContextV02RealUserTurnsDisableAutonomousFallback/origin-host_input-keep-2
+=== RUN   TestContextV02RealUserTurnsDisableAutonomousFallback/origin-host_input-keep-3
+=== RUN   TestContextV02RealUserTurnsDisableAutonomousFallback/origin-agent_inbox-keep-1
+=== RUN   TestContextV02RealUserTurnsDisableAutonomousFallback/origin-agent_inbox-keep-2
+=== RUN   TestContextV02RealUserTurnsDisableAutonomousFallback/origin-agent_inbox-keep-3
+=== RUN   TestContextV02RealUserTurnsDisableAutonomousFallback/origin-context_summary-keep-1
+=== RUN   TestContextV02RealUserTurnsDisableAutonomousFallback/origin-context_summary-keep-2
+=== RUN   TestContextV02RealUserTurnsDisableAutonomousFallback/origin-context_summary-keep-3
+--- PASS: TestContextV02RealUserTurnsDisableAutonomousFallback (0.00s)
+    --- PASS: TestContextV02RealUserTurnsDisableAutonomousFallback/origin--keep-1 (0.00s)
+    --- PASS: TestContextV02RealUserTurnsDisableAutonomousFallback/origin--keep-2 (0.00s)
+    --- PASS: TestContextV02RealUserTurnsDisableAutonomousFallback/origin--keep-3 (0.00s)
+    --- PASS: TestContextV02RealUserTurnsDisableAutonomousFallback/origin-host_input-keep-1 (0.00s)
+    --- PASS: TestContextV02RealUserTurnsDisableAutonomousFallback/origin-host_input-keep-2 (0.00s)
+    --- PASS: TestContextV02RealUserTurnsDisableAutonomousFallback/origin-host_input-keep-3 (0.00s)
+    --- PASS: TestContextV02RealUserTurnsDisableAutonomousFallback/origin-agent_inbox-keep-1 (0.00s)
+    --- PASS: TestContextV02RealUserTurnsDisableAutonomousFallback/origin-agent_inbox-keep-2 (0.00s)
+    --- PASS: TestContextV02RealUserTurnsDisableAutonomousFallback/origin-agent_inbox-keep-3 (0.00s)
+    --- PASS: TestContextV02RealUserTurnsDisableAutonomousFallback/origin-context_summary-keep-1 (0.00s)
+    --- PASS: TestContextV02RealUserTurnsDisableAutonomousFallback/origin-context_summary-keep-2 (0.00s)
+    --- PASS: TestContextV02RealUserTurnsDisableAutonomousFallback/origin-context_summary-keep-3 (0.00s)
+=== RUN   TestContextV04PolicyAndLegacyFingerprint
+--- PASS: TestContextV04PolicyAndLegacyFingerprint (0.00s)
+=== RUN   TestContextV04SettledModeIsExplicitAndIndependent
+=== RUN   TestContextV04SettledModeIsExplicitAndIndependent/keep-1
+=== RUN   TestContextV04SettledModeIsExplicitAndIndependent/keep-2
+=== RUN   TestContextV04SettledModeIsExplicitAndIndependent/keep-3
+=== RUN   TestContextV04SettledModeIsExplicitAndIndependent/keep-4
+=== RUN   TestContextV04SettledModeIsExplicitAndIndependent/keep-5
+--- PASS: TestContextV04SettledModeIsExplicitAndIndependent (0.00s)
+    --- PASS: TestContextV04SettledModeIsExplicitAndIndependent/keep-1 (0.00s)
+    --- PASS: TestContextV04SettledModeIsExplicitAndIndependent/keep-2 (0.00s)
+    --- PASS: TestContextV04SettledModeIsExplicitAndIndependent/keep-3 (0.00s)
+    --- PASS: TestContextV04SettledModeIsExplicitAndIndependent/keep-4 (0.00s)
+    --- PASS: TestContextV04SettledModeIsExplicitAndIndependent/keep-5 (0.00s)
+=== RUN   TestContextV04SettledEligibilitySharedByMicroAndSemantic
+=== RUN   TestContextV04SettledEligibilitySharedByMicroAndSemantic/pinned_decision
+=== RUN   TestContextV04SettledEligibilitySharedByMicroAndSemantic/pinned_sibling
+=== RUN   TestContextV04SettledEligibilitySharedByMicroAndSemantic/snapshot_pin
+=== RUN   TestContextV04SettledEligibilitySharedByMicroAndSemantic/unsafe_decision
+=== RUN   TestContextV04SettledEligibilitySharedByMicroAndSemantic/unsafe_sibling
+=== RUN   TestContextV04SettledEligibilitySharedByMicroAndSemantic/unknown
+=== RUN   TestContextV04SettledEligibilitySharedByMicroAndSemantic/prepared
+=== RUN   TestContextV04SettledEligibilitySharedByMicroAndSemantic/inflight
+=== RUN   TestContextV04SettledEligibilitySharedByMicroAndSemantic/missing_state
+=== RUN   TestContextV04SettledEligibilitySharedByMicroAndSemantic/future_state
+=== RUN   TestContextV04SettledEligibilitySharedByMicroAndSemantic/missing_operation
+=== RUN   TestContextV04SettledEligibilitySharedByMicroAndSemantic/unobserved
+=== RUN   TestContextV04SettledEligibilitySharedByMicroAndSemantic/missing_observation
+--- PASS: TestContextV04SettledEligibilitySharedByMicroAndSemantic (0.01s)
+    --- PASS: TestContextV04SettledEligibilitySharedByMicroAndSemantic/pinned_decision (0.00s)
+    --- PASS: TestContextV04SettledEligibilitySharedByMicroAndSemantic/pinned_sibling (0.00s)
+    --- PASS: TestContextV04SettledEligibilitySharedByMicroAndSemantic/snapshot_pin (0.00s)
+    --- PASS: TestContextV04SettledEligibilitySharedByMicroAndSemantic/unsafe_decision (0.00s)
+    --- PASS: TestContextV04SettledEligibilitySharedByMicroAndSemantic/unsafe_sibling (0.00s)
+    --- PASS: TestContextV04SettledEligibilitySharedByMicroAndSemantic/unknown (0.00s)
+    --- PASS: TestContextV04SettledEligibilitySharedByMicroAndSemantic/prepared (0.00s)
+    --- PASS: TestContextV04SettledEligibilitySharedByMicroAndSemantic/inflight (0.00s)
+    --- PASS: TestContextV04SettledEligibilitySharedByMicroAndSemantic/missing_state (0.00s)
+    --- PASS: TestContextV04SettledEligibilitySharedByMicroAndSemantic/future_state (0.00s)
+    --- PASS: TestContextV04SettledEligibilitySharedByMicroAndSemantic/missing_operation (0.00s)
+    --- PASS: TestContextV04SettledEligibilitySharedByMicroAndSemantic/unobserved (0.00s)
+    --- PASS: TestContextV04SettledEligibilitySharedByMicroAndSemantic/missing_observation (0.00s)
+=== RUN   TestContextV04OnlyObservedTerminalGroupsCountTowardRetention
+=== RUN   TestContextV04OnlyObservedTerminalGroupsCountTowardRetention/unknown
+=== RUN   TestContextV04OnlyObservedTerminalGroupsCountTowardRetention/prepared
+=== RUN   TestContextV04OnlyObservedTerminalGroupsCountTowardRetention/inflight
+=== RUN   TestContextV04OnlyObservedTerminalGroupsCountTowardRetention/missing_state
+=== RUN   TestContextV04OnlyObservedTerminalGroupsCountTowardRetention/unobserved
+=== RUN   TestContextV04OnlyObservedTerminalGroupsCountTowardRetention/missing_observation
+=== RUN   TestContextV04OnlyObservedTerminalGroupsCountTowardRetention/unsafe
+--- PASS: TestContextV04OnlyObservedTerminalGroupsCountTowardRetention (0.01s)
+    --- PASS: TestContextV04OnlyObservedTerminalGroupsCountTowardRetention/unknown (0.00s)
+    --- PASS: TestContextV04OnlyObservedTerminalGroupsCountTowardRetention/prepared (0.00s)
+    --- PASS: TestContextV04OnlyObservedTerminalGroupsCountTowardRetention/inflight (0.00s)
+    --- PASS: TestContextV04OnlyObservedTerminalGroupsCountTowardRetention/missing_state (0.00s)
+    --- PASS: TestContextV04OnlyObservedTerminalGroupsCountTowardRetention/unobserved (0.00s)
+    --- PASS: TestContextV04OnlyObservedTerminalGroupsCountTowardRetention/missing_observation (0.00s)
+    --- PASS: TestContextV04OnlyObservedTerminalGroupsCountTowardRetention/unsafe (0.00s)
+=== RUN   TestContextV04PreservesInstructionsPinsAndRawSuffix
+--- PASS: TestContextV04PreservesInstructionsPinsAndRawSuffix (0.00s)
+=== RUN   TestContextV04IncompleteGroupsFailClosed
+--- PASS: TestContextV04IncompleteGroupsFailClosed (0.00s)
+=== RUN   TestContextV04ObservationMetadataCloneIsolation
+--- PASS: TestContextV04ObservationMetadataCloneIsolation (0.00s)
+=== RUN   TestContextV04RootPublicAPITwentyToolExchanges
+=== RUN   TestContextV04RootPublicAPITwentyToolExchanges/legacy_default
+    context_v04_test.go:452: compaction changed authoritative Goal/Input/checklist/budget
+=== RUN   TestContextV04RootPublicAPITwentyToolExchanges/settled_exchange
+    context_v04_test.go:452: compaction changed authoritative Goal/Input/checklist/budget
+--- FAIL: TestContextV04RootPublicAPITwentyToolExchanges (0.79s)
+    --- FAIL: TestContextV04RootPublicAPITwentyToolExchanges/legacy_default (0.02s)
+    --- FAIL: TestContextV04RootPublicAPITwentyToolExchanges/settled_exchange (0.77s)
+FAIL
+FAIL	github.com/crawford/agent-runtime	0.952s
+FAIL
+
+=== context unit/compatibility run 2026-12-07T04:17:24+00:00 ===
+=== RUN   TestContextV02PolicyNormalization
+=== RUN   TestContextV02PolicyNormalization/unknown_window
+=== RUN   TestContextV02PolicyNormalization/unknown_protocol
+=== RUN   TestContextV02PolicyNormalization/negative
+=== RUN   TestContextV02PolicyNormalization/target
+=== RUN   TestContextV02PolicyNormalization/percent
+=== RUN   TestContextV02PolicyNormalization/reversed_limits
+=== RUN   TestContextV02PolicyNormalization/no_input
+=== RUN   TestContextV02PolicyNormalization/preview
+--- PASS: TestContextV02PolicyNormalization (0.00s)
+    --- PASS: TestContextV02PolicyNormalization/unknown_window (0.00s)
+    --- PASS: TestContextV02PolicyNormalization/unknown_protocol (0.00s)
+    --- PASS: TestContextV02PolicyNormalization/negative (0.00s)
+    --- PASS: TestContextV02PolicyNormalization/target (0.00s)
+    --- PASS: TestContextV02PolicyNormalization/percent (0.00s)
+    --- PASS: TestContextV02PolicyNormalization/reversed_limits (0.00s)
+    --- PASS: TestContextV02PolicyNormalization/no_input (0.00s)
+    --- PASS: TestContextV02PolicyNormalization/preview (0.00s)
+=== RUN   TestContextV02EstimationCountsCompleteRequest
+--- PASS: TestContextV02EstimationCountsCompleteRequest (0.00s)
+=== RUN   TestContextV02ToolGroupsAndPinnedRecentAreProtected
+--- PASS: TestContextV02ToolGroupsAndPinnedRecentAreProtected (0.00s)
+=== RUN   TestContextV02MicrocompactRequiresStoredArtifact
+--- PASS: TestContextV02MicrocompactRequiresStoredArtifact (0.00s)
+=== RUN   TestContextV02SummaryProtocolAndInputTrust
+--- PASS: TestContextV02SummaryProtocolAndInputTrust (0.00s)
+=== RUN   TestContextV02ProjectionSourceRevisionSuffixAndPin
+--- PASS: TestContextV02ProjectionSourceRevisionSuffixAndPin (0.00s)
+=== RUN   TestContextV02ManifestPreservesReferences
+--- PASS: TestContextV02ManifestPreservesReferences (0.00s)
+=== RUN   TestContextV02CommitAndFailureArePersistentAndHistoryImmutable
+=== RUN   TestContextV02CommitAndFailureArePersistentAndHistoryImmutable/success
+=== RUN   TestContextV02CommitAndFailureArePersistentAndHistoryImmutable/invalid_reference
+=== RUN   TestContextV02CommitAndFailureArePersistentAndHistoryImmutable/tool_call
+=== RUN   TestContextV02CommitAndFailureArePersistentAndHistoryImmutable/empty
+--- PASS: TestContextV02CommitAndFailureArePersistentAndHistoryImmutable (0.00s)
+    --- PASS: TestContextV02CommitAndFailureArePersistentAndHistoryImmutable/success (0.00s)
+    --- PASS: TestContextV02CommitAndFailureArePersistentAndHistoryImmutable/invalid_reference (0.00s)
+    --- PASS: TestContextV02CommitAndFailureArePersistentAndHistoryImmutable/tool_call (0.00s)
+    --- PASS: TestContextV02CommitAndFailureArePersistentAndHistoryImmutable/empty (0.00s)
+=== RUN   TestContextV02CASRejectsRewriteButAcceptsSuffix
+=== RUN   TestContextV02CASRejectsRewriteButAcceptsSuffix/false
+=== RUN   TestContextV02CASRejectsRewriteButAcceptsSuffix/true
+--- PASS: TestContextV02CASRejectsRewriteButAcceptsSuffix (0.00s)
+    --- PASS: TestContextV02CASRejectsRewriteButAcceptsSuffix/false (0.00s)
+    --- PASS: TestContextV02CASRejectsRewriteButAcceptsSuffix/true (0.00s)
+=== RUN   TestContextV02InstallPersistenceFailureRetainsOldView
+--- PASS: TestContextV02InstallPersistenceFailureRetainsOldView (0.00s)
+=== RUN   TestContextV02ForkUsesValidatedProjection
+--- PASS: TestContextV02ForkUsesValidatedProjection (0.00s)
+=== RUN   TestContextV02SummaryFailureRetainsExistingView
+--- PASS: TestContextV02SummaryFailureRetainsExistingView (0.00s)
+=== RUN   TestContextV02NonReducingSummaryRejected
+--- PASS: TestContextV02NonReducingSummaryRejected (0.00s)
+=== RUN   TestContextV02SummaryRequestLimitsPauseBeforeDispatch
+=== RUN   TestContextV02SummaryRequestLimitsPauseBeforeDispatch/run
+=== RUN   TestContextV02SummaryRequestLimitsPauseBeforeDispatch/cycle
+--- PASS: TestContextV02SummaryRequestLimitsPauseBeforeDispatch (0.00s)
+    --- PASS: TestContextV02SummaryRequestLimitsPauseBeforeDispatch/run (0.00s)
+    --- PASS: TestContextV02SummaryRequestLimitsPauseBeforeDispatch/cycle (0.00s)
+=== RUN   TestContextV02UnfittablePinnedContextPauses
+--- PASS: TestContextV02UnfittablePinnedContextPauses (0.00s)
+=== RUN   TestContextV02UnknownToolStateAndWholeRecentTurnProtected
+--- PASS: TestContextV02UnknownToolStateAndWholeRecentTurnProtected (0.00s)
+=== RUN   TestContextV02MicrocompactControllerStoresBeforeInstall
+=== RUN   TestContextV02MicrocompactControllerStoresBeforeInstall/success
+=== RUN   TestContextV02MicrocompactControllerStoresBeforeInstall/put_failure
+=== RUN   TestContextV02MicrocompactControllerStoresBeforeInstall/corrupt_read
+--- PASS: TestContextV02MicrocompactControllerStoresBeforeInstall (0.01s)
+    --- PASS: TestContextV02MicrocompactControllerStoresBeforeInstall/success (0.00s)
+    --- PASS: TestContextV02MicrocompactControllerStoresBeforeInstall/put_failure (0.00s)
+    --- PASS: TestContextV02MicrocompactControllerStoresBeforeInstall/corrupt_read (0.00s)
+=== RUN   TestContextV02EngineCompactionUsesSharedLedger
+=== RUN   TestContextV02EngineCompactionUsesSharedLedger/success
+=== RUN   TestContextV02EngineCompactionUsesSharedLedger/forbidden_tools
+=== RUN   TestContextV02EngineCompactionUsesSharedLedger/invalid_summary
+=== RUN   TestContextV02EngineCompactionUsesSharedLedger/unknown_usage
+--- PASS: TestContextV02EngineCompactionUsesSharedLedger (0.06s)
+    --- PASS: TestContextV02EngineCompactionUsesSharedLedger/success (0.02s)
+    --- PASS: TestContextV02EngineCompactionUsesSharedLedger/forbidden_tools (0.01s)
+    --- PASS: TestContextV02EngineCompactionUsesSharedLedger/invalid_summary (0.01s)
+    --- PASS: TestContextV02EngineCompactionUsesSharedLedger/unknown_usage (0.01s)
+=== RUN   TestContextV02SummaryCarriesArchivedArtifactIntoForkProjection
+--- PASS: TestContextV02SummaryCarriesArchivedArtifactIntoForkProjection (0.00s)
+=== RUN   TestContextV02AutonomousFallbackKeepsConfiguredSettledExchanges
+=== RUN   TestContextV02AutonomousFallbackKeepsConfiguredSettledExchanges/keep-1
+=== RUN   TestContextV02AutonomousFallbackKeepsConfiguredSettledExchanges/keep-2
+=== RUN   TestContextV02AutonomousFallbackKeepsConfiguredSettledExchanges/keep-3
+=== RUN   TestContextV02AutonomousFallbackKeepsConfiguredSettledExchanges/keep-4
+=== RUN   TestContextV02AutonomousFallbackKeepsConfiguredSettledExchanges/keep-5
+--- PASS: TestContextV02AutonomousFallbackKeepsConfiguredSettledExchanges (0.00s)
+    --- PASS: TestContextV02AutonomousFallbackKeepsConfiguredSettledExchanges/keep-1 (0.00s)
+    --- PASS: TestContextV02AutonomousFallbackKeepsConfiguredSettledExchanges/keep-2 (0.00s)
+    --- PASS: TestContextV02AutonomousFallbackKeepsConfiguredSettledExchanges/keep-3 (0.00s)
+    --- PASS: TestContextV02AutonomousFallbackKeepsConfiguredSettledExchanges/keep-4 (0.00s)
+    --- PASS: TestContextV02AutonomousFallbackKeepsConfiguredSettledExchanges/keep-5 (0.00s)
+=== RUN   TestContextV02AutonomousFallbackProtectsPinsUnsafeAndUnsettledGroups
+=== RUN   TestContextV02AutonomousFallbackProtectsPinsUnsafeAndUnsettledGroups/pinned_decision
+=== RUN   TestContextV02AutonomousFallbackProtectsPinsUnsafeAndUnsettledGroups/pinned_sibling
+=== RUN   TestContextV02AutonomousFallbackProtectsPinsUnsafeAndUnsettledGroups/snapshot_pinned_sibling
+=== RUN   TestContextV02AutonomousFallbackProtectsPinsUnsafeAndUnsettledGroups/unsafe_decision
+=== RUN   TestContextV02AutonomousFallbackProtectsPinsUnsafeAndUnsettledGroups/unsafe_sibling
+=== RUN   TestContextV02AutonomousFallbackProtectsPinsUnsafeAndUnsettledGroups/unknown_sibling
+=== RUN   TestContextV02AutonomousFallbackProtectsPinsUnsafeAndUnsettledGroups/prepared_sibling
+=== RUN   TestContextV02AutonomousFallbackProtectsPinsUnsafeAndUnsettledGroups/in-flight_sibling
+=== RUN   TestContextV02AutonomousFallbackProtectsPinsUnsafeAndUnsettledGroups/missing_state
+=== RUN   TestContextV02AutonomousFallbackProtectsPinsUnsafeAndUnsettledGroups/empty_state
+=== RUN   TestContextV02AutonomousFallbackProtectsPinsUnsafeAndUnsettledGroups/unrecognized_state
+=== RUN   TestContextV02AutonomousFallbackProtectsPinsUnsafeAndUnsettledGroups/missing_operation
+--- PASS: TestContextV02AutonomousFallbackProtectsPinsUnsafeAndUnsettledGroups (0.01s)
+    --- PASS: TestContextV02AutonomousFallbackProtectsPinsUnsafeAndUnsettledGroups/pinned_decision (0.00s)
+    --- PASS: TestContextV02AutonomousFallbackProtectsPinsUnsafeAndUnsettledGroups/pinned_sibling (0.00s)
+    --- PASS: TestContextV02AutonomousFallbackProtectsPinsUnsafeAndUnsettledGroups/snapshot_pinned_sibling (0.00s)
+    --- PASS: TestContextV02AutonomousFallbackProtectsPinsUnsafeAndUnsettledGroups/unsafe_decision (0.00s)
+    --- PASS: TestContextV02AutonomousFallbackProtectsPinsUnsafeAndUnsettledGroups/unsafe_sibling (0.00s)
+    --- PASS: TestContextV02AutonomousFallbackProtectsPinsUnsafeAndUnsettledGroups/unknown_sibling (0.00s)
+    --- PASS: TestContextV02AutonomousFallbackProtectsPinsUnsafeAndUnsettledGroups/prepared_sibling (0.00s)
+    --- PASS: TestContextV02AutonomousFallbackProtectsPinsUnsafeAndUnsettledGroups/in-flight_sibling (0.00s)
+    --- PASS: TestContextV02AutonomousFallbackProtectsPinsUnsafeAndUnsettledGroups/missing_state (0.00s)
+    --- PASS: TestContextV02AutonomousFallbackProtectsPinsUnsafeAndUnsettledGroups/empty_state (0.00s)
+    --- PASS: TestContextV02AutonomousFallbackProtectsPinsUnsafeAndUnsettledGroups/unrecognized_state (0.00s)
+    --- PASS: TestContextV02AutonomousFallbackProtectsPinsUnsafeAndUnsettledGroups/missing_operation (0.00s)
+=== RUN   TestContextV02AutonomousFallbackCountsOnlySettledExchanges
+=== RUN   TestContextV02AutonomousFallbackCountsOnlySettledExchanges/succeeded
+=== RUN   TestContextV02AutonomousFallbackCountsOnlySettledExchanges/failed_known
+=== RUN   TestContextV02AutonomousFallbackCountsOnlySettledExchanges/denied
+=== RUN   TestContextV02AutonomousFallbackCountsOnlySettledExchanges/unsettled-latest-unsafe-false
+=== RUN   TestContextV02AutonomousFallbackCountsOnlySettledExchanges/unsettled-latest-unsafe-true
+--- PASS: TestContextV02AutonomousFallbackCountsOnlySettledExchanges (0.00s)
+    --- PASS: TestContextV02AutonomousFallbackCountsOnlySettledExchanges/succeeded (0.00s)
+    --- PASS: TestContextV02AutonomousFallbackCountsOnlySettledExchanges/failed_known (0.00s)
+    --- PASS: TestContextV02AutonomousFallbackCountsOnlySettledExchanges/denied (0.00s)
+    --- PASS: TestContextV02AutonomousFallbackCountsOnlySettledExchanges/unsettled-latest-unsafe-false (0.00s)
+    --- PASS: TestContextV02AutonomousFallbackCountsOnlySettledExchanges/unsettled-latest-unsafe-true (0.00s)
+=== RUN   TestContextV02AutonomousFallbackLeavesStandaloneMessagesRaw
+--- PASS: TestContextV02AutonomousFallbackLeavesStandaloneMessagesRaw (0.00s)
+=== RUN   TestContextV02AutonomousFallbackRejectsIncompleteAndMalformedGroups
+=== RUN   TestContextV02AutonomousFallbackRejectsIncompleteAndMalformedGroups/missing_old_sibling
+=== RUN   TestContextV02AutonomousFallbackRejectsIncompleteAndMalformedGroups/missing_latest_sibling
+=== RUN   TestContextV02AutonomousFallbackRejectsIncompleteAndMalformedGroups/duplicate_sibling
+=== RUN   TestContextV02AutonomousFallbackRejectsIncompleteAndMalformedGroups/unmatched_sibling
+=== RUN   TestContextV02AutonomousFallbackRejectsIncompleteAndMalformedGroups/non-assistant_decision
+=== RUN   TestContextV02AutonomousFallbackRejectsIncompleteAndMalformedGroups/orphan_result
+--- PASS: TestContextV02AutonomousFallbackRejectsIncompleteAndMalformedGroups (0.00s)
+    --- PASS: TestContextV02AutonomousFallbackRejectsIncompleteAndMalformedGroups/missing_old_sibling (0.00s)
+    --- PASS: TestContextV02AutonomousFallbackRejectsIncompleteAndMalformedGroups/missing_latest_sibling (0.00s)
+    --- PASS: TestContextV02AutonomousFallbackRejectsIncompleteAndMalformedGroups/duplicate_sibling (0.00s)
+    --- PASS: TestContextV02AutonomousFallbackRejectsIncompleteAndMalformedGroups/unmatched_sibling (0.00s)
+    --- PASS: TestContextV02AutonomousFallbackRejectsIncompleteAndMalformedGroups/non-assistant_decision (0.00s)
+    --- PASS: TestContextV02AutonomousFallbackRejectsIncompleteAndMalformedGroups/orphan_result (0.00s)
+=== RUN   TestContextV02RealUserTurnsDisableAutonomousFallback
+=== RUN   TestContextV02RealUserTurnsDisableAutonomousFallback/origin--keep-1
+=== RUN   TestContextV02RealUserTurnsDisableAutonomousFallback/origin--keep-2
+=== RUN   TestContextV02RealUserTurnsDisableAutonomousFallback/origin--keep-3
+=== RUN   TestContextV02RealUserTurnsDisableAutonomousFallback/origin-host_input-keep-1
+=== RUN   TestContextV02RealUserTurnsDisableAutonomousFallback/origin-host_input-keep-2
+=== RUN   TestContextV02RealUserTurnsDisableAutonomousFallback/origin-host_input-keep-3
+=== RUN   TestContextV02RealUserTurnsDisableAutonomousFallback/origin-agent_inbox-keep-1
+=== RUN   TestContextV02RealUserTurnsDisableAutonomousFallback/origin-agent_inbox-keep-2
+=== RUN   TestContextV02RealUserTurnsDisableAutonomousFallback/origin-agent_inbox-keep-3
+=== RUN   TestContextV02RealUserTurnsDisableAutonomousFallback/origin-context_summary-keep-1
+=== RUN   TestContextV02RealUserTurnsDisableAutonomousFallback/origin-context_summary-keep-2
+=== RUN   TestContextV02RealUserTurnsDisableAutonomousFallback/origin-context_summary-keep-3
+--- PASS: TestContextV02RealUserTurnsDisableAutonomousFallback (0.01s)
+    --- PASS: TestContextV02RealUserTurnsDisableAutonomousFallback/origin--keep-1 (0.00s)
+    --- PASS: TestContextV02RealUserTurnsDisableAutonomousFallback/origin--keep-2 (0.00s)
+    --- PASS: TestContextV02RealUserTurnsDisableAutonomousFallback/origin--keep-3 (0.00s)
+    --- PASS: TestContextV02RealUserTurnsDisableAutonomousFallback/origin-host_input-keep-1 (0.00s)
+    --- PASS: TestContextV02RealUserTurnsDisableAutonomousFallback/origin-host_input-keep-2 (0.00s)
+    --- PASS: TestContextV02RealUserTurnsDisableAutonomousFallback/origin-host_input-keep-3 (0.00s)
+    --- PASS: TestContextV02RealUserTurnsDisableAutonomousFallback/origin-agent_inbox-keep-1 (0.00s)
+    --- PASS: TestContextV02RealUserTurnsDisableAutonomousFallback/origin-agent_inbox-keep-2 (0.00s)
+    --- PASS: TestContextV02RealUserTurnsDisableAutonomousFallback/origin-agent_inbox-keep-3 (0.00s)
+    --- PASS: TestContextV02RealUserTurnsDisableAutonomousFallback/origin-context_summary-keep-1 (0.00s)
+    --- PASS: TestContextV02RealUserTurnsDisableAutonomousFallback/origin-context_summary-keep-2 (0.00s)
+    --- PASS: TestContextV02RealUserTurnsDisableAutonomousFallback/origin-context_summary-keep-3 (0.00s)
+=== RUN   TestContextV04PolicyAndLegacyFingerprint
+--- PASS: TestContextV04PolicyAndLegacyFingerprint (0.00s)
+=== RUN   TestContextV04SettledModeIsExplicitAndIndependent
+=== RUN   TestContextV04SettledModeIsExplicitAndIndependent/keep-1
+=== RUN   TestContextV04SettledModeIsExplicitAndIndependent/keep-2
+=== RUN   TestContextV04SettledModeIsExplicitAndIndependent/keep-3
+=== RUN   TestContextV04SettledModeIsExplicitAndIndependent/keep-4
+=== RUN   TestContextV04SettledModeIsExplicitAndIndependent/keep-5
+--- PASS: TestContextV04SettledModeIsExplicitAndIndependent (0.00s)
+    --- PASS: TestContextV04SettledModeIsExplicitAndIndependent/keep-1 (0.00s)
+    --- PASS: TestContextV04SettledModeIsExplicitAndIndependent/keep-2 (0.00s)
+    --- PASS: TestContextV04SettledModeIsExplicitAndIndependent/keep-3 (0.00s)
+    --- PASS: TestContextV04SettledModeIsExplicitAndIndependent/keep-4 (0.00s)
+    --- PASS: TestContextV04SettledModeIsExplicitAndIndependent/keep-5 (0.00s)
+=== RUN   TestContextV04SettledEligibilitySharedByMicroAndSemantic
+=== RUN   TestContextV04SettledEligibilitySharedByMicroAndSemantic/pinned_decision
+=== RUN   TestContextV04SettledEligibilitySharedByMicroAndSemantic/pinned_sibling
+=== RUN   TestContextV04SettledEligibilitySharedByMicroAndSemantic/snapshot_pin
+=== RUN   TestContextV04SettledEligibilitySharedByMicroAndSemantic/unsafe_decision
+=== RUN   TestContextV04SettledEligibilitySharedByMicroAndSemantic/unsafe_sibling
+=== RUN   TestContextV04SettledEligibilitySharedByMicroAndSemantic/unknown
+=== RUN   TestContextV04SettledEligibilitySharedByMicroAndSemantic/prepared
+=== RUN   TestContextV04SettledEligibilitySharedByMicroAndSemantic/inflight
+=== RUN   TestContextV04SettledEligibilitySharedByMicroAndSemantic/missing_state
+=== RUN   TestContextV04SettledEligibilitySharedByMicroAndSemantic/future_state
+=== RUN   TestContextV04SettledEligibilitySharedByMicroAndSemantic/missing_operation
+=== RUN   TestContextV04SettledEligibilitySharedByMicroAndSemantic/unobserved
+=== RUN   TestContextV04SettledEligibilitySharedByMicroAndSemantic/missing_observation
+--- PASS: TestContextV04SettledEligibilitySharedByMicroAndSemantic (0.01s)
+    --- PASS: TestContextV04SettledEligibilitySharedByMicroAndSemantic/pinned_decision (0.00s)
+    --- PASS: TestContextV04SettledEligibilitySharedByMicroAndSemantic/pinned_sibling (0.00s)
+    --- PASS: TestContextV04SettledEligibilitySharedByMicroAndSemantic/snapshot_pin (0.00s)
+    --- PASS: TestContextV04SettledEligibilitySharedByMicroAndSemantic/unsafe_decision (0.00s)
+    --- PASS: TestContextV04SettledEligibilitySharedByMicroAndSemantic/unsafe_sibling (0.00s)
+    --- PASS: TestContextV04SettledEligibilitySharedByMicroAndSemantic/unknown (0.00s)
+    --- PASS: TestContextV04SettledEligibilitySharedByMicroAndSemantic/prepared (0.00s)
+    --- PASS: TestContextV04SettledEligibilitySharedByMicroAndSemantic/inflight (0.00s)
+    --- PASS: TestContextV04SettledEligibilitySharedByMicroAndSemantic/missing_state (0.00s)
+    --- PASS: TestContextV04SettledEligibilitySharedByMicroAndSemantic/future_state (0.00s)
+    --- PASS: TestContextV04SettledEligibilitySharedByMicroAndSemantic/missing_operation (0.00s)
+    --- PASS: TestContextV04SettledEligibilitySharedByMicroAndSemantic/unobserved (0.00s)
+    --- PASS: TestContextV04SettledEligibilitySharedByMicroAndSemantic/missing_observation (0.00s)
+=== RUN   TestContextV04OnlyObservedTerminalGroupsCountTowardRetention
+=== RUN   TestContextV04OnlyObservedTerminalGroupsCountTowardRetention/unknown
+=== RUN   TestContextV04OnlyObservedTerminalGroupsCountTowardRetention/prepared
+=== RUN   TestContextV04OnlyObservedTerminalGroupsCountTowardRetention/inflight
+=== RUN   TestContextV04OnlyObservedTerminalGroupsCountTowardRetention/missing_state
+=== RUN   TestContextV04OnlyObservedTerminalGroupsCountTowardRetention/unobserved
+=== RUN   TestContextV04OnlyObservedTerminalGroupsCountTowardRetention/missing_observation
+=== RUN   TestContextV04OnlyObservedTerminalGroupsCountTowardRetention/unsafe
+--- PASS: TestContextV04OnlyObservedTerminalGroupsCountTowardRetention (0.01s)
+    --- PASS: TestContextV04OnlyObservedTerminalGroupsCountTowardRetention/unknown (0.00s)
+    --- PASS: TestContextV04OnlyObservedTerminalGroupsCountTowardRetention/prepared (0.00s)
+    --- PASS: TestContextV04OnlyObservedTerminalGroupsCountTowardRetention/inflight (0.00s)
+    --- PASS: TestContextV04OnlyObservedTerminalGroupsCountTowardRetention/missing_state (0.00s)
+    --- PASS: TestContextV04OnlyObservedTerminalGroupsCountTowardRetention/unobserved (0.00s)
+    --- PASS: TestContextV04OnlyObservedTerminalGroupsCountTowardRetention/missing_observation (0.00s)
+    --- PASS: TestContextV04OnlyObservedTerminalGroupsCountTowardRetention/unsafe (0.00s)
+=== RUN   TestContextV04PreservesInstructionsPinsAndRawSuffix
+--- PASS: TestContextV04PreservesInstructionsPinsAndRawSuffix (0.00s)
+=== RUN   TestContextV04IncompleteGroupsFailClosed
+--- PASS: TestContextV04IncompleteGroupsFailClosed (0.00s)
+=== RUN   TestContextV04ObservationMetadataCloneIsolation
+--- PASS: TestContextV04ObservationMetadataCloneIsolation (0.00s)
+=== RUN   TestContextV04RootPublicAPITwentyToolExchanges
+=== RUN   TestContextV04RootPublicAPITwentyToolExchanges/legacy_default
+    context_v04_test.go:529: mode=legacy_default state=suspended tools=5 main=5 summary=0 canonical=11 requests_settled=5 budget_tokens=75
+=== RUN   TestContextV04RootPublicAPITwentyToolExchanges/settled_exchange
+    context_v04_test.go:529: mode=settled_exchange state=completed tools=20 main=21 summary=9 canonical=42 requests_settled=30 budget_tokens=450
+--- PASS: TestContextV04RootPublicAPITwentyToolExchanges (1.45s)
+    --- PASS: TestContextV04RootPublicAPITwentyToolExchanges/legacy_default (0.04s)
+    --- PASS: TestContextV04RootPublicAPITwentyToolExchanges/settled_exchange (1.41s)
+PASS
+ok  	github.com/crawford/agent-runtime	1.613s
+
+=== stress root context modes 2026-12-07T04:17:36+00:00 ===
+{
+  "all_operations_observed": true,
+  "all_payloads_exact": true,
+  "all_requests_settled": true,
+  "case": "ordinary-root-single-user-tool-loop",
+  "compactions": 0,
+  "context_window_tokens": 7000,
+  "elapsed_ms": 21.219069,
+  "keep_recent_user_turns": 1,
+  "limitation_reproduced_and_safe": true,
+  "main_calls": 5,
+  "note": "Ordinary single-user autonomous root protects the whole current user turn. This is a safe context boundary and a long-run usability limitation, not a successful 20-exchange run. No runtime was modified.",
+  "observed_at": "2026-12-07T04:17:36.443650382Z",
+  "ordinary_user_goal_preserved": true,
+  "pending": {
+    "id": "eae0a242202dc06f0183c9cf4abd0f8e",
+    "kind": "context_blocked",
+    "prompt": "protected context or first complete group cannot be compressed within model capacity",
+    "expires_at": "0001-01-01T00:00:00Z"
+  },
+  "protection_mode": "whole_user_turn",
+  "reason": "context_blocked",
+  "requested_tool_exchanges": 20,
+  "state": "suspended",
+  "summary_calls": 0,
+  "tool_calls": 5
+}
+{
+  "all_operations_observed": true,
+  "all_payloads_exact": true,
+  "all_requests_settled": true,
+  "case": "ordinary-root-single-user-tool-loop",
+  "compactions": 9,
+  "context_window_tokens": 7000,
+  "elapsed_ms": 743.7492639999999,
+  "explicit_max_summary_requests_per_run": 64,
+  "keep_recent_exchanges": 1,
+  "keep_recent_user_turns": 1,
+  "limitation_reproduced_and_safe": false,
+  "main_calls": 21,
+  "note": "Opt-in settled_exchange retains the exact goal and canonical evidence while projecting old observed terminal exchanges; the explicit stress summary budget does not change SDK defaults.",
+  "observed_at": "2026-12-07T04:17:37.242356015Z",
+  "ordinary_user_goal_preserved": true,
+  "pending": null,
+  "protection_mode": "settled_exchange",
+  "reason": "",
+  "requested_tool_exchanges": 20,
+  "state": "completed",
+  "summary_calls": 9,
+  "tool_calls": 20,
+  "twenty_exchanges_completed_and_safe": true
+}
+
+=== context and clone race run 2026-12-07T04:17:52+00:00 ===
+=== RUN   TestContextV02PolicyNormalization
+=== RUN   TestContextV02PolicyNormalization/unknown_window
+=== RUN   TestContextV02PolicyNormalization/unknown_protocol
+=== RUN   TestContextV02PolicyNormalization/negative
+=== RUN   TestContextV02PolicyNormalization/target
+=== RUN   TestContextV02PolicyNormalization/percent
+=== RUN   TestContextV02PolicyNormalization/reversed_limits
+=== RUN   TestContextV02PolicyNormalization/no_input
+=== RUN   TestContextV02PolicyNormalization/preview
+--- PASS: TestContextV02PolicyNormalization (0.00s)
+    --- PASS: TestContextV02PolicyNormalization/unknown_window (0.00s)
+    --- PASS: TestContextV02PolicyNormalization/unknown_protocol (0.00s)
+    --- PASS: TestContextV02PolicyNormalization/negative (0.00s)
+    --- PASS: TestContextV02PolicyNormalization/target (0.00s)
+    --- PASS: TestContextV02PolicyNormalization/percent (0.00s)
+    --- PASS: TestContextV02PolicyNormalization/reversed_limits (0.00s)
+    --- PASS: TestContextV02PolicyNormalization/no_input (0.00s)
+    --- PASS: TestContextV02PolicyNormalization/preview (0.00s)
+=== RUN   TestContextV02EstimationCountsCompleteRequest
+--- PASS: TestContextV02EstimationCountsCompleteRequest (0.00s)
+=== RUN   TestContextV02ToolGroupsAndPinnedRecentAreProtected
+--- PASS: TestContextV02ToolGroupsAndPinnedRecentAreProtected (0.01s)
+=== RUN   TestContextV02MicrocompactRequiresStoredArtifact
+--- PASS: TestContextV02MicrocompactRequiresStoredArtifact (0.01s)
+=== RUN   TestContextV02SummaryProtocolAndInputTrust
+--- PASS: TestContextV02SummaryProtocolAndInputTrust (0.00s)
+=== RUN   TestContextV02ProjectionSourceRevisionSuffixAndPin
+--- PASS: TestContextV02ProjectionSourceRevisionSuffixAndPin (0.01s)
+=== RUN   TestContextV02ManifestPreservesReferences
+--- PASS: TestContextV02ManifestPreservesReferences (0.00s)
+=== RUN   TestContextV02CommitAndFailureArePersistentAndHistoryImmutable
+=== RUN   TestContextV02CommitAndFailureArePersistentAndHistoryImmutable/success
+=== RUN   TestContextV02CommitAndFailureArePersistentAndHistoryImmutable/invalid_reference
+=== RUN   TestContextV02CommitAndFailureArePersistentAndHistoryImmutable/tool_call
+=== RUN   TestContextV02CommitAndFailureArePersistentAndHistoryImmutable/empty
+--- PASS: TestContextV02CommitAndFailureArePersistentAndHistoryImmutable (0.02s)
+    --- PASS: TestContextV02CommitAndFailureArePersistentAndHistoryImmutable/success (0.01s)
+    --- PASS: TestContextV02CommitAndFailureArePersistentAndHistoryImmutable/invalid_reference (0.00s)
+    --- PASS: TestContextV02CommitAndFailureArePersistentAndHistoryImmutable/tool_call (0.00s)
+    --- PASS: TestContextV02CommitAndFailureArePersistentAndHistoryImmutable/empty (0.00s)
+=== RUN   TestContextV02CASRejectsRewriteButAcceptsSuffix
+=== RUN   TestContextV02CASRejectsRewriteButAcceptsSuffix/false
+=== RUN   TestContextV02CASRejectsRewriteButAcceptsSuffix/true
+--- PASS: TestContextV02CASRejectsRewriteButAcceptsSuffix (0.01s)
+    --- PASS: TestContextV02CASRejectsRewriteButAcceptsSuffix/false (0.01s)
+    --- PASS: TestContextV02CASRejectsRewriteButAcceptsSuffix/true (0.00s)
+=== RUN   TestContextV02InstallPersistenceFailureRetainsOldView
+--- PASS: TestContextV02InstallPersistenceFailureRetainsOldView (0.00s)
+=== RUN   TestContextV02ForkUsesValidatedProjection
+--- PASS: TestContextV02ForkUsesValidatedProjection (0.01s)
+=== RUN   TestContextV02SummaryFailureRetainsExistingView
+--- PASS: TestContextV02SummaryFailureRetainsExistingView (0.00s)
+=== RUN   TestContextV02NonReducingSummaryRejected
+--- PASS: TestContextV02NonReducingSummaryRejected (0.00s)
+=== RUN   TestContextV02SummaryRequestLimitsPauseBeforeDispatch
+=== RUN   TestContextV02SummaryRequestLimitsPauseBeforeDispatch/run
+=== RUN   TestContextV02SummaryRequestLimitsPauseBeforeDispatch/cycle
+--- PASS: TestContextV02SummaryRequestLimitsPauseBeforeDispatch (0.01s)
+    --- PASS: TestContextV02SummaryRequestLimitsPauseBeforeDispatch/run (0.01s)
+    --- PASS: TestContextV02SummaryRequestLimitsPauseBeforeDispatch/cycle (0.01s)
+=== RUN   TestContextV02UnfittablePinnedContextPauses
+--- PASS: TestContextV02UnfittablePinnedContextPauses (0.00s)
+=== RUN   TestContextV02UnknownToolStateAndWholeRecentTurnProtected
+--- PASS: TestContextV02UnknownToolStateAndWholeRecentTurnProtected (0.01s)
+=== RUN   TestContextV02MicrocompactControllerStoresBeforeInstall
+=== RUN   TestContextV02MicrocompactControllerStoresBeforeInstall/success
+=== RUN   TestContextV02MicrocompactControllerStoresBeforeInstall/put_failure
+=== RUN   TestContextV02MicrocompactControllerStoresBeforeInstall/corrupt_read
+--- PASS: TestContextV02MicrocompactControllerStoresBeforeInstall (0.05s)
+    --- PASS: TestContextV02MicrocompactControllerStoresBeforeInstall/success (0.02s)
+    --- PASS: TestContextV02MicrocompactControllerStoresBeforeInstall/put_failure (0.02s)
+    --- PASS: TestContextV02MicrocompactControllerStoresBeforeInstall/corrupt_read (0.02s)
+=== RUN   TestContextV02EngineCompactionUsesSharedLedger
+=== RUN   TestContextV02EngineCompactionUsesSharedLedger/success
+=== RUN   TestContextV02EngineCompactionUsesSharedLedger/forbidden_tools
+=== RUN   TestContextV02EngineCompactionUsesSharedLedger/invalid_summary
+=== RUN   TestContextV02EngineCompactionUsesSharedLedger/unknown_usage
+--- PASS: TestContextV02EngineCompactionUsesSharedLedger (0.62s)
+    --- PASS: TestContextV02EngineCompactionUsesSharedLedger/success (0.20s)
+    --- PASS: TestContextV02EngineCompactionUsesSharedLedger/forbidden_tools (0.14s)
+    --- PASS: TestContextV02EngineCompactionUsesSharedLedger/invalid_summary (0.14s)
+    --- PASS: TestContextV02EngineCompactionUsesSharedLedger/unknown_usage (0.14s)
+=== RUN   TestContextV02SummaryCarriesArchivedArtifactIntoForkProjection
+--- PASS: TestContextV02SummaryCarriesArchivedArtifactIntoForkProjection (0.00s)
+=== RUN   TestContextV02AutonomousFallbackKeepsConfiguredSettledExchanges
+=== RUN   TestContextV02AutonomousFallbackKeepsConfiguredSettledExchanges/keep-1
+=== RUN   TestContextV02AutonomousFallbackKeepsConfiguredSettledExchanges/keep-2
+=== RUN   TestContextV02AutonomousFallbackKeepsConfiguredSettledExchanges/keep-3
+=== RUN   TestContextV02AutonomousFallbackKeepsConfiguredSettledExchanges/keep-4
+=== RUN   TestContextV02AutonomousFallbackKeepsConfiguredSettledExchanges/keep-5
+--- PASS: TestContextV02AutonomousFallbackKeepsConfiguredSettledExchanges (0.04s)
+    --- PASS: TestContextV02AutonomousFallbackKeepsConfiguredSettledExchanges/keep-1 (0.01s)
+    --- PASS: TestContextV02AutonomousFallbackKeepsConfiguredSettledExchanges/keep-2 (0.01s)
+    --- PASS: TestContextV02AutonomousFallbackKeepsConfiguredSettledExchanges/keep-3 (0.01s)
+    --- PASS: TestContextV02AutonomousFallbackKeepsConfiguredSettledExchanges/keep-4 (0.00s)
+    --- PASS: TestContextV02AutonomousFallbackKeepsConfiguredSettledExchanges/keep-5 (0.00s)
+=== RUN   TestContextV02AutonomousFallbackProtectsPinsUnsafeAndUnsettledGroups
+=== RUN   TestContextV02AutonomousFallbackProtectsPinsUnsafeAndUnsettledGroups/pinned_decision
+=== RUN   TestContextV02AutonomousFallbackProtectsPinsUnsafeAndUnsettledGroups/pinned_sibling
+=== RUN   TestContextV02AutonomousFallbackProtectsPinsUnsafeAndUnsettledGroups/snapshot_pinned_sibling
+=== RUN   TestContextV02AutonomousFallbackProtectsPinsUnsafeAndUnsettledGroups/unsafe_decision
+=== RUN   TestContextV02AutonomousFallbackProtectsPinsUnsafeAndUnsettledGroups/unsafe_sibling
+=== RUN   TestContextV02AutonomousFallbackProtectsPinsUnsafeAndUnsettledGroups/unknown_sibling
+=== RUN   TestContextV02AutonomousFallbackProtectsPinsUnsafeAndUnsettledGroups/prepared_sibling
+=== RUN   TestContextV02AutonomousFallbackProtectsPinsUnsafeAndUnsettledGroups/in-flight_sibling
+=== RUN   TestContextV02AutonomousFallbackProtectsPinsUnsafeAndUnsettledGroups/missing_state
+=== RUN   TestContextV02AutonomousFallbackProtectsPinsUnsafeAndUnsettledGroups/empty_state
+=== RUN   TestContextV02AutonomousFallbackProtectsPinsUnsafeAndUnsettledGroups/unrecognized_state
+=== RUN   TestContextV02AutonomousFallbackProtectsPinsUnsafeAndUnsettledGroups/missing_operation
+--- PASS: TestContextV02AutonomousFallbackProtectsPinsUnsafeAndUnsettledGroups (0.09s)
+    --- PASS: TestContextV02AutonomousFallbackProtectsPinsUnsafeAndUnsettledGroups/pinned_decision (0.01s)
+    --- PASS: TestContextV02AutonomousFallbackProtectsPinsUnsafeAndUnsettledGroups/pinned_sibling (0.01s)
+    --- PASS: TestContextV02AutonomousFallbackProtectsPinsUnsafeAndUnsettledGroups/snapshot_pinned_sibling (0.01s)
+    --- PASS: TestContextV02AutonomousFallbackProtectsPinsUnsafeAndUnsettledGroups/unsafe_decision (0.01s)
+    --- PASS: TestContextV02AutonomousFallbackProtectsPinsUnsafeAndUnsettledGroups/unsafe_sibling (0.01s)
+    --- PASS: TestContextV02AutonomousFallbackProtectsPinsUnsafeAndUnsettledGroups/unknown_sibling (0.01s)
+    --- PASS: TestContextV02AutonomousFallbackProtectsPinsUnsafeAndUnsettledGroups/prepared_sibling (0.01s)
+    --- PASS: TestContextV02AutonomousFallbackProtectsPinsUnsafeAndUnsettledGroups/in-flight_sibling (0.01s)
+    --- PASS: TestContextV02AutonomousFallbackProtectsPinsUnsafeAndUnsettledGroups/missing_state (0.01s)
+    --- PASS: TestContextV02AutonomousFallbackProtectsPinsUnsafeAndUnsettledGroups/empty_state (0.01s)
+    --- PASS: TestContextV02AutonomousFallbackProtectsPinsUnsafeAndUnsettledGroups/unrecognized_state (0.01s)
+    --- PASS: TestContextV02AutonomousFallbackProtectsPinsUnsafeAndUnsettledGroups/missing_operation (0.01s)
+=== RUN   TestContextV02AutonomousFallbackCountsOnlySettledExchanges
+=== RUN   TestContextV02AutonomousFallbackCountsOnlySettledExchanges/succeeded
+=== RUN   TestContextV02AutonomousFallbackCountsOnlySettledExchanges/failed_known
+=== RUN   TestContextV02AutonomousFallbackCountsOnlySettledExchanges/denied
+=== RUN   TestContextV02AutonomousFallbackCountsOnlySettledExchanges/unsettled-latest-unsafe-false
+=== RUN   TestContextV02AutonomousFallbackCountsOnlySettledExchanges/unsettled-latest-unsafe-true
+--- PASS: TestContextV02AutonomousFallbackCountsOnlySettledExchanges (0.03s)
+    --- PASS: TestContextV02AutonomousFallbackCountsOnlySettledExchanges/succeeded (0.01s)
+    --- PASS: TestContextV02AutonomousFallbackCountsOnlySettledExchanges/failed_known (0.01s)
+    --- PASS: TestContextV02AutonomousFallbackCountsOnlySettledExchanges/denied (0.01s)
+    --- PASS: TestContextV02AutonomousFallbackCountsOnlySettledExchanges/unsettled-latest-unsafe-false (0.00s)
+    --- PASS: TestContextV02AutonomousFallbackCountsOnlySettledExchanges/unsettled-latest-unsafe-true (0.00s)
+=== RUN   TestContextV02AutonomousFallbackLeavesStandaloneMessagesRaw
+--- PASS: TestContextV02AutonomousFallbackLeavesStandaloneMessagesRaw (0.01s)
+=== RUN   TestContextV02AutonomousFallbackRejectsIncompleteAndMalformedGroups
+=== RUN   TestContextV02AutonomousFallbackRejectsIncompleteAndMalformedGroups/missing_old_sibling
+=== RUN   TestContextV02AutonomousFallbackRejectsIncompleteAndMalformedGroups/missing_latest_sibling
+=== RUN   TestContextV02AutonomousFallbackRejectsIncompleteAndMalformedGroups/duplicate_sibling
+=== RUN   TestContextV02AutonomousFallbackRejectsIncompleteAndMalformedGroups/unmatched_sibling
+=== RUN   TestContextV02AutonomousFallbackRejectsIncompleteAndMalformedGroups/non-assistant_decision
+=== RUN   TestContextV02AutonomousFallbackRejectsIncompleteAndMalformedGroups/orphan_result
+--- PASS: TestContextV02AutonomousFallbackRejectsIncompleteAndMalformedGroups (0.02s)
+    --- PASS: TestContextV02AutonomousFallbackRejectsIncompleteAndMalformedGroups/missing_old_sibling (0.00s)
+    --- PASS: TestContextV02AutonomousFallbackRejectsIncompleteAndMalformedGroups/missing_latest_sibling (0.00s)
+    --- PASS: TestContextV02AutonomousFallbackRejectsIncompleteAndMalformedGroups/duplicate_sibling (0.00s)
+    --- PASS: TestContextV02AutonomousFallbackRejectsIncompleteAndMalformedGroups/unmatched_sibling (0.00s)
+    --- PASS: TestContextV02AutonomousFallbackRejectsIncompleteAndMalformedGroups/non-assistant_decision (0.00s)
+    --- PASS: TestContextV02AutonomousFallbackRejectsIncompleteAndMalformedGroups/orphan_result (0.00s)
+=== RUN   TestContextV02RealUserTurnsDisableAutonomousFallback
+=== RUN   TestContextV02RealUserTurnsDisableAutonomousFallback/origin--keep-1
+=== RUN   TestContextV02RealUserTurnsDisableAutonomousFallback/origin--keep-2
+=== RUN   TestContextV02RealUserTurnsDisableAutonomousFallback/origin--keep-3
+=== RUN   TestContextV02RealUserTurnsDisableAutonomousFallback/origin-host_input-keep-1
+=== RUN   TestContextV02RealUserTurnsDisableAutonomousFallback/origin-host_input-keep-2
+=== RUN   TestContextV02RealUserTurnsDisableAutonomousFallback/origin-host_input-keep-3
+=== RUN   TestContextV02RealUserTurnsDisableAutonomousFallback/origin-agent_inbox-keep-1
+=== RUN   TestContextV02RealUserTurnsDisableAutonomousFallback/origin-agent_inbox-keep-2
+=== RUN   TestContextV02RealUserTurnsDisableAutonomousFallback/origin-agent_inbox-keep-3
+=== RUN   TestContextV02RealUserTurnsDisableAutonomousFallback/origin-context_summary-keep-1
+=== RUN   TestContextV02RealUserTurnsDisableAutonomousFallback/origin-context_summary-keep-2
+=== RUN   TestContextV02RealUserTurnsDisableAutonomousFallback/origin-context_summary-keep-3
+--- PASS: TestContextV02RealUserTurnsDisableAutonomousFallback (0.05s)
+    --- PASS: TestContextV02RealUserTurnsDisableAutonomousFallback/origin--keep-1 (0.00s)
+    --- PASS: TestContextV02RealUserTurnsDisableAutonomousFallback/origin--keep-2 (0.00s)
+    --- PASS: TestContextV02RealUserTurnsDisableAutonomousFallback/origin--keep-3 (0.00s)
+    --- PASS: TestContextV02RealUserTurnsDisableAutonomousFallback/origin-host_input-keep-1 (0.00s)
+    --- PASS: TestContextV02RealUserTurnsDisableAutonomousFallback/origin-host_input-keep-2 (0.00s)
+    --- PASS: TestContextV02RealUserTurnsDisableAutonomousFallback/origin-host_input-keep-3 (0.00s)
+    --- PASS: TestContextV02RealUserTurnsDisableAutonomousFallback/origin-agent_inbox-keep-1 (0.00s)
+    --- PASS: TestContextV02RealUserTurnsDisableAutonomousFallback/origin-agent_inbox-keep-2 (0.00s)
+    --- PASS: TestContextV02RealUserTurnsDisableAutonomousFallback/origin-agent_inbox-keep-3 (0.00s)
+    --- PASS: TestContextV02RealUserTurnsDisableAutonomousFallback/origin-context_summary-keep-1 (0.00s)
+    --- PASS: TestContextV02RealUserTurnsDisableAutonomousFallback/origin-context_summary-keep-2 (0.00s)
+    --- PASS: TestContextV02RealUserTurnsDisableAutonomousFallback/origin-context_summary-keep-3 (0.00s)
+=== RUN   TestContextV04PolicyAndLegacyFingerprint
+--- PASS: TestContextV04PolicyAndLegacyFingerprint (0.00s)
+=== RUN   TestContextV04SettledModeIsExplicitAndIndependent
+=== RUN   TestContextV04SettledModeIsExplicitAndIndependent/keep-1
+=== RUN   TestContextV04SettledModeIsExplicitAndIndependent/keep-2
+=== RUN   TestContextV04SettledModeIsExplicitAndIndependent/keep-3
+=== RUN   TestContextV04SettledModeIsExplicitAndIndependent/keep-4
+=== RUN   TestContextV04SettledModeIsExplicitAndIndependent/keep-5
+--- PASS: TestContextV04SettledModeIsExplicitAndIndependent (0.05s)
+    --- PASS: TestContextV04SettledModeIsExplicitAndIndependent/keep-1 (0.01s)
+    --- PASS: TestContextV04SettledModeIsExplicitAndIndependent/keep-2 (0.01s)
+    --- PASS: TestContextV04SettledModeIsExplicitAndIndependent/keep-3 (0.01s)
+    --- PASS: TestContextV04SettledModeIsExplicitAndIndependent/keep-4 (0.01s)
+    --- PASS: TestContextV04SettledModeIsExplicitAndIndependent/keep-5 (0.01s)
+=== RUN   TestContextV04SettledEligibilitySharedByMicroAndSemantic
+=== RUN   TestContextV04SettledEligibilitySharedByMicroAndSemantic/pinned_decision
+=== RUN   TestContextV04SettledEligibilitySharedByMicroAndSemantic/pinned_sibling
+=== RUN   TestContextV04SettledEligibilitySharedByMicroAndSemantic/snapshot_pin
+=== RUN   TestContextV04SettledEligibilitySharedByMicroAndSemantic/unsafe_decision
+=== RUN   TestContextV04SettledEligibilitySharedByMicroAndSemantic/unsafe_sibling
+=== RUN   TestContextV04SettledEligibilitySharedByMicroAndSemantic/unknown
+=== RUN   TestContextV04SettledEligibilitySharedByMicroAndSemantic/prepared
+=== RUN   TestContextV04SettledEligibilitySharedByMicroAndSemantic/inflight
+=== RUN   TestContextV04SettledEligibilitySharedByMicroAndSemantic/missing_state
+=== RUN   TestContextV04SettledEligibilitySharedByMicroAndSemantic/future_state
+=== RUN   TestContextV04SettledEligibilitySharedByMicroAndSemantic/missing_operation
+=== RUN   TestContextV04SettledEligibilitySharedByMicroAndSemantic/unobserved
+=== RUN   TestContextV04SettledEligibilitySharedByMicroAndSemantic/missing_observation
+--- PASS: TestContextV04SettledEligibilitySharedByMicroAndSemantic (0.11s)
+    --- PASS: TestContextV04SettledEligibilitySharedByMicroAndSemantic/pinned_decision (0.01s)
+    --- PASS: TestContextV04SettledEligibilitySharedByMicroAndSemantic/pinned_sibling (0.01s)
+    --- PASS: TestContextV04SettledEligibilitySharedByMicroAndSemantic/snapshot_pin (0.01s)
+    --- PASS: TestContextV04SettledEligibilitySharedByMicroAndSemantic/unsafe_decision (0.01s)
+    --- PASS: TestContextV04SettledEligibilitySharedByMicroAndSemantic/unsafe_sibling (0.01s)
+    --- PASS: TestContextV04SettledEligibilitySharedByMicroAndSemantic/unknown (0.01s)
+    --- PASS: TestContextV04SettledEligibilitySharedByMicroAndSemantic/prepared (0.01s)
+    --- PASS: TestContextV04SettledEligibilitySharedByMicroAndSemantic/inflight (0.01s)
+    --- PASS: TestContextV04SettledEligibilitySharedByMicroAndSemantic/missing_state (0.01s)
+    --- PASS: TestContextV04SettledEligibilitySharedByMicroAndSemantic/future_state (0.01s)
+    --- PASS: TestContextV04SettledEligibilitySharedByMicroAndSemantic/missing_operation (0.01s)
+    --- PASS: TestContextV04SettledEligibilitySharedByMicroAndSemantic/unobserved (0.01s)
+    --- PASS: TestContextV04SettledEligibilitySharedByMicroAndSemantic/missing_observation (0.01s)
+=== RUN   TestContextV04OnlyObservedTerminalGroupsCountTowardRetention
+=== RUN   TestContextV04OnlyObservedTerminalGroupsCountTowardRetention/unknown
+=== RUN   TestContextV04OnlyObservedTerminalGroupsCountTowardRetention/prepared
+=== RUN   TestContextV04OnlyObservedTerminalGroupsCountTowardRetention/inflight
+=== RUN   TestContextV04OnlyObservedTerminalGroupsCountTowardRetention/missing_state
+=== RUN   TestContextV04OnlyObservedTerminalGroupsCountTowardRetention/unobserved
+=== RUN   TestContextV04OnlyObservedTerminalGroupsCountTowardRetention/missing_observation
+=== RUN   TestContextV04OnlyObservedTerminalGroupsCountTowardRetention/unsafe
+--- PASS: TestContextV04OnlyObservedTerminalGroupsCountTowardRetention (0.07s)
+    --- PASS: TestContextV04OnlyObservedTerminalGroupsCountTowardRetention/unknown (0.00s)
+    --- PASS: TestContextV04OnlyObservedTerminalGroupsCountTowardRetention/prepared (0.00s)
+    --- PASS: TestContextV04OnlyObservedTerminalGroupsCountTowardRetention/inflight (0.00s)
+    --- PASS: TestContextV04OnlyObservedTerminalGroupsCountTowardRetention/missing_state (0.00s)
+    --- PASS: TestContextV04OnlyObservedTerminalGroupsCountTowardRetention/unobserved (0.00s)
+    --- PASS: TestContextV04OnlyObservedTerminalGroupsCountTowardRetention/missing_observation (0.00s)
+    --- PASS: TestContextV04OnlyObservedTerminalGroupsCountTowardRetention/unsafe (0.00s)
+=== RUN   TestContextV04PreservesInstructionsPinsAndRawSuffix
+--- PASS: TestContextV04PreservesInstructionsPinsAndRawSuffix (0.01s)
+=== RUN   TestContextV04IncompleteGroupsFailClosed
+--- PASS: TestContextV04IncompleteGroupsFailClosed (0.01s)
+=== RUN   TestContextV04ObservationMetadataCloneIsolation
+--- PASS: TestContextV04ObservationMetadataCloneIsolation (0.00s)
+=== RUN   TestContextV04RootPublicAPITwentyToolExchanges
+=== RUN   TestContextV04RootPublicAPITwentyToolExchanges/legacy_default
+    context_v04_test.go:529: mode=legacy_default state=suspended tools=5 main=5 summary=0 canonical=11 requests_settled=5 budget_tokens=75
+=== RUN   TestContextV04RootPublicAPITwentyToolExchanges/settled_exchange
+    context_v04_test.go:529: mode=settled_exchange state=completed tools=20 main=21 summary=9 canonical=42 requests_settled=30 budget_tokens=450
+--- PASS: TestContextV04RootPublicAPITwentyToolExchanges (8.87s)
+    --- PASS: TestContextV04RootPublicAPITwentyToolExchanges/legacy_default (0.23s)
+    --- PASS: TestContextV04RootPublicAPITwentyToolExchanges/settled_exchange (8.64s)
+=== RUN   TestMemoryStoreRollbackAndCopies
+--- PASS: TestMemoryStoreRollbackAndCopies (0.00s)
+=== RUN   TestStateCloneAllFieldsIntegrityAndIsolation
+--- PASS: TestStateCloneAllFieldsIntegrityAndIsolation (0.13s)
+=== RUN   TestStateCloneNilAndEmpty
+=== RUN   TestStateCloneNilAndEmpty/zero
+=== RUN   TestStateCloneNilAndEmpty/new
+=== RUN   TestStateCloneNilAndEmpty/populated
+--- PASS: TestStateCloneNilAndEmpty (0.08s)
+    --- PASS: TestStateCloneNilAndEmpty/zero (0.00s)
+    --- PASS: TestStateCloneNilAndEmpty/new (0.00s)
+    --- PASS: TestStateCloneNilAndEmpty/populated (0.04s)
+=== RUN   TestStateCloneRawJSONAndTimePreserved
+--- PASS: TestStateCloneRawJSONAndTimePreserved (0.00s)
+=== RUN   TestStateCloneSharedInputBuffersAreDetachedPerField
+--- PASS: TestStateCloneSharedInputBuffersAreDetachedPerField (0.00s)
+=== RUN   TestStateCloneFastRunAndMessages
+--- PASS: TestStateCloneFastRunAndMessages (0.01s)
+=== RUN   TestStateCloneLivePluginsPreserveIdentityAndDetachData
+=== RUN   TestStateCloneLivePluginsPreserveIdentityAndDetachData/compressor
+=== RUN   TestStateCloneLivePluginsPreserveIdentityAndDetachData/typed-nil-estimator
+=== RUN   TestStateCloneLivePluginsPreserveIdentityAndDetachData/typed-nil-compressor
+=== RUN   TestStateCloneLivePluginsPreserveIdentityAndDetachData/estimator
+--- PASS: TestStateCloneLivePluginsPreserveIdentityAndDetachData (0.01s)
+    --- PASS: TestStateCloneLivePluginsPreserveIdentityAndDetachData/compressor (0.00s)
+    --- PASS: TestStateCloneLivePluginsPreserveIdentityAndDetachData/typed-nil-estimator (0.00s)
+    --- PASS: TestStateCloneLivePluginsPreserveIdentityAndDetachData/typed-nil-compressor (0.00s)
+    --- PASS: TestStateCloneLivePluginsPreserveIdentityAndDetachData/estimator (0.00s)
+=== RUN   TestStateCloneMemoryStoreTransactionIsolation
+--- PASS: TestStateCloneMemoryStoreTransactionIsolation (0.06s)
+=== RUN   TestStateCloneMemoryStoreConcurrentIsolation
+--- PASS: TestStateCloneMemoryStoreConcurrentIsolation (0.23s)
+PASS
+ok  	github.com/crawford/agent-runtime	11.724s
+
+=== Context agent final summary ===
+修改范围仅 context.go, compaction.go, state_clone.go, context_v04_test.go, stress/rootcontext/main.go；无新依赖，无需父代理代加 types 字段。
+API: ContextPolicy.ProtectionMode 支持零值/whole_user_turn 与显式 settled_exchange，常量 ContextProtectionWholeUserTurn、ContextProtectionSettledExchange；独立 KeepRecentExchanges，仅新模式零值归一化为3。旧 KeepRecentTurns 语义不变。ContextSnapshot.OperationObserved map[OperationID]bool 由真实 Operation.Observed 填充并防御性 clone。
+兼容: 新配置字段 omitempty，默认 policy JSON 字节级一致；显式 whole_user_turn 归一化为零值，旧 fingerprint 不变；非默认 mode/retention 纳入 fingerprint。新模式缺失 Observation/State fail closed；legacy snapshot/plugin 保留原 UnsafeMessageIDs + OperationStates 合同。
+保护: 新模式只选完整、所有 sibling 明确 Succeeded/FailedKnown/Denied 且 Observed 的 assistant/tool 整组。unsafe/unknown/prepared/inflight/unobserved/missing-state 不候选、不占最近组名额。不完整配对仍全局 fail closed，旧整组校验未放松。保留最近N settled 整组及其后缀、全部 standalone（原Goal/Input、新人工指示、inbox/child/control 材料）、全部pin。micro/semantic 共用 eligibility。未改 provenance/CAS/source digest/reference/whole-group/pin 校验。
+最终验证全部 PASS:
+- go test . -run 'TestContextV0(2|4)' -count=1 -v （1.613s）
+- go test -race . -run 'TestContextV0(2|4)|TestClone|TestStateClone|TestMemoryStore' -count=1 -v （11.724s，无race）
+- go run ./stress/rootcontext -out /home/ubuntu/sdk-opt-v04/results/root-context-legacy.json
+- go run ./stress/rootcontext -mode settled_exchange -out /home/ubuntu/sdk-opt-v04/results/root-context-settled.json
+旧默认 tools=5/main=5/summary=0，suspended/context_blocked；canonical=11，settled requests=5，charged tokens=75。
+新模式 tools=20/main=21/summary=9，completed；canonical=42，settled requests=30，charged tokens=450。公开API Start/AwaitBoundary/Requests 回归检查Goal/Input pin、canonical全文、operation配对、summary refs、frozen request digest、request/reservation settled、root/local counters、预算限额与reservation零余额。
+仅新模式 stress/test 显式 MaxRequestsPerRun=64；SDK默认仍8，MaxRequestsPerCycle仍2。当前负载9次摘要，默认8次额度不足20轮属于保留的显式预算边界。
+日志前部保留开发期失败（共享工作区临时缺字段、测试嵌入字段初始化、预算归一化前后值比较），均已修复；以上为最终通过结果。
+剩余瓶颈: 未扩大范围改变压缩频率；canonical、CompactionInput/Snapshot、frozen request、旧views全部保留，State/clone/序列化增长未消除。大Goal/pins/schema/最近组仍可能安全context_blocked，逻辑history/state限额与单I/O合同不变。未跑十分钟矩阵和全库race，留给主代理。

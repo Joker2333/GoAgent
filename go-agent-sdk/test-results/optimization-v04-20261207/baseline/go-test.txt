@@ -1,0 +1,12 @@
+ok  	github.com/crawford/agent-runtime	1.705s
+ok  	github.com/crawford/agent-runtime/adapters/artifact	0.133s
+ok  	github.com/crawford/agent-runtime/adapters/openai	0.157s
+ok  	github.com/crawford/agent-runtime/adapters/sqlite	0.965s
+?   	github.com/crawford/agent-runtime/examples/demo	[no test files]
+ok  	github.com/crawford/agent-runtime/examples/unit	0.071s
+?   	github.com/crawford/agent-runtime/examples/v02	[no test files]
+ok  	github.com/crawford/agent-runtime/integration	3.116s
+?   	github.com/crawford/agent-runtime/stress/concurrency	[no test files]
+?   	github.com/crawford/agent-runtime/stress/context	[no test files]
+?   	github.com/crawford/agent-runtime/stress/inspect	[no test files]
+?   	github.com/crawford/agent-runtime/stress/rootcontext	[no test files]

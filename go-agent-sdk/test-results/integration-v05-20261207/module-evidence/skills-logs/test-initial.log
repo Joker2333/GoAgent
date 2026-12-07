@@ -1,0 +1,153 @@
+=== RUN   TestYAMLMultilineUnicodeAndBodyPreservation
+--- PASS: TestYAMLMultilineUnicodeAndBodyPreservation (0.00s)
+=== RUN   TestStrictYAMLHeaders
+=== RUN   TestStrictYAMLHeaders/metadata_duplicate
+=== RUN   TestStrictYAMLHeaders/metadata_numeric
+=== RUN   TestStrictYAMLHeaders/metadata_null
+=== RUN   TestStrictYAMLHeaders/metadata_key_type
+=== RUN   TestStrictYAMLHeaders/license_number
+=== RUN   TestStrictYAMLHeaders/tools_sequence
+=== RUN   TestStrictYAMLHeaders/tools_null
+=== RUN   TestStrictYAMLHeaders/duplicate_description
+=== RUN   TestStrictYAMLHeaders/unknown
+=== RUN   TestStrictYAMLHeaders/metadata_nested
+=== RUN   TestStrictYAMLHeaders/metadata_list
+=== RUN   TestStrictYAMLHeaders/alias
+=== RUN   TestStrictYAMLHeaders/malformed
+=== RUN   TestStrictYAMLHeaders/duplicate_name
+=== RUN   TestStrictYAMLHeaders/metadata_scalar
+=== RUN   TestStrictYAMLHeaders/merge
+=== RUN   TestStrictYAMLHeaders/second_document
+=== RUN   TestStrictYAMLHeaders/metadata_bool
+=== RUN   TestStrictYAMLHeaders/compatibility_bool
+=== RUN   TestStrictYAMLHeaders/custom_tag
+=== RUN   TestStrictYAMLHeaders/anchor
+=== RUN   TestStrictYAMLHeaders/unicode_unknown_key
+=== RUN   TestStrictYAMLHeaders/invalid_utf8
+=== RUN   TestStrictYAMLHeaders/no_name
+=== RUN   TestStrictYAMLHeaders/no_description
+=== RUN   TestStrictYAMLHeaders/null_description
+=== RUN   TestStrictYAMLHeaders/not_mapping
+=== RUN   TestStrictYAMLHeaders/BOM
+=== RUN   TestStrictYAMLHeaders/description_chars
+=== RUN   TestStrictYAMLHeaders/no_header
+=== RUN   TestStrictYAMLHeaders/empty
+=== RUN   TestStrictYAMLHeaders/missing_close
+=== RUN   TestStrictYAMLHeaders/wrong_name
+=== RUN   TestStrictYAMLHeaders/description_type
+=== RUN   TestStrictYAMLHeaders/whitespace_description
+--- PASS: TestStrictYAMLHeaders (0.00s)
+    --- PASS: TestStrictYAMLHeaders/metadata_duplicate (0.00s)
+    --- PASS: TestStrictYAMLHeaders/metadata_numeric (0.00s)
+    --- PASS: TestStrictYAMLHeaders/metadata_null (0.00s)
+    --- PASS: TestStrictYAMLHeaders/metadata_key_type (0.00s)
+    --- PASS: TestStrictYAMLHeaders/license_number (0.00s)
+    --- PASS: TestStrictYAMLHeaders/tools_sequence (0.00s)
+    --- PASS: TestStrictYAMLHeaders/tools_null (0.00s)
+    --- PASS: TestStrictYAMLHeaders/duplicate_description (0.00s)
+    --- PASS: TestStrictYAMLHeaders/unknown (0.00s)
+    --- PASS: TestStrictYAMLHeaders/metadata_nested (0.00s)
+    --- PASS: TestStrictYAMLHeaders/metadata_list (0.00s)
+    --- PASS: TestStrictYAMLHeaders/alias (0.00s)
+    --- PASS: TestStrictYAMLHeaders/malformed (0.00s)
+    --- PASS: TestStrictYAMLHeaders/duplicate_name (0.00s)
+    --- PASS: TestStrictYAMLHeaders/metadata_scalar (0.00s)
+    --- PASS: TestStrictYAMLHeaders/merge (0.00s)
+    --- PASS: TestStrictYAMLHeaders/second_document (0.00s)
+    --- PASS: TestStrictYAMLHeaders/metadata_bool (0.00s)
+    --- PASS: TestStrictYAMLHeaders/compatibility_bool (0.00s)
+    --- PASS: TestStrictYAMLHeaders/custom_tag (0.00s)
+    --- PASS: TestStrictYAMLHeaders/anchor (0.00s)
+    --- PASS: TestStrictYAMLHeaders/unicode_unknown_key (0.00s)
+    --- PASS: TestStrictYAMLHeaders/invalid_utf8 (0.00s)
+    --- PASS: TestStrictYAMLHeaders/no_name (0.00s)
+    --- PASS: TestStrictYAMLHeaders/no_description (0.00s)
+    --- PASS: TestStrictYAMLHeaders/null_description (0.00s)
+    --- PASS: TestStrictYAMLHeaders/not_mapping (0.00s)
+    --- PASS: TestStrictYAMLHeaders/BOM (0.00s)
+    --- PASS: TestStrictYAMLHeaders/description_chars (0.00s)
+    --- PASS: TestStrictYAMLHeaders/no_header (0.00s)
+    --- PASS: TestStrictYAMLHeaders/empty (0.00s)
+    --- PASS: TestStrictYAMLHeaders/missing_close (0.00s)
+    --- PASS: TestStrictYAMLHeaders/wrong_name (0.00s)
+    --- PASS: TestStrictYAMLHeaders/description_type (0.00s)
+    --- PASS: TestStrictYAMLHeaders/whitespace_description (0.00s)
+=== RUN   TestNamesAndDuplicateSkillFail
+=== RUN   TestNamesAndDuplicateSkillFail/#00
+=== RUN   TestNamesAndDuplicateSkillFail/UPPER
+=== RUN   TestNamesAndDuplicateSkillFail/a_b
+=== RUN   TestNamesAndDuplicateSkillFail/a.b
+=== RUN   TestNamesAndDuplicateSkillFail/-a
+=== RUN   TestNamesAndDuplicateSkillFail/a-
+=== RUN   TestNamesAndDuplicateSkillFail/a--b
+=== RUN   TestNamesAndDuplicateSkillFail/a/b
+=== RUN   TestNamesAndDuplicateSkillFail/../a
+=== RUN   TestNamesAndDuplicateSkillFail/a\b
+=== RUN   TestNamesAndDuplicateSkillFail/.
+=== RUN   TestNamesAndDuplicateSkillFail/..
+=== RUN   TestNamesAndDuplicateSkillFail/技能
+=== RUN   TestNamesAndDuplicateSkillFail/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+=== NAME  TestNamesAndDuplicateSkillFail
+    skills_test.go:96: 1/SKILL.md: skills: invalid input: name must be a YAML string (line 1)
+--- FAIL: TestNamesAndDuplicateSkillFail (0.00s)
+    --- PASS: TestNamesAndDuplicateSkillFail/#00 (0.00s)
+    --- PASS: TestNamesAndDuplicateSkillFail/UPPER (0.00s)
+    --- PASS: TestNamesAndDuplicateSkillFail/a_b (0.00s)
+    --- PASS: TestNamesAndDuplicateSkillFail/a.b (0.00s)
+    --- PASS: TestNamesAndDuplicateSkillFail/-a (0.00s)
+    --- PASS: TestNamesAndDuplicateSkillFail/a- (0.00s)
+    --- PASS: TestNamesAndDuplicateSkillFail/a--b (0.00s)
+    --- PASS: TestNamesAndDuplicateSkillFail/a/b (0.00s)
+    --- PASS: TestNamesAndDuplicateSkillFail/../a (0.00s)
+    --- PASS: TestNamesAndDuplicateSkillFail/a\b (0.00s)
+    --- PASS: TestNamesAndDuplicateSkillFail/. (0.00s)
+    --- PASS: TestNamesAndDuplicateSkillFail/.. (0.00s)
+    --- PASS: TestNamesAndDuplicateSkillFail/技能 (0.00s)
+    --- PASS: TestNamesAndDuplicateSkillFail/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa (0.00s)
+=== RUN   TestCatalogActivationIsolationAndOrder
+--- PASS: TestCatalogActivationIsolationAndOrder (0.00s)
+=== RUN   TestApplyDetachedDefinitionWithoutAuthority
+--- PASS: TestApplyDetachedDefinitionWithoutAuthority (0.00s)
+=== RUN   TestAllByteAndYAMLBudgetsFailWithoutTruncation
+=== RUN   TestAllByteAndYAMLBudgetsFailWithoutTruncation/file
+=== RUN   TestAllByteAndYAMLBudgetsFailWithoutTruncation/body
+=== RUN   TestAllByteAndYAMLBudgetsFailWithoutTruncation/header
+=== RUN   TestAllByteAndYAMLBudgetsFailWithoutTruncation/total
+=== RUN   TestAllByteAndYAMLBudgetsFailWithoutTruncation/metadata
+=== RUN   TestAllByteAndYAMLBudgetsFailWithoutTruncation/nodes
+=== RUN   TestAllByteAndYAMLBudgetsFailWithoutTruncation/depth
+--- PASS: TestAllByteAndYAMLBudgetsFailWithoutTruncation (0.00s)
+    --- PASS: TestAllByteAndYAMLBudgetsFailWithoutTruncation/file (0.00s)
+    --- PASS: TestAllByteAndYAMLBudgetsFailWithoutTruncation/body (0.00s)
+    --- PASS: TestAllByteAndYAMLBudgetsFailWithoutTruncation/header (0.00s)
+    --- PASS: TestAllByteAndYAMLBudgetsFailWithoutTruncation/total (0.00s)
+    --- PASS: TestAllByteAndYAMLBudgetsFailWithoutTruncation/metadata (0.00s)
+    --- PASS: TestAllByteAndYAMLBudgetsFailWithoutTruncation/nodes (0.00s)
+    --- PASS: TestAllByteAndYAMLBudgetsFailWithoutTruncation/depth (0.00s)
+=== RUN   TestLoadFSPathsBoundsAndLinkModes
+=== RUN   TestLoadFSPathsBoundsAndLinkModes/invalid_dir
+=== RUN   TestLoadFSPathsBoundsAndLinkModes/missing_skill
+=== RUN   TestLoadFSPathsBoundsAndLinkModes/link_directory
+=== RUN   TestLoadFSPathsBoundsAndLinkModes/link_file
+=== RUN   TestLoadFSPathsBoundsAndLinkModes/root_component_link
+--- PASS: TestLoadFSPathsBoundsAndLinkModes (0.00s)
+    --- PASS: TestLoadFSPathsBoundsAndLinkModes/invalid_dir (0.00s)
+    --- PASS: TestLoadFSPathsBoundsAndLinkModes/missing_skill (0.00s)
+    --- PASS: TestLoadFSPathsBoundsAndLinkModes/link_directory (0.00s)
+    --- PASS: TestLoadFSPathsBoundsAndLinkModes/link_file (0.00s)
+    --- PASS: TestLoadFSPathsBoundsAndLinkModes/root_component_link (0.00s)
+=== RUN   TestLoadDirSymlinksTraversalAndTemporaryFixtures
+--- PASS: TestLoadDirSymlinksTraversalAndTemporaryFixtures (0.00s)
+=== RUN   TestRegistryConcurrentReadIsolation
+--- PASS: TestRegistryConcurrentReadIsolation (0.00s)
+=== RUN   FuzzLoadRegistryBounded
+=== RUN   FuzzLoadRegistryBounded/seed#0
+=== RUN   FuzzLoadRegistryBounded/seed#1
+=== RUN   FuzzLoadRegistryBounded/seed#2
+--- PASS: FuzzLoadRegistryBounded (0.00s)
+    --- PASS: FuzzLoadRegistryBounded/seed#0 (0.00s)
+    --- PASS: FuzzLoadRegistryBounded/seed#1 (0.00s)
+    --- PASS: FuzzLoadRegistryBounded/seed#2 (0.00s)
+FAIL
+FAIL	github.com/crawford/agent-runtime/skills	0.018s
+FAIL

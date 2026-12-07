@@ -1,0 +1,7 @@
+?   	github.com/crawford/agent-runtime/examples/demo	[no test files]
+?   	github.com/crawford/agent-runtime/examples/v02	[no test files]
+ok  	github.com/crawford/agent-runtime	7.717s
+ok  	github.com/crawford/agent-runtime/adapters/artifact	0.572s
+ok  	github.com/crawford/agent-runtime/adapters/openai	0.135s
+ok  	github.com/crawford/agent-runtime/adapters/sqlite	1.223s
+ok  	github.com/crawford/agent-runtime/integration	4.701s

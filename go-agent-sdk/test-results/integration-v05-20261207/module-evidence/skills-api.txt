@@ -1,0 +1,45 @@
+skills API FINAL (implemented and compiles)
+
+import (
+  agent "github.com/crawford/agent-runtime"
+  "github.com/crawford/agent-runtime/skills"
+)
+
+func skills.LoadDir(root string, opts ...skills.Option) (*skills.Registry,error)
+func skills.LoadFS(fsys fs.FS, root string, opts ...skills.Option) (*skills.Registry,error)
+func skills.LoadRegistry(sources []skills.Source, opts ...skills.Option) (*skills.Registry,error)
+type skills.Source struct { Name string; Content []byte } // containing directory name + raw SKILL.md
+func skills.WithLimits(l skills.Limits) skills.Option // nonzero overrides; max one option
+func skills.DefaultLimits() skills.Limits
+func (r *skills.Registry) Catalog() []skills.Entry // sorted by name; Entry{Name,Description string} ONLY
+func (r *skills.Registry) Inspect(name string) (skills.Skill,error) // explicit HOST review snapshot, untrusted Body + Metadata + AllowedTools
+func (r *skills.Registry) Activate(names ...string) (string,error) // host caller order; duplicates/unknown/overflow error
+func (r *skills.Registry) Apply(def agent.AgentDefinition,names ...string) (agent.AgentDefinition,error)
+
+CLI recommended host sequence:
+  // No skills-root: no optional skills loading at all.
+  r, err := skills.LoadDir(skillsRoot)
+  // skillsRoot contains IMMEDIATE skill directories: skillsRoot/name/SKILL.md.
+  // Catalog is informational only: no body/tool-hint fields.
+  catalog := r.Catalog()
+  // Host explicitly reviews/selects repeated --skill NAME; no names => no active text.
+  // Apply MUST happen before Engine.Register/new run; do not change a running definition.
+  def, err = r.Apply(def, selectedSkills...)
+  // Apply retains preexisting Instructions and appends activated text with blank-line separator.
+  // It returns a detached def and never edits Tools, grants or authorizer.
+  // Engine.Register(def) then includes text in existing definition digest/context fingerprint.
+
+Manual equivalent for consumers wanting text rather than Apply:
+  text, err := r.Activate(selectedSkills...)
+  // Only after host review and budget validation: assign/append text to def.Instructions BEFORE registration.
+  // Prefer Apply to bound COMPLETE Instructions, including preexisting host text.
+
+Bound defaults: max128 skills, 512 entries/directory, file256KiB, YAML header16KiB,
+body128KiB, decoded metadata8KiB, loaded raw total1MiB, final instructions256KiB,
+YAML depth16/nodes2048. Overflow fails without truncation. Further hard ceilings documented.
+
+LoadDir secure local traversal is Linux-only in v0.5: openat/O_NOFOLLOW pins all path components,
+including root ancestors. Off Linux LoadDir fails closed; use vetted stable LoadFS or LoadRegistry.
+LoadFS expects honest stable fs.FS with fs.ReadDirFile for bounded enumeration; links on read paths rejected.
+This version is body-only. No resource API, scripts, model I/O, memory, tools, MCP discovery/unlock,
+autoactivation, or authorization. allowed-tools is YAML string metadata, retained in Inspect only.

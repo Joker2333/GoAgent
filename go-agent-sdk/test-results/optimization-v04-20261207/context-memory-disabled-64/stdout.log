@@ -1,0 +1,2 @@
+progress elapsed=10.0s dispatched=53 requests=51 operations=99 compactions=0 history=429922B state_sample=0B heap=39783824B rss=94232576B gc=1364 goroutines=5
+context-stress pass=true elapsed=20183.3ms turns=64 compact=0/0 failed=0 report=/home/ubuntu/go-agent-sdk/test-results/optimization-v04-20261207/context-memory-disabled-64/result.json data=/home/ubuntu/go-agent-sdk/test-results/optimization-v04-20261207/context-memory-disabled-64/context-data-3912302667

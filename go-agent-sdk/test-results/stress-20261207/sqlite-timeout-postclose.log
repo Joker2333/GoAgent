@@ -1,0 +1,42 @@
+{
+  "contiguous_succeeded_observed_tool_turns": 39,
+  "database": "test-results/stress-20261207/context-sqlite-semantic-40/context-data-1234875956/runtime.sqlite",
+  "diagnostic": "post-close read-only stability and executed-payload check",
+  "errors": [],
+  "note": "No Engine created. A timeout snapshot can be active; Engine.Close may settle or suspend/cancel it. Post-close state is not required to equal a pre-close active snapshot. This supplemental check does not turn the original timeout into a completed workload.",
+  "operation_states": {
+    "in_flight": 1,
+    "succeeded": 79
+  },
+  "payload_checks_passed": true,
+  "post_close_equals_pre_close_active_snapshot": false,
+  "post_close_hash": "00de85f4a1f838894a4e43207a7c74a853c51613f76866c1593b015166bbc89d",
+  "recorded_receipts": 78,
+  "request_states": {
+    "settled": 80
+  },
+  "run_outcomes": [
+    {
+      "cancellation_requested": true,
+      "id": "1cae6b5ed96e62797196f283b6b07971",
+      "pending": null,
+      "queue_length": 0,
+      "reason": "cancelled",
+      "role": "child",
+      "state": "cancelled"
+    },
+    {
+      "cancellation_requested": true,
+      "id": "c19ad7774cd40b09cc5c3c9bbe2654ab",
+      "pending": null,
+      "queue_length": 0,
+      "reason": "cancelled",
+      "role": "root",
+      "state": "cancelled"
+    }
+  ],
+  "stable_across_two_store_opens": true,
+  "unknown_operations": 0,
+  "unsettled_requests": 0,
+  "validated_payloads": 78
+}

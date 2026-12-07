@@ -1,0 +1,8 @@
+fuzz: elapsed: 0s, gathering baseline coverage: 0/3 completed
+fuzz: elapsed: 0s, gathering baseline coverage: 3/3 completed, now fuzzing with 2 workers
+fuzz: elapsed: 3s, execs: 14870 (4954/sec), new interesting: 18 (total: 21)
+fuzz: elapsed: 6s, execs: 14870 (0/sec), new interesting: 18 (total: 21)
+fuzz: elapsed: 9s, execs: 14870 (0/sec), new interesting: 18 (total: 21)
+fuzz: elapsed: 11s, execs: 14870 (0/sec), new interesting: 18 (total: 21)
+PASS
+ok  	github.com/crawford/agent-runtime/skills	11.015s

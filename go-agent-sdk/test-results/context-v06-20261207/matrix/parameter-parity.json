@@ -1,0 +1,65 @@
+{
+  "workload_flags_unchanged": true,
+  "cases": [
+    {
+      "case": "memory-c001",
+      "only_executable_path_changed": true
+    },
+    {
+      "case": "memory-c008",
+      "only_executable_path_changed": true
+    },
+    {
+      "case": "memory-c032",
+      "only_executable_path_changed": true
+    },
+    {
+      "case": "memory-c064",
+      "only_executable_path_changed": true
+    },
+    {
+      "case": "sqlite-c001",
+      "only_executable_path_changed": true
+    },
+    {
+      "case": "sqlite-c008",
+      "only_executable_path_changed": true
+    },
+    {
+      "case": "sqlite-c016",
+      "only_executable_path_changed": true
+    },
+    {
+      "case": "memory-io-c032",
+      "only_executable_path_changed": true
+    },
+    {
+      "case": "memory-tree-c008",
+      "only_executable_path_changed": true
+    },
+    {
+      "case": "context-memory-semantic-64",
+      "only_executable_path_changed": true
+    },
+    {
+      "case": "context-memory-micro-64",
+      "only_executable_path_changed": true
+    },
+    {
+      "case": "context-memory-disabled-64",
+      "only_executable_path_changed": true
+    },
+    {
+      "case": "context-sqlite-semantic-40",
+      "only_executable_path_changed": true
+    },
+    {
+      "case": "context-default-limit8",
+      "only_executable_path_changed": true
+    },
+    {
+      "case": "context-memory-10min",
+      "only_executable_path_changed": true
+    }
+  ]
+}

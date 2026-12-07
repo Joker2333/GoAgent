@@ -1,0 +1,18 @@
+Local deterministic demo; no API keys and no external network.
+Workspace retained at /tmp/agent-runtime-demo-573089440
+1. Read verified; run c4518eef1b165d14b9573fd82e9c3ae3 suspended for approval.
+   Frozen operation: 0f137be10167770ded169a53dcad2f5d; checkpoint: 15
+2. Closed SQLite and Engine; reopening with the same versioned capabilities.
+3. Same run resumed in new segment e15d20bacc161a74eb9323a72b834530; remote mutation count: 1.
+4. Gateway-backed verifier: verified; two fresh status checks. Result: {"status":"approved","revision":2}
+5. Durable receipt artifact 02bdf99efd54280947cda7a5f0ec71b9455338bcbe7c8c1e2390a8fe8eb5a927 (204 bytes, sha256 6ad1dcf9e996f3d0d69a8f87d25be7d276cf44f5b12d3eb90d11a9b53ea741d4):
+# Approval receipt
+
+Operation: 0f137be10167770ded169a53dcad2f5d
+
+Idempotency key: op-62304c1cea8e8ddf7d1ad5ada5210103dae20dd497c761d6820196a2af0c4c20
+
+Remote response: {"status":"approved","revision":2}
+
+Audit events: 35. SQLite: /tmp/agent-runtime-demo-573089440/runtime.sqlite
+This example proves one dispatch in this fixture, not a universal exactly-once guarantee.

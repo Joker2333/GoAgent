@@ -1,0 +1,40 @@
+{
+  "environment": [
+    "UTC 2026-12-07T02:23:50Z",
+    "go version go1.27.3 linux/arm64",
+    "linux",
+    "arm64"
+  ],
+  "top_level_passed": 213,
+  "passed_including_subtests": 641,
+  "skipped": [
+    {
+      "package": "github.com/crawford/agent-runtime/integration",
+      "test": "TestCrashHelper"
+    },
+    {
+      "package": "github.com/crawford/agent-runtime/integration",
+      "test": "TestTreeV02CrashHelper"
+    }
+  ],
+  "failed": 0,
+  "passed_by_package": {
+    "github.com/crawford/agent-runtime/adapters/openai": 160,
+    "github.com/crawford/agent-runtime": 380,
+    "github.com/crawford/agent-runtime/examples/unit": 1,
+    "github.com/crawford/agent-runtime/adapters/artifact": 23,
+    "github.com/crawford/agent-runtime/adapters/sqlite": 55,
+    "github.com/crawford/agent-runtime/integration": 22
+  },
+  "coverage_percent_all_including_demo": 77.3,
+  "coverage_percent_sdk_excluding_demo": 85.0,
+  "coverage_percent_by_package": {
+    "adapters/artifact": 77.7,
+    "adapters/openai": 97.5,
+    "adapters/sqlite": 84.8,
+    "examples/demo": 0.0,
+    "examples/unit": 74.8,
+    "examples/v02": 0.0,
+    "核心运行时": 84.3
+  }
+}

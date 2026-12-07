@@ -1,0 +1,4 @@
+2026-12-07T10:54:42,151934520+00:00
+ok  	github.com/crawford/agent-runtime/adapters/sqlite	77.091s	coverage: 3.4% of statements in ./...
+exit=0
+2026-12-07T10:55:59,898719785+00:00

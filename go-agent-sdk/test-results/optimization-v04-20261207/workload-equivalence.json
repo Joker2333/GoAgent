@@ -1,0 +1,95 @@
+{
+  "same_names": true,
+  "checks": [
+    {
+      "name": "memory-c001",
+      "same_workload_arguments": true,
+      "same_external_timeout": true,
+      "same_rss_guard": true
+    },
+    {
+      "name": "memory-c008",
+      "same_workload_arguments": true,
+      "same_external_timeout": true,
+      "same_rss_guard": true
+    },
+    {
+      "name": "memory-c032",
+      "same_workload_arguments": true,
+      "same_external_timeout": true,
+      "same_rss_guard": true
+    },
+    {
+      "name": "memory-c064",
+      "same_workload_arguments": true,
+      "same_external_timeout": true,
+      "same_rss_guard": true
+    },
+    {
+      "name": "sqlite-c001",
+      "same_workload_arguments": true,
+      "same_external_timeout": true,
+      "same_rss_guard": true
+    },
+    {
+      "name": "sqlite-c008",
+      "same_workload_arguments": true,
+      "same_external_timeout": true,
+      "same_rss_guard": true
+    },
+    {
+      "name": "sqlite-c016",
+      "same_workload_arguments": true,
+      "same_external_timeout": true,
+      "same_rss_guard": true
+    },
+    {
+      "name": "memory-io-c032",
+      "same_workload_arguments": true,
+      "same_external_timeout": true,
+      "same_rss_guard": true
+    },
+    {
+      "name": "memory-tree-c008",
+      "same_workload_arguments": true,
+      "same_external_timeout": true,
+      "same_rss_guard": true
+    },
+    {
+      "name": "context-memory-semantic-64",
+      "same_workload_arguments": true,
+      "same_external_timeout": true,
+      "same_rss_guard": true
+    },
+    {
+      "name": "context-memory-micro-64",
+      "same_workload_arguments": true,
+      "same_external_timeout": true,
+      "same_rss_guard": true
+    },
+    {
+      "name": "context-memory-disabled-64",
+      "same_workload_arguments": true,
+      "same_external_timeout": true,
+      "same_rss_guard": true
+    },
+    {
+      "name": "context-sqlite-semantic-40",
+      "same_workload_arguments": true,
+      "same_external_timeout": true,
+      "same_rss_guard": true
+    },
+    {
+      "name": "context-default-limit8",
+      "same_workload_arguments": true,
+      "same_external_timeout": true,
+      "same_rss_guard": true
+    },
+    {
+      "name": "context-memory-10min",
+      "same_workload_arguments": true,
+      "same_external_timeout": true,
+      "same_rss_guard": true
+    }
+  ]
+}

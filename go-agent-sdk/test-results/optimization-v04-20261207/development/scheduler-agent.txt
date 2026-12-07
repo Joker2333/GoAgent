@@ -1,0 +1,131 @@
+
+=== BEFORE implementation: go test . -run Test(SchedulerV04|WaitCancelV04) -count=1 ===
+# github.com/crawford/agent-runtime [github.com/crawford/agent-runtime.test]
+./scheduler_v04_test.go:28:85: use of promoted field EngineConfigV02.Limits in struct literal of type EngineConfig requires go1.27 or later (-lang was set to go1.23; check go.mod)
+FAIL	github.com/crawford/agent-runtime [build failed]
+FAIL
+
+=== BEFORE implementation, corrected fixture: go test . -run Test(SchedulerV04|WaitCancelV04) -count=1 ===
+--- FAIL: TestSchedulerV04UnreadyWaitDoesNotUpdate (0.00s)
+    scheduler_v04_test.go:52: unready wait caused 5 full Updates without a state change
+--- FAIL: TestSchedulerV04IdleHasNoPolling (0.21s)
+    scheduler_v04_test.go:63: idle scheduler polled Store.Load 4 times
+--- FAIL: TestWaitCancelV04InactiveClosesBeforeDrainOverwrite (0.00s)
+    wait_cancel_v04_test.go:42: internal wait not accurately closed and observed: {OperationV02:{RootRunID:parent ParentRunID: Agent:{ID: Version:} GrantID:grant Kind:runtime_control Resources:null} Purpose: ID:wait-op RunID:parent SegmentID:segment CallID:wait-call Tool:{Name:wait_agents Version:1} SchemaDigest: Scope:{Namespace:test Subject:alice} Effect: Arguments:{"targets":["child"],"mode":"all"} Digest: IdempotencyKey: State:in_flight Attempts:[] Authorization:{Decision: Basis: PolicyRevision:} Approval:<nil> Result:{Text: JSON:null Artifacts:[] Error:<nil> Unknown:false} CreatedAt:0001-01-01 00:00:00 +0000 UTC UpdatedAt:0001-01-01 00:00:00 +0000 UTC Observed:false}
+--- FAIL: TestWaitCancelV04InactiveTerminalAndPause (0.00s)
+    --- FAIL: TestWaitCancelV04InactiveTerminalAndPause/cancel (0.00s)
+        wait_cancel_v04_test.go:57: internal wait not accurately closed and observed: {OperationV02:{RootRunID:parent ParentRunID: Agent:{ID: Version:} GrantID:grant Kind:runtime_control Resources:null} Purpose: ID:wait-op RunID:parent SegmentID:segment CallID:wait-call Tool:{Name:wait_agents Version:1} SchemaDigest: Scope:{Namespace:test Subject:alice} Effect: Arguments:{"targets":["child"],"mode":"all"} Digest: IdempotencyKey: State:in_flight Attempts:[] Authorization:{Decision: Basis: PolicyRevision:} Approval:<nil> Result:{Text: JSON:null Artifacts:[] Error:<nil> Unknown:false} CreatedAt:0001-01-01 00:00:00 +0000 UTC UpdatedAt:0001-01-01 00:00:00 +0000 UTC Observed:false}
+FAIL
+FAIL	github.com/crawford/agent-runtime	0.216s
+FAIL
+
+=== BEFORE: go test . -run TestWaitCancelV04LateSettle -count=1 ===
+--- FAIL: TestWaitCancelV04LateSettleCannotOverwriteCancellation (0.00s)
+    wait_cancel_v04_test.go:76: late settle overwrote cancelled result: {OperationV02:{RootRunID:parent ParentRunID: Agent:{ID: Version:} GrantID:grant Kind:runtime_control Resources:null} Purpose: ID:wait-op RunID:parent SegmentID:segment CallID:wait-call Tool:{Name:wait_agents Version:1} SchemaDigest: Scope:{Namespace:test Subject:alice} Effect: Arguments:{"targets":["child"],"mode":"all"} Digest: IdempotencyKey: State:succeeded Attempts:[] Authorization:{Decision: Basis: PolicyRevision:} Approval:<nil> Result:{Text: JSON:{"results":[{"run_id":"child","state":"completed","result":{"text":"","completeness":"","verification":""}}],"timed_out":false} Artifacts:[] Error:<nil> Unknown:false} CreatedAt:0001-01-01 00:00:00 +0000 UTC UpdatedAt:2026-12-07 04:17:15.499075334 +0000 UTC Observed:true}
+FAIL
+FAIL	github.com/crawford/agent-runtime	0.008s
+FAIL
+
+=== AFTER initial implementation: go test . -run Test(SchedulerV04|WaitCancelV04) -count=1 ===
+ok  	github.com/crawford/agent-runtime	0.218s
+
+=== go test ./... -count=1 ===
+ok  	github.com/crawford/agent-runtime	3.544s
+ok  	github.com/crawford/agent-runtime/adapters/artifact	0.388s
+ok  	github.com/crawford/agent-runtime/adapters/openai	0.234s
+--- FAIL: TestCommitFailureDoesNotPublishCacheOrBoundary (0.01s)
+    cache_test.go:395: failed commit published cache: {Run:{RunV02:{RootRunID: ParentRunID: Depth:0 GrantID: Grant:{ID: Scope:{Namespace: Subject:} ParentID: Tools:[] Artifacts:[] Resources:null AllowWrites:false} Roles:map[] ExecutionEpoch:0 ContextViewID: ContextSeed:{Mode: ViewID: Revision:0 SourceDigest:} CompactionAttempts:0 CompactionFailures:0 CompactionSkipDigest: PinnedMessageIDs:[] InboxDelivered:0 InboxProcessed:0 DeferredFinish:<nil>} CancellationRequested:false ID: SessionID: InputID: InputDigest: Scope:{Namespace: Subject:} Definition:{AgentDefinitionV02:{Context:{Enabled:false CompressorModel: TriggerPercent:0 TargetPercent:0 HeadroomTokens:0 KeepRecentTurns:0 MaxSummaryTokens:0 MaxRequestsPerCycle:0 MaxRequestsPerRun:0 MicrocompactThresholdBytes:0 MicrocompactPreviewBytes:0 MaxFailures:0 ProtectionMode: KeepRecentExchanges:0} Delegation:{Enabled:false AllowedRoles:[] MaxConcurrent:0 MaxTotalSpawns:0 MaxDepth:0 MaxControlOps:0 MaxInboxMessages:0 MaxMessageBytes:0 AllowWrites:false} ResourceLimits:null} ID: Version: Instructions: Model: SupervisorModel: Strategy: Tools:[] Supervision: Acceptance:[] MaxCorrections:0} Goal: Input:null State: Reason: SegmentID: Checkpoint:0 Pending:<nil> Budget:{ModelRequests:0 ToolOperations:0 Tokens:0 ActiveDuration:0s Deadline:0001-01-01 00:00:00 +0000 UTC RequestTimeout:0s ToolTimeout:0s} Counters:{ModelRequests:0 ToolOperations:0 Usage:{InputTokens:0 OutputTokens:0 Unknown:false} ActiveDuration:0s} Operations:[] Messages:[] Queue:[] VerificationQueue:[] VerificationChecks:[] RequestIDs:[] Checklist:[] ChecklistVersion:0 Verdicts:[] Corrections:0 NeedsVerification: FinalPending:false Result:{Text: JSON:null Artifacts:[] Completeness: Verification: Error:<nil>} CreatedAt:0001-01-01 00:00:00 +0000 UTC UpdatedAt:0001-01-01 00:00:00 +0000 UTC} SegmentID:} SQL logic error: cannot start a transaction within a transaction (1)
+FAIL
+FAIL	github.com/crawford/agent-runtime/adapters/sqlite	1.381s
+?   	github.com/crawford/agent-runtime/examples/demo	[no test files]
+ok  	github.com/crawford/agent-runtime/examples/unit	0.062s
+?   	github.com/crawford/agent-runtime/examples/v02	[no test files]
+ok  	github.com/crawford/agent-runtime/integration	3.215s
+ok  	github.com/crawford/agent-runtime/internal/notify	0.003s
+?   	github.com/crawford/agent-runtime/stress/concurrency	[no test files]
+?   	github.com/crawford/agent-runtime/stress/context	[no test files]
+?   	github.com/crawford/agent-runtime/stress/inspect	[no test files]
+?   	github.com/crawford/agent-runtime/stress/rootcontext	[no test files]
+FAIL
+
+=== Extended: go test . -run Test(SchedulerV04|WaitCancelV04) -count=1 ===
+# github.com/crawford/agent-runtime [github.com/crawford/agent-runtime.test]
+./wait_cancel_v04_test.go:218:31: undefined: ReasonModel
+./wait_cancel_v04_test.go:227:126: undefined: ReasonModel
+./wait_cancel_v04_test.go:230:77: undefined: ReasonModel
+./wait_cancel_v04_test.go:243:29: undefined: ReasonModel
+FAIL	github.com/crawford/agent-runtime [build failed]
+FAIL
+
+=== Extended corrected: go test . -run Test(SchedulerV04|WaitCancelV04) -count=1 ===
+ok  	github.com/crawford/agent-runtime	0.482s
+
+=== go test . -run Test(SchedulerV04|WaitCancelV04) -count=25 ===
+
+=== go test -race . ./integration -count=1 ===
+ok  	github.com/crawford/agent-runtime	12.095s
+ok  	github.com/crawford/agent-runtime	19.224s
+ok  	github.com/crawford/agent-runtime/integration	11.470s
+
+=== go vet . ===
+PASS (no diagnostics)
+
+=== go test ./integration -run TestWaitCancelV04 -count=10 ===
+ok  	github.com/crawford/agent-runtime/integration	1.209s
+
+=== FINAL go test ./... -count=1 ===
+
+=== go test -race . ./integration -run Test(SchedulerV04|WaitCancelV04) -count=5 ===
+ok  	github.com/crawford/agent-runtime	3.266s
+ok  	github.com/crawford/agent-runtime/adapters/artifact	0.287s
+ok  	github.com/crawford/agent-runtime/adapters/openai	0.202s
+ok  	github.com/crawford/agent-runtime/adapters/sqlite	2.255s
+?   	github.com/crawford/agent-runtime/examples/demo	[no test files]
+ok  	github.com/crawford/agent-runtime/examples/unit	0.067s
+?   	github.com/crawford/agent-runtime/examples/v02	[no test files]
+ok  	github.com/crawford/agent-runtime/integration	3.098s
+ok  	github.com/crawford/agent-runtime/internal/notify	0.003s
+?   	github.com/crawford/agent-runtime/stress/concurrency	[no test files]
+?   	github.com/crawford/agent-runtime/stress/context	[no test files]
+?   	github.com/crawford/agent-runtime/stress/inspect	[no test files]
+?   	github.com/crawford/agent-runtime/stress/rootcontext	[no test files]
+ok  	github.com/crawford/agent-runtime	4.323s
+ok  	github.com/crawford/agent-runtime/integration	7.319s
+
+=== FINAL HANDOFF SUMMARY ===
+# Scheduler / 内部 wait 交接
+
+实现修改限定为 `scheduler.go`、`orchestrator.go`、`controller.go`、`engine.go`。新增 `scheduler_v04_test.go`、`wait_cancel_v04_test.go`、`integration/wait_cancel_v04_test.go`。未修改 Store、SQLite 实现、schema、旧数据库、`controller_commit.go`、`controller_finish.go`、`tree_api.go`、`context.go`。
+
+## 实现
+
+移除 scheduler 的 50ms ticker，使用提交事件、执行 context 的 `AfterFunc` 通知，以及最近 wait/deadline/活跃祖先预算到期的单次 timer。无业务状态变化时不做全量 Update，事务内竞态导致无变化时回滚预算 tick。保留全量扫描、原 `budgetRefreshActivity` 算法、`Engine.mu`、commit-before-launch、祖先 MaxConcurrent 和 RecoveryHold。
+
+Waiting/Created 同样注册执行 context 取消监听；context/epoch/segment 更换、终态及关闭时注销。actor 新增容量1的控制提示 mailbox，消息不携带可丢失的 pause/cancel payload，而是读取持久 StopIntents，保证忙 actor 仍能收到取消且 cancel 优先。仅投递停止通知不会做全量 Update。
+
+内部 wait 取消精确校验 WaitRecord/OperationID/run/scope/tool/kind/grant/root/CallID/targets 的关系，写 FailedKnown + wait_cancelled + Unknown=false，再实际追加本地观察/host receipt、写 runtime_wait_aborted 审计，并与 WaitRecord 覆盖/删除同事务。暂停与恢复不关闭合法 wait，外部 Unknown 及未知预算敞口不变。settleWait 在事务中重新验证当前记录及 InFlight 状态，不覆盖先关闭的取消结果。父代理提供的观察信号已接入；依父代理后续要求，公开 AwaitBoundary 已改成 `return h.awaitBoundary(ctx)`。
+
+## 修前复现
+
+五次无进展 schedule 产生五次 Update；180ms 空闲发生四次 Load；cancel-drain 覆盖和终态取消均保留 InFlight/未观察的 wait；迟到结算将 FailedKnown(wait_cancelled) 覆盖为 Succeeded。对应修前失败均记录于 scheduler-agent.txt。日志还保留两次已纠正的测试编译错误（嵌入 Limits 字段和不存在的 ReasonModel）；不应把它们解释为生产实现故障。
+
+## 最终测试
+
+| 命令 | 结果 |
+|---|---|
+| `go test . -run 'Test(SchedulerV04|WaitCancelV04)' -count=25` | PASS，12.095s |
+| `go test ./integration -run TestWaitCancelV04 -count=10` | PASS，1.209s |
+| `go test -race . ./integration -count=1` | PASS，主包19.224s、integration11.470s |
+| `go test -race . ./integration -run 'Test(SchedulerV04|WaitCancelV04)' -count=5` | PASS，主包4.323s、integration7.319s |
+| `go vet .` | PASS，无诊断 |
+| 最终 `go test ./... -count=1` | 全包PASS，主包3.266s、SQLite2.255s、integration3.098s |
+
+首次并行开发期间全库测试仅 SQLite 新增缓存回滚测试失败；最终共享工作区全库已通过。原日志中并行测试输出可能交错，上表明确对应结果。
+
+## 保留风险/范围说明
+
+1. 事件到来仍会完整 Load/扫描，包括普通 controller commit；没有实现 dirty-root/dependency 索引或 scheduler 窄读。预算计时算法刻意不改。
+2. timer 仍用真实 `time.NewTimer`，Clock 接口仍只有 Now；已测试确定性的最近到期计算，但未添加 timer 注入工厂。
+3. 为维持四个实现文件的独占范围，orchestrator.go 的窄路径 `finishStoppedWait` 镜像了 controller_finish.go 的非 Completed 终态 bookkeeping，保证 abort 与终止同事务。以后修改通用 finish 时需同步该路径，或经授权重构为 finish callback hook。
+4. 未修复历史孤立 wait、未引入迁移、跨进程/跨会话/分布式能力或新依赖。
+5. tree_api / closeTrees 其他观察与关闭轮询维持原样，不在本次 scope。

@@ -1,0 +1,13 @@
+progress elapsed=10.0s dispatched=33 requests=33 operations=34 compactions=15 history=144266B state_sample=0B heap=31054104B rss=67366912B gc=615 goroutines=6
+progress elapsed=20.0s dispatched=44 requests=42 operations=44 compactions=20 history=188856B state_sample=0B heap=23870024B rss=80121856B gc=887 goroutines=7
+progress elapsed=30.0s dispatched=50 requests=50 operations=52 compactions=23 history=220209B state_sample=0B heap=43306432B rss=120295424B gc=1083 goroutines=7
+progress elapsed=40.0s dispatched=54 requests=54 operations=56 compactions=26 history=242364B state_sample=0B heap=74612912B rss=117587968B gc=1191 goroutines=6
+progress elapsed=50.0s dispatched=59 requests=58 operations=60 compactions=28 history=260200B state_sample=0B heap=75265048B rss=174579712B gc=1323 goroutines=7
+progress elapsed=60.0s dispatched=62 requests=62 operations=64 compactions=29 history=273717B state_sample=0B heap=45112552B rss=159739904B gc=1433 goroutines=7
+progress elapsed=70.0s dispatched=66 requests=66 operations=68 compactions=31 history=291553B state_sample=0B heap=74018728B rss=183189504B gc=1552 goroutines=7
+progress elapsed=80.0s dispatched=70 requests=70 operations=71 compactions=33 history=309389B state_sample=16333683B heap=121533904B rss=206401536B gc=1659 goroutines=7
+progress elapsed=90.0s dispatched=74 requests=74 operations=74 compactions=35 history=322626B state_sample=0B heap=96282904B rss=209862656B gc=1758 goroutines=7
+progress elapsed=100.0s dispatched=77 requests=77 operations=78 compactions=37 history=340462B state_sample=0B heap=96285632B rss=217305088B gc=1846 goroutines=7
+progress elapsed=110.0s dispatched=80 requests=80 operations=80 compactions=38 history=349660B state_sample=0B heap=133824128B rss=200245248B gc=1930 goroutines=7
+progress elapsed=120.0s dispatched=83 requests=83 operations=82 compactions=39 history=358891B state_sample=0B heap=78162544B rss=226799616B gc=2001 goroutines=7
+context-stress pass=true elapsed=121857.8ms turns=40 compact=39/39 failed=0 report=/home/ubuntu/go-agent-sdk/test-results/v07-20261207/sqlite-after-fix/context-sqlite-semantic-40/result.json data=/home/ubuntu/go-agent-sdk/test-results/v07-20261207/sqlite-after-fix/context-sqlite-semantic-40/context-data-271105802

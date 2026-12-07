@@ -1,0 +1,28 @@
+{
+  "name": "memory-c032",
+  "command": [
+    "/home/ubuntu/sdk-v06/bin/concurrency",
+    "-store",
+    "memory",
+    "-concurrency",
+    "32",
+    "-tasks",
+    "64",
+    "-turns",
+    "4",
+    "-tool-bytes",
+    "1024",
+    "-io-delay",
+    "0s",
+    "-timeout",
+    "4m",
+    "-cpuprofile",
+    "/home/ubuntu/go-agent-sdk/test-results/context-v06-20261207/matrix/memory-c032/cpu.pprof",
+    "-out",
+    "/home/ubuntu/go-agent-sdk/test-results/context-v06-20261207/matrix/memory-c032/result.json"
+  ],
+  "started_at": "2026-12-07T06:35:33.712032+00:00",
+  "timeout_seconds": 300,
+  "rss_limit_mib": 8192,
+  "termination_reason": "exited"
+}

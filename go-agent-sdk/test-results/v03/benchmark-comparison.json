@@ -1,0 +1,36 @@
+{
+  "v02": {
+    "Final": {
+      "ns_per_op": 6385317,
+      "bytes_per_op": 1497873,
+      "allocs_per_op": 11750
+    },
+    "Tools4": {
+      "ns_per_op": 72936519,
+      "bytes_per_op": 15427136,
+      "allocs_per_op": 54882
+    }
+  },
+  "v03": {
+    "Final": {
+      "ns_per_op": 2534450,
+      "bytes_per_op": 925348,
+      "allocs_per_op": 9465
+    },
+    "Tools4": {
+      "ns_per_op": 13191889,
+      "bytes_per_op": 6370584,
+      "allocs_per_op": 25407
+    }
+  },
+  "comparison": {
+    "Final": {
+      "speedup": 2.5194093393043855,
+      "allocation_bytes_reduction_percent": 38.22253288496421
+    },
+    "Tools4": {
+      "speedup": 5.528891199736444,
+      "allocation_bytes_reduction_percent": 58.705335844579324
+    }
+  }
+}

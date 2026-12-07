@@ -1,0 +1,2 @@
+patching file adapters/sqlite/sqlite.go
+patching file adapters/sqlite/cache.go

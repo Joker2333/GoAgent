@@ -1,0 +1,22 @@
+q01 provider_error           fact_exact=0/2 calls=1
+q02 provider_error           fact_exact=0/2 calls=2
+q03 provider_error           fact_exact=0/3 calls=3
+q04 provider_error           fact_exact=0/3 calls=4
+q05 provider_error           fact_exact=0/3 calls=5
+q06 provider_error           fact_exact=0/3 calls=6
+q07 provider_error           fact_exact=0/3 calls=7
+q08 provider_error           fact_exact=0/2 calls=8
+q09 provider_error           fact_exact=0/4 calls=9
+q10 provider_error           fact_exact=0/2 calls=10
+q11 provider_error           fact_exact=0/3 calls=11
+q12 provider_error           fact_exact=0/3 calls=12
+q13 provider_error           fact_exact=0/3 calls=13
+q14 provider_error           fact_exact=0/3 calls=14
+q15 provider_error           fact_exact=0/3 calls=15
+q16 provider_error           fact_exact=0/3 calls=16
+q17 provider_error           fact_exact=0/3 calls=17
+q18 provider_error           fact_exact=0/2 calls=18
+q19 provider_error           fact_exact=0/5 calls=19
+q20 skipped_dependency       fact_exact=0/7 calls=19
+mode=online accepted=0 rejected=19 skipped=1 calls=19 probes=0 probe_failures=0 success=false
+exit status 1

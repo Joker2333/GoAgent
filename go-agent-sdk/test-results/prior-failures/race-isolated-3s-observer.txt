@@ -1,0 +1,12 @@
+=== RUN   TestOrchestrationV02SpawnWaitAnyAll
+=== RUN   TestOrchestrationV02SpawnWaitAnyAll/concurrency_1
+=== RUN   TestOrchestrationV02SpawnWaitAnyAll/concurrency_2
+--- PASS: TestOrchestrationV02SpawnWaitAnyAll (11.55s)
+    --- PASS: TestOrchestrationV02SpawnWaitAnyAll/concurrency_1 (5.87s)
+    --- PASS: TestOrchestrationV02SpawnWaitAnyAll/concurrency_2 (5.68s)
+=== RUN   TestOrchestrationV02NestedCoordinatorSingleSlot
+    orchestration_v02_test.go:661: context deadline exceeded
+--- FAIL: TestOrchestrationV02NestedCoordinatorSingleSlot (4.16s)
+FAIL
+FAIL	github.com/crawford/agent-runtime	15.749s
+FAIL

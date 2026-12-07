@@ -1,0 +1,10 @@
+=== RUN   TestPaginationOriginal9836ByteSchemaRoundTrip
+=== RUN   TestPaginationOriginal9836ByteSchemaRoundTrip/toolkit_read_page
+    schema_roundtrip_test.go:78: original schema reconstructed: pages=6 bytes=9836 sha256=23a1b13c8b341321c8cc87ccab4e89728d4131f6471e964d04c409f74331892d
+=== RUN   TestPaginationOriginal9836ByteSchemaRoundTrip/toolkit_json
+    schema_roundtrip_test.go:78: original schema reconstructed: pages=6 bytes=9835 sha256=23a1b13c8b341321c8cc87ccab4e89728d4131f6471e964d04c409f74331892d
+--- PASS: TestPaginationOriginal9836ByteSchemaRoundTrip (0.03s)
+    --- PASS: TestPaginationOriginal9836ByteSchemaRoundTrip/toolkit_read_page (0.00s)
+    --- PASS: TestPaginationOriginal9836ByteSchemaRoundTrip/toolkit_json (0.00s)
+PASS
+ok  	example.com/agent-sdk-real-demo/host	0.039s

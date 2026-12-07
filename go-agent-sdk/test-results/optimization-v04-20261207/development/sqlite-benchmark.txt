@@ -1,0 +1,81 @@
+Mon Dec  7 04:19:31 UTC 2026
+go version go1.27.3 linux/arm64
+
+COMMAND: go test ./adapters/sqlite -run ^$ -bench BenchmarkSQLiteConservative -benchmem -benchtime=200ms -count=3
+goos: linux
+goarch: arm64
+pkg: github.com/crawford/agent-runtime/adapters/sqlite
+BenchmarkSQLiteConservative/Small/FullLoad/Before-6         	     364	    650384 ns/op	     33170 snapshot_bytes	  210590 B/op	     288 allocs/op
+BenchmarkSQLiteConservative/Small/FullLoad/Before-6         	     356	    677965 ns/op	     33170 snapshot_bytes	  210631 B/op	     288 allocs/op
+BenchmarkSQLiteConservative/Small/FullLoad/Before-6         	     313	    670085 ns/op	     33170 snapshot_bytes	  210613 B/op	     288 allocs/op
+BenchmarkSQLiteConservative/Small/FullLoad/After-6          	    3133	     88052 ns/op	     33170 snapshot_bytes	   32759 B/op	     147 allocs/op
+BenchmarkSQLiteConservative/Small/FullLoad/After-6          	    2688	     88723 ns/op	     33170 snapshot_bytes	   32744 B/op	     147 allocs/op
+BenchmarkSQLiteConservative/Small/FullLoad/After-6          	    2635	     78089 ns/op	     33170 snapshot_bytes	   32744 B/op	     147 allocs/op
+BenchmarkSQLiteConservative/Small/BoundaryRead/Before-6     	     345	    671569 ns/op	     33170 snapshot_bytes	  210611 B/op	     288 allocs/op
+BenchmarkSQLiteConservative/Small/BoundaryRead/Before-6     	     332	    674178 ns/op	     33170 snapshot_bytes	  210561 B/op	     287 allocs/op
+BenchmarkSQLiteConservative/Small/BoundaryRead/Before-6     	     354	    658930 ns/op	     33170 snapshot_bytes	  210570 B/op	     287 allocs/op
+BenchmarkSQLiteConservative/Small/BoundaryRead/After-6      	    5080	     46935 ns/op	     33170 snapshot_bytes	    3319 B/op	      50 allocs/op
+BenchmarkSQLiteConservative/Small/BoundaryRead/After-6      	    5098	     46016 ns/op	     33170 snapshot_bytes	    3319 B/op	      50 allocs/op
+BenchmarkSQLiteConservative/Small/BoundaryRead/After-6      	    4388	     46311 ns/op	     33170 snapshot_bytes	    3319 B/op	      50 allocs/op
+BenchmarkSQLiteConservative/Small/UpdateMetadata/Before-6   	      61	   4628854 ns/op	     33170 snapshot_bytes	  641893 B/op	    1985 allocs/op
+BenchmarkSQLiteConservative/Small/UpdateMetadata/Before-6   	      58	   4366441 ns/op	     33170 snapshot_bytes	  642451 B/op	    1988 allocs/op
+BenchmarkSQLiteConservative/Small/UpdateMetadata/Before-6   	      60	   3544279 ns/op	     33170 snapshot_bytes	  639389 B/op	    1984 allocs/op
+BenchmarkSQLiteConservative/Small/UpdateMetadata/After-6    	     163	   1415194 ns/op	     33170 snapshot_bytes	  252092 B/op	     524 allocs/op
+BenchmarkSQLiteConservative/Small/UpdateMetadata/After-6    	     166	   1443169 ns/op	     33170 snapshot_bytes	  255651 B/op	     526 allocs/op
+BenchmarkSQLiteConservative/Small/UpdateMetadata/After-6    	     166	   1828123 ns/op	     33170 snapshot_bytes	  257548 B/op	     526 allocs/op
+BenchmarkSQLiteConservative/Small/UpdateOperationAudit/Before-6         	      54	   4433745 ns/op	     33170 snapshot_bytes	  642032 B/op	    1987 allocs/op
+BenchmarkSQLiteConservative/Small/UpdateOperationAudit/Before-6         	      57	   4302846 ns/op	     33170 snapshot_bytes	  639640 B/op	    1988 allocs/op
+BenchmarkSQLiteConservative/Small/UpdateOperationAudit/Before-6         	      57	   4333724 ns/op	     33170 snapshot_bytes	  639370 B/op	    1986 allocs/op
+BenchmarkSQLiteConservative/Small/UpdateOperationAudit/After-6          	      91	   3373722 ns/op	     33170 snapshot_bytes	  262656 B/op	     568 allocs/op
+BenchmarkSQLiteConservative/Small/UpdateOperationAudit/After-6          	      92	   2669416 ns/op	     33170 snapshot_bytes	  262309 B/op	     568 allocs/op
+BenchmarkSQLiteConservative/Small/UpdateOperationAudit/After-6          	      91	   3502857 ns/op	     33170 snapshot_bytes	  264377 B/op	     569 allocs/op
+BenchmarkSQLiteConservative/Medium/FullLoad/Before-6                    	      27	   8117529 ns/op	    599328 snapshot_bytes	 3394032 B/op	    3199 allocs/op
+BenchmarkSQLiteConservative/Medium/FullLoad/Before-6                    	      28	   8216941 ns/op	    599328 snapshot_bytes	 3393331 B/op	    3196 allocs/op
+BenchmarkSQLiteConservative/Medium/FullLoad/Before-6                    	      28	   8031972 ns/op	    599328 snapshot_bytes	 3394173 B/op	    3200 allocs/op
+BenchmarkSQLiteConservative/Medium/FullLoad/After-6                     	     636	    344638 ns/op	    599328 snapshot_bytes	  352995 B/op	    1284 allocs/op
+BenchmarkSQLiteConservative/Medium/FullLoad/After-6                     	     628	    353475 ns/op	    599328 snapshot_bytes	  352994 B/op	    1285 allocs/op
+BenchmarkSQLiteConservative/Medium/FullLoad/After-6                     	     632	    357924 ns/op	    599328 snapshot_bytes	  352997 B/op	    1285 allocs/op
+BenchmarkSQLiteConservative/Medium/BoundaryRead/Before-6                	      27	   8134112 ns/op	    599328 snapshot_bytes	 3393422 B/op	    3196 allocs/op
+BenchmarkSQLiteConservative/Medium/BoundaryRead/Before-6                	      27	   8155904 ns/op	    599328 snapshot_bytes	 3392612 B/op	    3192 allocs/op
+BenchmarkSQLiteConservative/Medium/BoundaryRead/Before-6                	      28	   8083035 ns/op	    599328 snapshot_bytes	 3395155 B/op	    3206 allocs/op
+BenchmarkSQLiteConservative/Medium/BoundaryRead/After-6                 	    4461	     53002 ns/op	    599328 snapshot_bytes	    8519 B/op	      75 allocs/op
+BenchmarkSQLiteConservative/Medium/BoundaryRead/After-6                 	    4693	     50226 ns/op	    599328 snapshot_bytes	    8519 B/op	      75 allocs/op
+BenchmarkSQLiteConservative/Medium/BoundaryRead/After-6                 	    4737	     49964 ns/op	    599328 snapshot_bytes	    8520 B/op	      75 allocs/op
+BenchmarkSQLiteConservative/Medium/UpdateMetadata/Before-6              	       7	  36588798 ns/op	    599328 snapshot_bytes	 9830894 B/op	   18328 allocs/op
+BenchmarkSQLiteConservative/Medium/UpdateMetadata/Before-6              	       6	  33485215 ns/op	    599328 snapshot_bytes	10291301 B/op	   18316 allocs/op
+BenchmarkSQLiteConservative/Medium/UpdateMetadata/Before-6              	       6	  35656536 ns/op	    599328 snapshot_bytes	10293868 B/op	   18327 allocs/op
+BenchmarkSQLiteConservative/Medium/UpdateMetadata/After-6               	      15	  14734586 ns/op	    599328 snapshot_bytes	 5585602 B/op	    4972 allocs/op
+BenchmarkSQLiteConservative/Medium/UpdateMetadata/After-6               	      13	  15880260 ns/op	    599328 snapshot_bytes	 5919110 B/op	    4980 allocs/op
+BenchmarkSQLiteConservative/Medium/UpdateMetadata/After-6               	      14	  14599242 ns/op	    599328 snapshot_bytes	 5276281 B/op	    4967 allocs/op
+BenchmarkSQLiteConservative/Medium/UpdateOperationAudit/Before-6        	       6	  38139927 ns/op	    599328 snapshot_bytes	10293977 B/op	   18327 allocs/op
+BenchmarkSQLiteConservative/Medium/UpdateOperationAudit/Before-6        	       6	  33471945 ns/op	    599328 snapshot_bytes	10295358 B/op	   18333 allocs/op
+BenchmarkSQLiteConservative/Medium/UpdateOperationAudit/Before-6        	       6	  33751163 ns/op	    599328 snapshot_bytes	10296330 B/op	   18335 allocs/op
+BenchmarkSQLiteConservative/Medium/UpdateOperationAudit/After-6         	      15	  15885500 ns/op	    599328 snapshot_bytes	 5806126 B/op	    5021 allocs/op
+BenchmarkSQLiteConservative/Medium/UpdateOperationAudit/After-6         	      12	  16810609 ns/op	    599328 snapshot_bytes	 5859436 B/op	    5018 allocs/op
+BenchmarkSQLiteConservative/Medium/UpdateOperationAudit/After-6         	      12	  19846444 ns/op	    599328 snapshot_bytes	 5587812 B/op	    5009 allocs/op
+BenchmarkSQLiteConservative/History/FullLoad/Before-6                   	       5	  45266878 ns/op	   4188666 snapshot_bytes	23569828 B/op	   21688 allocs/op
+BenchmarkSQLiteConservative/History/FullLoad/Before-6                   	       5	  46178330 ns/op	   4188666 snapshot_bytes	23570948 B/op	   21693 allocs/op
+BenchmarkSQLiteConservative/History/FullLoad/Before-6                   	       5	  45933291 ns/op	   4188666 snapshot_bytes	23569828 B/op	   21688 allocs/op
+BenchmarkSQLiteConservative/History/FullLoad/After-6                    	     176	   1308953 ns/op	   4188666 snapshot_bytes	 2071848 B/op	    8010 allocs/op
+BenchmarkSQLiteConservative/History/FullLoad/After-6                    	     172	   1526680 ns/op	   4188666 snapshot_bytes	 2071847 B/op	    8010 allocs/op
+BenchmarkSQLiteConservative/History/FullLoad/After-6                    	     150	   1346869 ns/op	   4188666 snapshot_bytes	 2071853 B/op	    8010 allocs/op
+BenchmarkSQLiteConservative/History/BoundaryRead/Before-6               	       5	  46088991 ns/op	   4188666 snapshot_bytes	23569832 B/op	   21688 allocs/op
+BenchmarkSQLiteConservative/History/BoundaryRead/Before-6               	       5	  52404745 ns/op	   4188666 snapshot_bytes	23569832 B/op	   21688 allocs/op
+BenchmarkSQLiteConservative/History/BoundaryRead/Before-6               	       5	  46088381 ns/op	   4188666 snapshot_bytes	23569828 B/op	   21688 allocs/op
+BenchmarkSQLiteConservative/History/BoundaryRead/After-6                	    4455	     54003 ns/op	   4188666 snapshot_bytes	   15432 B/op	     107 allocs/op
+BenchmarkSQLiteConservative/History/BoundaryRead/After-6                	    4450	     53575 ns/op	   4188666 snapshot_bytes	   15431 B/op	     107 allocs/op
+BenchmarkSQLiteConservative/History/BoundaryRead/After-6                	    4438	     53468 ns/op	   4188666 snapshot_bytes	   15431 B/op	     107 allocs/op
+BenchmarkSQLiteConservative/History/UpdateMetadata/Before-6             	       2	 163355166 ns/op	   4188666 snapshot_bytes	67511200 B/op	   92622 allocs/op
+BenchmarkSQLiteConservative/History/UpdateMetadata/Before-6             	       2	 167872981 ns/op	   4188666 snapshot_bytes	67517608 B/op	   92636 allocs/op
+BenchmarkSQLiteConservative/History/UpdateMetadata/Before-6             	       2	 174173966 ns/op	   4188666 snapshot_bytes	67507844 B/op	   92630 allocs/op
+BenchmarkSQLiteConservative/History/UpdateMetadata/After-6              	       3	  74748598 ns/op	   4188666 snapshot_bytes	36620170 B/op	   31412 allocs/op
+BenchmarkSQLiteConservative/History/UpdateMetadata/After-6              	       3	  74569298 ns/op	   4188666 snapshot_bytes	29583266 B/op	   31386 allocs/op
+BenchmarkSQLiteConservative/History/UpdateMetadata/After-6              	       3	  76295285 ns/op	   4188666 snapshot_bytes	43662677 B/op	   31430 allocs/op
+BenchmarkSQLiteConservative/History/UpdateOperationAudit/Before-6       	       2	 181656860 ns/op	   4188666 snapshot_bytes	67510408 B/op	   92620 allocs/op
+BenchmarkSQLiteConservative/History/UpdateOperationAudit/Before-6       	       2	 182073448 ns/op	   4188666 snapshot_bytes	56958256 B/op	   92609 allocs/op
+BenchmarkSQLiteConservative/History/UpdateOperationAudit/Before-6       	       2	 183880002 ns/op	   4188666 snapshot_bytes	67510900 B/op	   92620 allocs/op
+BenchmarkSQLiteConservative/History/UpdateOperationAudit/After-6        	       3	  93781676 ns/op	   4188666 snapshot_bytes	43667597 B/op	   31478 allocs/op
+BenchmarkSQLiteConservative/History/UpdateOperationAudit/After-6        	       3	  92220836 ns/op	   4188666 snapshot_bytes	36623856 B/op	   31459 allocs/op
+BenchmarkSQLiteConservative/History/UpdateOperationAudit/After-6        	       3	  93971665 ns/op	   4188666 snapshot_bytes	43663514 B/op	   31473 allocs/op
+PASS
+ok  	github.com/crawford/agent-runtime/adapters/sqlite	40.538s

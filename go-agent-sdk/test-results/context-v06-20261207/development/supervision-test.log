@@ -1,0 +1,10 @@
+=== RUN   TestReadContextSupervisionV06IndependentModel
+=== RUN   TestReadContextSupervisionV06IndependentModel/allow
+=== RUN   TestReadContextSupervisionV06IndependentModel/approve
+=== RUN   TestReadContextSupervisionV06IndependentModel/deny-read
+--- PASS: TestReadContextSupervisionV06IndependentModel (0.05s)
+    --- PASS: TestReadContextSupervisionV06IndependentModel/allow (0.02s)
+    --- PASS: TestReadContextSupervisionV06IndependentModel/approve (0.02s)
+    --- PASS: TestReadContextSupervisionV06IndependentModel/deny-read (0.01s)
+PASS
+ok  	github.com/crawford/agent-runtime	0.055s

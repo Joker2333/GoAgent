@@ -1,0 +1,63 @@
+Package import:
+  mcp "github.com/crawford/agent-runtime/adapters/mcp"
+  agent "github.com/crawford/agent-runtime"
+
+const ProtocolVersion = "2025-06-18"
+
+func NewStdio(ctx context.Context, cfg StdioConfig) (*Client, error)
+func (c *Client) Tools(ctx context.Context, opts ToolOptions) ([]agent.Tool, error)
+func (c *Client) Close() error
+func (c *Client) StderrTail() string
+
+StdioConfig fields:
+  Command string       // trusted host executable; absolute path recommended; no shell inserted
+  Args []string        // repeat -mcp-arg values directly here
+  Dir string           // optional trusted host working directory
+  Env []string         // COMPLETE environment; nil/empty means NO inherited environment
+  MaxFrameBytes int    // default 1 MiB
+  MaxResultBytes int   // default 256 KiB
+  MaxInFlight int      // default 32
+  QueueSize int        // default 64
+  MaxTools int         // default 256
+  MaxPages int         // default 64
+  MaxDiscoveryBytes int // default 4 MiB
+  StderrBytes int      // default retained stderr tail 16 KiB; never protocol/model input
+  RequestTimeout time.Duration // default 30 seconds
+  CloseTimeout time.Duration   // default 250 milliseconds before child kill/reap
+
+ToolOptions fields:
+  Namespace string // REQUIRED: 1..64 ASCII alnum/_/-; first alnum; no double underscore
+  Version string   // REQUIRED host-owned frozen tool registration version, e.g. "mcp-cli-v1"
+  Effects map[string]agent.Effect // keys EXACT REMOTE names, not generated names; optional
+
+All unspecified Effects are agent.NonIdempotent. Server readOnlyHint/destructiveHint/idempotentHint ignored.
+Result ordinary agent.Tool names: "mcp__" + Namespace + "__" + remoteName.
+Remote names require the same safe ASCII segment grammar; unsafe names rejected, NEVER sanitized/collapsed.
+Tools does ONE discovery per Client, validates duplicates/pages/bounds, and freezes metadata.
+Feed returned tools directly to EngineConfig.Tools; normal Gateway/schema validation/auth/approval/budget/Unknown apply.
+Host CLI can set Authorizer by effect: ReadOnly -> Allow, other -> RequireApproval.
+No schema rediscovery at Execute. list_changed notification invalidates the client tools; reconnect with a NEW host Version.
+
+Lifetime:
+  NewStdio ctx owns ENTIRE child lifetime (not initialization only).
+  Do NOT defer-cancel a short init ctx then retain Client.
+  Tools ctx only owns bounded discovery; Execute ctx owns that call.
+  defer client.Close(); close Engine before client during normal host shutdown.
+  Close is concurrent-safe/idempotent; closes stdin, then bounded kill/reap and joins transport goroutines.
+  Cancellation after possible dispatch, transport break, malformed tool result, and JSON-RPC error return Unknown.
+  isError:true yields known business failure (ToolResult.Error code mcp_tool, no Go error).
+  No auto retries, no command/tool execution from server metadata, no resource URI fetching.
+
+CLI sketch:
+  client, err := mcp.NewStdio(lifetimeCtx, mcp.StdioConfig{Command: command, Args: args})
+  if err != nil { ... }
+  defer client.Close()
+  remoteTools, err := client.Tools(ctx, mcp.ToolOptions{Namespace: namespace, Version: "mcp-cli-v1"})
+  // No Effects supplied -> ALL remote tools need your existing write approval policy.
+  // Append remoteTools to normal EngineConfig.Tools, and add Definition Name/Version to agent ToolRefs.
+
+Final integration note (API unchanged): returned wrappers also implement agent.QueryableTool.Lookup.
+Lookup performs NO remote request and returns a local explicit unavailable error.
+This intentionally prevents Engine's normal safe ReadOnly replay policy from automatically reissuing MCP calls after Unknown.
+Original Engine reconciliation/authorization boundary remains authoritative; no new loop is introduced.
+Validated with Go1.23.12: package tests repeated 5 times, race, and vet all pass.

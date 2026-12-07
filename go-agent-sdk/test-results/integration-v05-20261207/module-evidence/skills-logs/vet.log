@@ -1,0 +1,2 @@
+$ GOTOOLCHAIN=go1.23.12 go vet ./skills
+exit=0

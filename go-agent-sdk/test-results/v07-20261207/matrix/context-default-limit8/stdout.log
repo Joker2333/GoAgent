@@ -1,0 +1,7 @@
+context-stress pass=false elapsed=812.7ms turns=10 compact=8/8 failed=0 report=/home/ubuntu/go-agent-sdk/test-results/v07-20261207/matrix/context-default-limit8/result.json data=/home/ubuntu/go-agent-sdk/test-results/v07-20261207/matrix/context-default-limit8/context-data-793981496
+child_completed_parent_joined: root=waiting/ child=suspended/context_blocked
+child_completed_parent_joined: real wait_all/join missing (wait observed=true receipt=false result=)
+duration_and_turn_minima: completed_turns=0 minimum=30 child_elapsed=0s minimum=0s
+complete_tool_groups: canonical run=1b4343739dc3e5faccbc15da577a27ac: incomplete exchange decision=msg-19a94a5e719df4d92987f9562258978c2db2e8f5b0a726c42bd3788e4e0dce23 missing=map[join-child:true]
+request_dispatch_and_usage_settlement: operation=79008e1a34e44756faaa12dd1cf59d9b state=in_flight observed=false attempts=1 unknown=false result_error=<nil>
+run=ca1f2a88d3c4eb45a4a8a9c1e3ae7879 role=child state=suspended reason=context_blocked pending="summary request limit reached (cycle/run)" error=<nil>

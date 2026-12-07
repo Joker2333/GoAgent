@@ -1,0 +1,27 @@
+File: context-stress
+Build ID: ccb10ef0eaf8257fb3231c7c4c4c5f5221b3c4a2
+Type: cpu
+Time: 2026-12-07 03:07:38 UTC
+Duration: 604.85s, Total samples = 513.63s (84.92%)
+Showing nodes accounting for 206.52s, 40.21% of 513.63s total
+Dropped 857 nodes (cum <= 2.57s)
+Showing top 18 nodes out of 119
+      flat  flat%   sum%        cum   cum%
+     0.02s 0.0039% 0.0039%    389.60s 75.85%  main.(*observedStore).Update
+     0.03s 0.0058% 0.0097%    389.53s 75.84%  github.com/crawford/agent-runtime.(*MemoryStore).Update
+         0     0% 0.0097%    361.95s 70.47%  encoding/json.Marshal (inline)
+     0.01s 0.0019% 0.012%    361.95s 70.47%  encoding/json/v2.Marshal
+     0.01s 0.0019% 0.014%       361s 70.28%  main.(*observedStore).Update.func1
+         0     0% 0.014%    356.94s 69.49%  github.com/crawford/agent-runtime.checkStateBytes
+         0     0% 0.014%    343.26s 66.83%  encoding/json/v2.marshalEncode
+    32.04s  6.24%  6.25%    343.20s 66.82%  encoding/json/v2.makeStructArshaler.func2
+         0     0%  6.25%    340.64s 66.32%  github.com/crawford/agent-runtime.(*Engine).schedulerLoop
+     0.01s 0.0019%  6.25%    340.63s 66.32%  github.com/crawford/agent-runtime.(*Engine).schedule
+     0.47s 0.092%  6.35%    330.10s 64.27%  encoding/json/v2.makeMapArshaler.func2
+         0     0%  6.35%    304.92s 59.37%  github.com/crawford/agent-runtime.(*Engine).schedule.func1
+     1.93s  0.38%  6.72%    303.14s 59.02%  encoding/json/v2.makeSliceArshaler.func2
+     9.42s  1.83%  8.55%    243.80s 47.47%  encoding/json/v2.makeStringArshaler.func1
+   162.52s 31.64% 40.20%       228s 44.39%  encoding/json/internal/jsonwire.AppendQuote
+     0.06s 0.012% 40.21%    101.14s 19.69%  runtime.systemstack
+         0     0% 40.21%     87.77s 17.09%  runtime.gcBgMarkWorker
+         0     0% 40.21%     86.27s 16.80%  runtime.gcBgMarkWorker.func2

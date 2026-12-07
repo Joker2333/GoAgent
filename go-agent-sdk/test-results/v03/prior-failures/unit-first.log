@@ -1,0 +1,21 @@
+--- FAIL: TestStateCloneRejectsLivePlugins (0.00s)
+    --- FAIL: TestStateCloneRejectsLivePlugins/compressor (0.00s)
+        state_clone_test.go:430: expected explicit plugin rejection, got <nil>
+    --- FAIL: TestStateCloneRejectsLivePlugins/typed-nil-estimator (0.00s)
+        state_clone_test.go:430: expected explicit plugin rejection, got <nil>
+    --- FAIL: TestStateCloneRejectsLivePlugins/typed-nil-compressor (0.00s)
+        state_clone_test.go:430: expected explicit plugin rejection, got <nil>
+    --- FAIL: TestStateCloneRejectsLivePlugins/estimator (0.00s)
+        state_clone_test.go:430: expected explicit plugin rejection, got <nil>
+--- FAIL: TestUsabilityPreflightTypedNilPlugins (0.00s)
+    usability_test.go:544: invalid model registration
+FAIL
+FAIL	github.com/crawford/agent-runtime	1.655s
+ok  	github.com/crawford/agent-runtime/adapters/artifact	0.904s
+ok  	github.com/crawford/agent-runtime/adapters/openai	0.146s
+ok  	github.com/crawford/agent-runtime/adapters/sqlite	2.003s
+?   	github.com/crawford/agent-runtime/examples/demo	[no test files]
+ok  	github.com/crawford/agent-runtime/examples/unit	0.046s
+?   	github.com/crawford/agent-runtime/examples/v02	[no test files]
+ok  	github.com/crawford/agent-runtime/integration	4.093s
+FAIL

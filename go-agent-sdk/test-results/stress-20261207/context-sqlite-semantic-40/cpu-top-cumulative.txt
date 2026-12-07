@@ -1,0 +1,27 @@
+File: context-stress
+Build ID: ccb10ef0eaf8257fb3231c7c4c4c5f5221b3c4a2
+Type: cpu
+Time: 2026-12-07 02:59:28 UTC
+Duration: 487.17s, Total samples = 505.48s (103.76%)
+Showing nodes accounting for 100.25s, 19.83% of 505.48s total
+Dropped 1211 nodes (cum <= 2.53s)
+Showing top 18 nodes out of 222
+      flat  flat%   sum%        cum   cum%
+         0     0%     0%    333.40s 65.96%  github.com/crawford/agent-runtime/adapters/sqlite.decodeState
+         0     0%     0%    327.48s 64.79%  encoding/json.Unmarshal (inline)
+         0     0%     0%    327.48s 64.79%  encoding/json/v2.Unmarshal
+     0.01s 0.002% 0.002%    327.44s 64.78%  encoding/json/v2.unmarshalDecode
+         0     0% 0.002%       315s 62.32%  main.(*observedStore).Update
+         0     0% 0.002%    314.99s 62.32%  github.com/crawford/agent-runtime/adapters/sqlite.(*Store).Update
+         0     0% 0.002%    256.93s 50.83%  github.com/crawford/agent-runtime.(*Engine).schedule
+         0     0% 0.002%    256.75s 50.79%  github.com/crawford/agent-runtime.(*Engine).schedulerLoop
+         0     0% 0.002%    248.86s 49.23%  github.com/crawford/agent-runtime/adapters/sqlite.readStateVersion
+         0     0% 0.002%    248.66s 49.19%  github.com/crawford/agent-runtime/adapters/sqlite.readState (inline)
+     4.40s  0.87%  0.87%    227.34s 44.98%  encoding/json/jsontext.(*decoderState).consumeValue
+     0.10s  0.02%  0.89%    210.20s 41.58%  encoding/json/v2.makeMapArshaler.func3
+         0     0%  0.89%    202.31s 40.02%  github.com/crawford/agent-runtime.(*controller).loop
+     0.14s 0.028%  0.92%    179.40s 35.49%  encoding/json/jsontext.(*decoderState).consumeString
+    89.69s 17.74% 18.66%    179.26s 35.46%  encoding/json/internal/jsonwire.ConsumeStringResumable
+     5.27s  1.04% 19.71%    174.09s 34.44%  encoding/json/jsontext.(*decoderState).consumeObject
+     0.05s 0.0099% 19.72%    165.48s 32.74%  github.com/crawford/agent-runtime/adapters/sqlite.writeState
+     0.59s  0.12% 19.83%    158.28s 31.31%  encoding/json/jsontext.(*decoderState).consumeArray

@@ -1,0 +1,23 @@
+go version go1.27.3 linux/arm64
+
+Owned source files:
+README.md
+anthropic.go
+hardening_test.go
+integration_test.go
+json_usage.go
+request.go
+request_test.go
+stream.go
+stream_test.go
+
+SHA256:
+c33f5e67d839f7e4ecc0c046610c32c5ad029e75c7fb9507c06c2e620f73e6a8  adapters/anthropic/README.md
+449c26086b16e3e094ad9da33422c07a36297c87cda143a01193f8d24c927bf6  adapters/anthropic/anthropic.go
+d2f99be04b29225cc6dda5489cc828f113fec38030b15430413b3d2719969b1e  adapters/anthropic/hardening_test.go
+6f24e390bc7273f76be099709e7e701cb2aae028a0c7e68eb19da0685a01b1ab  adapters/anthropic/integration_test.go
+f5b60ad373989ab077f1b1db0aa871b15b4a49f5339dbc4d09e7c2f5f4fd522a  adapters/anthropic/json_usage.go
+ccf90e7efc88671d1761225a63286c1faa5c6f626efad3e4cad5e7e86ac0559b  adapters/anthropic/request.go
+922df9e5630935bc5fcc8f152c717840ad431094398db49c8f9dd8ef407ba62f  adapters/anthropic/request_test.go
+15917170f795c010bef0fa12c8249ebacd66040f16aaa45f14fc96d5c2847f98  adapters/anthropic/stream.go
+69bbee2bb22927e457ff0b286bad6db62f6827e9b00c0f904d485fd22ba0be19  adapters/anthropic/stream_test.go

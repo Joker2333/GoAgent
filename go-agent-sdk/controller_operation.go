@@ -1,0 +1,275 @@
+package agent
+
+import (
+	"context"
+	"encoding/json"
+)
+
+func (c *controller) consume(op Operation) error {
+	err := c.commit("operation_observed", op.ID, "", func(st *State, r *Run) error {
+		o, ok := st.Operations[op.ID]
+		if !ok || o.ID != op.ID || o.RunID != r.ID || o.Scope != r.Scope || o.Observed || (o.State != Succeeded && o.State != FailedKnown && o.State != Denied) {
+			return ErrConflict
+		}
+		o.Observed = true
+		st.Operations[op.ID] = o
+		if op.Purpose == "host_control" {
+			settleHostCommand(st, r, o)
+			b, _ := json.Marshal(o.Result)
+			r.Messages = append(r.Messages, Message{Role: "user", Origin: "host_control_result", Text: "Authenticated host control observation (not a model instruction): " + string(b), Artifacts: clone(o.Result.Artifacts)})
+			return nil
+		}
+		if op.Purpose == "verification" {
+			r.VerificationChecks = append(r.VerificationChecks, op.ID)
+			return nil
+		}
+		text := op.Result.Text
+		if op.Result.Error != nil {
+			text = op.Result.Error.Error()
+		}
+		r.Messages = append(r.Messages, Message{Role: "tool", Text: text, JSON: clone(op.Result.JSON), ToolCallID: op.CallID, OperationID: op.ID, Artifacts: clone(op.Result.Artifacts)})
+		if r.Definition.Supervision == StrictSupervision && op.State == Succeeded {
+			r.NeedsVerification = op.ID
+			r.VerificationChecks = nil
+		}
+		return nil
+	})
+	if err != nil {
+		return err
+	}
+	if op.Purpose == "host_control" {
+		return nil
+	}
+	if op.Purpose == "verification" && op.State != Succeeded {
+		return c.suspend(ReasonSupervisor, "read-only verification check did not succeed", c.run.NeedsVerification)
+	}
+	if op.State == Denied {
+		return c.fail(ReasonDenied, op.Result.Error)
+	}
+	if op.State == FailedKnown {
+		return c.fail(ReasonTool, op.Result.Error)
+	}
+	return nil
+}
+func (c *controller) observePrepared(out ioResult) error {
+	if c.stop != "" {
+		return nil
+	}
+	if out.err != nil {
+		if out.kind == "prepare_host" {
+			return c.rejectHostCommand(out.err)
+		}
+		if out.kind == "prepare_check" {
+			return c.suspend(ReasonSupervisor, out.err.Error(), c.run.NeedsVerification)
+		}
+		return c.fail(ReasonTool, out.err)
+	}
+	if err := c.faultAt(BeforePrepared, out.op); err != nil {
+		return err
+	}
+	var admissionErr error
+	if err := c.commit("operation_prepared", out.op.ID, "", func(st *State, r *Run) error {
+		if admissionErr = budgetAdmitOperation(st, *r, out.op.ID, out.op.Kind == RuntimeControl); admissionErr != nil {
+			return admissionErr
+		}
+		tree := st.Trees[rootID(*r)]
+		if out.op.Kind == RuntimeControl {
+			limit := st.Runs[rootID(*r)].Definition.Delegation.MaxControlOps
+			if limit > 0 && tree.ControlOperations >= limit {
+				admissionErr = fault("budget", "tree runtime control limit reached")
+				return admissionErr
+			}
+			tree.ControlOperations++
+			st.Trees[rootID(*r)] = tree
+		}
+		st.Operations[out.op.ID] = clone(out.op)
+		r.Operations = append(r.Operations, out.op.ID)
+		if out.kind == "prepare_check" {
+			r.VerificationQueue = r.VerificationQueue[1:]
+		} else if out.kind == "prepare_host" {
+			queue := st.HostCommands[r.ID]
+			if len(queue) == 0 {
+				return ErrConflict
+			}
+			queue[0].OperationID = out.op.ID
+			st.HostCommands[r.ID] = queue
+		} else {
+			r.Queue = r.Queue[1:]
+		}
+		r.Counters.ToolOperations++
+		return nil
+	}); err != nil {
+		if admissionErr != nil {
+			if out.kind == "prepare_host" {
+				if err := c.rejectHostCommand(admissionErr); err != nil {
+					return err
+				}
+			}
+			return c.suspend(ReasonBudget, admissionErr.Error(), "")
+		}
+		return err
+	}
+	return c.faultAt(AfterPrepared, out.op)
+}
+func (c *controller) observeAuthorized(out ioResult) error {
+	if out.op.State != Prepared || out.op.RunID != c.run.ID || out.op.Scope != c.run.Scope {
+		return ErrConflict
+	}
+	if c.stop != "" {
+		return nil
+	}
+	if out.err != nil {
+		if err := c.commit("operation_denied", out.op.ID, "", func(st *State, _ *Run) error {
+			op, ok := st.Operations[out.op.ID]
+			if !ok || !sameOperationLease(op, out.op) {
+				return ErrConflict
+			}
+			op.State = Denied
+			op.Result = ToolResult{Error: asRuntimeError(out.err, "authorization")}
+			st.Operations[op.ID] = op
+			return nil
+		}); err != nil {
+			return err
+		}
+		if out.op.Purpose == "verification" {
+			return c.suspend(ReasonSupervisor, out.err.Error(), c.run.NeedsVerification)
+		}
+		if out.op.Purpose == "host_control" {
+			return nil
+		}
+		return c.fail(ReasonDenied, out.err)
+	}
+	if out.op.Kind == RuntimeControl {
+		return c.executeRuntime(out.op)
+	}
+	op := clone(out.op)
+	op.State = InFlight
+	op.Attempts = append(op.Attempts, c.engine.cfg.IDs.NewID())
+	op.UpdatedAt = c.engine.cfg.Clock.Now()
+	if err := c.commit("operation_dispatched", op.ID, "", func(st *State, r *Run) error {
+		if st.StopIntents[r.ID] != "" {
+			return fault("stopped", "tree is stopping")
+		}
+		current, ok := st.Operations[op.ID]
+		if !ok || !sameOperationLease(current, out.op) {
+			return ErrConflict
+		}
+		st.Operations[op.ID] = op
+		return nil
+	}); err != nil {
+		if re := asRuntimeError(err, ""); re.Code == "stopped" {
+			st, loadErr := c.state()
+			if loadErr != nil {
+				return loadErr
+			}
+			return c.acceptControl(st.StopIntents[c.run.ID])
+		}
+		return err
+	}
+	if err := c.faultAt(AfterInFlight, op); err != nil {
+		return err
+	}
+	run := clone(c.run)
+	return c.spawn("tool", c.run.Budget.ToolTimeout, func(ctx context.Context) ioResult {
+		r, err := c.engine.gateway.execute(ctx, run, op)
+		return ioResult{op: op, result: r, err: err}
+	})
+}
+func (c *controller) observeTool(out ioResult) error {
+	runtimeRead := out.op.Kind == RuntimeControl && out.op.Effect == ReadOnly && (out.op.Tool.Name == "read_artifact" || out.op.Tool.Name == "read_context" || out.op.Tool.Name == "read_verdicts")
+	if out.op.RunID != c.run.ID || out.op.Scope != c.run.Scope || (out.op.State != InFlight && !(runtimeRead && out.op.State == Prepared)) {
+		return ErrConflict
+	}
+	if err := c.faultAt(AfterToolReturn, out.op); err != nil {
+		return err
+	}
+	if out.err != nil && out.result.Error == nil {
+		out.result.Error = asRuntimeError(out.err, "execution")
+		out.result.Unknown = out.op.Effect != ReadOnly
+	}
+	if c.stop != "" && out.err != nil && out.op.Effect != ReadOnly {
+		out.result.Unknown = true
+	}
+	if err := validateToolResult(&out.result, c.run.Scope); err != nil {
+		out.result.Error = asRuntimeError(err, "protocol")
+		out.result.Unknown = out.op.Effect != ReadOnly
+	}
+	encodedResult, err := json.Marshal(out.result)
+	if err != nil {
+		return err
+	}
+	result, err := c.limitResult(out.result)
+	if err != nil {
+		return err
+	}
+	if err = c.faultAt(BeforeResultCommit, out.op); err != nil {
+		return err
+	}
+	return c.commit("operation_settled", out.op.ID, "", func(st *State, _ *Run) error {
+		op, ok := st.Operations[out.op.ID]
+		if !ok || !sameOperationLease(op, out.op) {
+			return ErrConflict
+		}
+		op.Result = clone(result)
+		op.ResultBytes = len(encodedResult)
+		if result.Unknown {
+			op.State = Unknown
+		} else if result.Error != nil {
+			op.State = FailedKnown
+		} else {
+			op.State = Succeeded
+		}
+		op.UpdatedAt = c.engine.cfg.Clock.Now()
+		st.Operations[op.ID] = op
+		for _, a := range result.Artifacts {
+			st.Artifacts[a.ID] = a
+		}
+		return nil
+	})
+}
+func (c *controller) observeLookup(out ioResult) error {
+	if out.op.State != Unknown || out.op.RunID != c.run.ID || out.op.Scope != c.run.Scope {
+		return ErrConflict
+	}
+	if err := validateToolResult(&out.result, c.run.Scope); err != nil {
+		out.err = err
+	}
+	if out.err == nil && out.found && !out.result.Unknown {
+		limited, err := c.limitResult(out.result)
+		if err != nil {
+			return err
+		}
+		out.result = limited
+		return c.commit("operation_reconciled", out.op.ID, "", func(st *State, _ *Run) error {
+			op, ok := st.Operations[out.op.ID]
+			if !ok || !sameOperationLease(op, out.op) {
+				return ErrConflict
+			}
+			op.Result = clone(out.result)
+			if op.Result.Error != nil {
+				op.State = FailedKnown
+			} else {
+				op.State = Succeeded
+			}
+			op.UpdatedAt = c.engine.cfg.Clock.Now()
+			st.Operations[op.ID] = op
+			return nil
+		})
+	}
+	if c.stop != "" {
+		return nil
+	}
+	if c.engine.gateway.canRetry(out.op) && out.err == nil && len(out.op.Attempts) < 3 {
+		return c.commit("operation_retry_prepared", out.op.ID, "", func(st *State, _ *Run) error {
+			op, ok := st.Operations[out.op.ID]
+			if !ok || !sameOperationLease(op, out.op) {
+				return ErrConflict
+			}
+			op.State = Prepared
+			op.Result = ToolResult{}
+			st.Operations[op.ID] = op
+			return nil
+		})
+	}
+	return c.suspend(ReasonReconcile, "unknown result: query unavailable or safe replay not supported", out.op.ID)
+}

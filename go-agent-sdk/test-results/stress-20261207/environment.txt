@@ -1,0 +1,26 @@
+2026-12-07T02:43:26Z
+go version go1.27.3 linux/arm64
+Linux a11b40c32e0f 6.18.38+ #1 SMP Thu Oct  1 17:24:34 UTC 2026 aarch64 aarch64 aarch64 GNU/Linux
+6
+               total        used        free      shared  buff/cache   available
+Mem:           24413        2752       22619          15         616       21661
+Swap:              0           0           0
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root        48G   13G   36G  26% /
+real-time non-blocking time  (microseconds, -R) unlimited
+core file size              (blocks, -c) 0
+data seg size               (kbytes, -d) unlimited
+scheduling priority                 (-e) 0
+file size                   (blocks, -f) unlimited
+pending signals                     (-i) 15802
+max locked memory           (kbytes, -l) 503504
+max memory size             (kbytes, -m) unlimited
+open files                          (-n) 65535
+pipe size                (512 bytes, -p) 8
+POSIX message queues         (bytes, -q) 819200
+real-time priority                  (-r) 0
+stack size                  (kbytes, -s) 8192
+cpu time                   (seconds, -t) unlimited
+max user processes                  (-u) 15802
+virtual memory              (kbytes, -v) unlimited
+file locks                          (-x) unlimited

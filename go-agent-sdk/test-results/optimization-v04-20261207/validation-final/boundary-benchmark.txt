@@ -1,0 +1,17 @@
+goos: linux
+goarch: arm64
+pkg: github.com/crawford/agent-runtime
+BenchmarkMemoryStoreBoundaryRead/Small/FullState-6         	    6332	     56952 ns/op	   77568 B/op	     328 allocs/op
+BenchmarkMemoryStoreBoundaryRead/Small/FullState-6         	    6322	     56759 ns/op	   77568 B/op	     328 allocs/op
+BenchmarkMemoryStoreBoundaryRead/Small/FullState-6         	    6274	     54856 ns/op	   77568 B/op	     328 allocs/op
+BenchmarkMemoryStoreBoundaryRead/Small/Boundary-6          	   49687	      7400 ns/op	    9936 B/op	      51 allocs/op
+BenchmarkMemoryStoreBoundaryRead/Small/Boundary-6          	   50262	      7237 ns/op	    9936 B/op	      51 allocs/op
+BenchmarkMemoryStoreBoundaryRead/Small/Boundary-6          	   49645	      7160 ns/op	    9936 B/op	      51 allocs/op
+BenchmarkMemoryStoreBoundaryRead/History/FullState-6       	      51	   6902068 ns/op	11828670 B/op	   42415 allocs/op
+BenchmarkMemoryStoreBoundaryRead/History/FullState-6       	      49	   6963726 ns/op	11828668 B/op	   42415 allocs/op
+BenchmarkMemoryStoreBoundaryRead/History/FullState-6       	      49	   6817660 ns/op	11828675 B/op	   42415 allocs/op
+BenchmarkMemoryStoreBoundaryRead/History/Boundary-6        	   13660	     26619 ns/op	   51792 B/op	     199 allocs/op
+BenchmarkMemoryStoreBoundaryRead/History/Boundary-6        	   13424	     27811 ns/op	   51792 B/op	     199 allocs/op
+BenchmarkMemoryStoreBoundaryRead/History/Boundary-6        	   13640	     26361 ns/op	   51792 B/op	     199 allocs/op
+PASS
+ok  	github.com/crawford/agent-runtime	6.000s

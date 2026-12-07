@@ -1,0 +1,15 @@
+# github.com/crawford/agent-runtime [github.com/crawford/agent-runtime.test]
+./scheduler.go:34:7: e.executionWatches undefined (type *Engine has no field or method executionWatches)
+./scheduler.go:35:27: e.executionWatches undefined (type *Engine has no field or method executionWatches)
+./scheduler.go:40:13: e.executionWatches undefined (type *Engine has no field or method executionWatches)
+./scheduler.go:46:21: e.executionWatches undefined (type *Engine has no field or method executionWatches)
+./scheduler.go:47:6: e.executionWatches undefined (type *Engine has no field or method executionWatches)
+./scheduler.go:71:28: e.executionWatches undefined (type *Engine has no field or method executionWatches)
+./scheduler.go:81:13: e.schedulerNext undefined (type *Engine has no field or method schedulerNext)
+./scheduler.go:163:56: c.notifyControl undefined (type *controller has no field or method notifyControl)
+./scheduler.go:215:4: e.schedulerNext undefined (type *Engine has no field or method schedulerNext)
+./scheduler.go:243:58: c.notifyControl undefined (type *controller has no field or method notifyControl)
+./scheduler.go:243:58: too many errors
+FAIL	github.com/crawford/agent-runtime [build failed]
+ok  	github.com/crawford/agent-runtime/internal/notify	1.070s
+FAIL

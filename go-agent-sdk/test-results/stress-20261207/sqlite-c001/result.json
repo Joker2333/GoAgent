@@ -1,0 +1,247 @@
+{
+  "schema_version": "1.0",
+  "started_at": "2026-12-07T02:50:53.759266709Z",
+  "finished_at": "2026-12-07T02:51:37.518743768Z",
+  "duration_ns": 43759476633,
+  "environment": {
+    "go_version": "go1.27.3",
+    "goarch": "arm64",
+    "gomaxprocs": 6,
+    "goos": "linux",
+    "num_cpu": 6
+  },
+  "parameters": {
+    "children": 0,
+    "concurrency": 1,
+    "cpuprofile": "/home/ubuntu/go-agent-sdk/test-results/stress-20261207/sqlite-c001/cpu.pprof",
+    "io_delay": "0s",
+    "limits": {
+      "max_history_bytes": 67108864,
+      "max_tree_history_bytes": 201326592,
+      "max_request_bytes": 16777216,
+      "max_state_bytes": 268435456,
+      "max_artifact_read_bytes": 65536
+    },
+    "release_to_all_boundaries_ns": 43705452633,
+    "store": "sqlite",
+    "tasks": 16,
+    "tasks_semantics": "total root sessions/runs; concurrency caps simultaneously active roots",
+    "timeout": "5m0s",
+    "tool_bytes": 1024,
+    "turns": 4
+  },
+  "success": true,
+  "tasks": [
+    {
+      "index": 0,
+      "session_id": "stress-20261207T025053.759266709-000000-1796611853765634661",
+      "run_id": "379364b5487e2506e26c10e0c33ef17c",
+      "state": "completed",
+      "latency_ns": 4181403910,
+      "correct": true
+    },
+    {
+      "index": 1,
+      "session_id": "stress-20261207T025053.759266709-000001-1796611853766150513",
+      "run_id": "e776e4c8155be51ab62bd0b33d47a499",
+      "state": "completed",
+      "latency_ns": 3960293739,
+      "correct": true
+    },
+    {
+      "index": 2,
+      "session_id": "stress-20261207T025053.759266709-000002-1796611853766707480",
+      "run_id": "ca4e97d3c0d140e0820b294c1c89ccff",
+      "state": "completed",
+      "latency_ns": 3603768469,
+      "correct": true
+    },
+    {
+      "index": 3,
+      "session_id": "stress-20261207T025053.759266709-000003-1796611853767240817",
+      "run_id": "e62d2d1dff312096bcfc82fa0879ca35",
+      "state": "completed",
+      "latency_ns": 5328165755,
+      "correct": true
+    },
+    {
+      "index": 4,
+      "session_id": "stress-20261207T025053.759266709-000004-1796611853767791343",
+      "run_id": "b82d9b781ee40f00d5f592c36b71f2f6",
+      "state": "completed",
+      "latency_ns": 4953577730,
+      "correct": true
+    },
+    {
+      "index": 5,
+      "session_id": "stress-20261207T025053.759266709-000005-1796611853768395874",
+      "run_id": "6088fcaf4b59f2f17c9770426a50868f",
+      "state": "completed",
+      "latency_ns": 4759102863,
+      "correct": true
+    },
+    {
+      "index": 6,
+      "session_id": "stress-20261207T025053.759266709-000006-1796611853768963138",
+      "run_id": "61ad5fc16ca38b0181fad4de575bedf8",
+      "state": "completed",
+      "latency_ns": 3300181375,
+      "correct": true
+    },
+    {
+      "index": 7,
+      "session_id": "stress-20261207T025053.759266709-000007-1796611853769495745",
+      "run_id": "6dbb1dc4535c831ecf0ae719afdd4cd4",
+      "state": "completed",
+      "latency_ns": 2884021808,
+      "correct": true
+    },
+    {
+      "index": 8,
+      "session_id": "stress-20261207T025053.759266709-000008-1796611853770065577",
+      "run_id": "ccab1e0f871d4f9f1ae9e48bbb23217b",
+      "state": "completed",
+      "latency_ns": 2490793000,
+      "correct": true
+    },
+    {
+      "index": 9,
+      "session_id": "stress-20261207T025053.759266709-000009-1796611853770632497",
+      "run_id": "f3e35b70d05e1587f88834ac0c838d43",
+      "state": "completed",
+      "latency_ns": 2220915159,
+      "correct": true
+    },
+    {
+      "index": 10,
+      "session_id": "stress-20261207T025053.759266709-000010-1796611853771209106",
+      "run_id": "e3fad11ee1f8a284510a5d34637d2f45",
+      "state": "completed",
+      "latency_ns": 1831805317,
+      "correct": true
+    },
+    {
+      "index": 11,
+      "session_id": "stress-20261207T025053.759266709-000011-1796611853772416256",
+      "run_id": "4d771c8bf43fe691476b3c675b5ef266",
+      "state": "completed",
+      "latency_ns": 1494400587,
+      "correct": true
+    },
+    {
+      "index": 12,
+      "session_id": "stress-20261207T025053.759266709-000012-1796611853773147266",
+      "run_id": "a3bb05077f061a4f7b528184dda626e8",
+      "state": "completed",
+      "latency_ns": 1150197120,
+      "correct": true
+    },
+    {
+      "index": 13,
+      "session_id": "stress-20261207T025053.759266709-000013-1796611853773889131",
+      "run_id": "21d172dcc8eebc02ff82e539cee2c54d",
+      "state": "completed",
+      "latency_ns": 189072346,
+      "correct": true
+    },
+    {
+      "index": 14,
+      "session_id": "stress-20261207T025053.759266709-000014-1796611853774640768",
+      "run_id": "523152f4b5c5747bec3ae0416f7dae3d",
+      "state": "completed",
+      "latency_ns": 833238464,
+      "correct": true
+    },
+    {
+      "index": 15,
+      "session_id": "stress-20261207T025053.759266709-000015-1796611853775408282",
+      "run_id": "a1df966829ae4e55828ddce033f8a685",
+      "state": "completed",
+      "latency_ns": 524362558,
+      "correct": true
+    }
+  ],
+  "latency": {
+    "max_ns": 5328165755,
+    "p50_ns": 2490793000,
+    "p95_ns": 5328165755,
+    "p99_ns": 5328165755
+  },
+  "throughput": {
+    "completed_per_second": 0.36608704489011806,
+    "model_calls_per_second": 1.8304352244505904,
+    "payload_tools_per_second": 1.4643481795604723
+  },
+  "errors": {},
+  "concurrency": {
+    "configured": 1,
+    "model_active_at_end": 0,
+    "model_max_active": 1
+  },
+  "counts": {
+    "completed": 16,
+    "failed_or_unobserved": 0,
+    "model_calls": 80,
+    "payload_tool_calls": 64,
+    "payload_validation_failures": 0,
+    "payload_validations_passed": 64
+  },
+  "memory": {
+    "gc_cycles": 5041,
+    "go_sys_end": 35924248,
+    "go_sys_peak_sampled": 35924248,
+    "goroutines_after": 4,
+    "goroutines_before": 4,
+    "heap_alloc_end": 6414968,
+    "heap_alloc_peak_sampled": 12094544,
+    "heap_alloc_start": 2096920,
+    "rss_end_bytes": 42508288,
+    "rss_peak_sampled_bytes": 47427584,
+    "total_allocated_bytes": 18805284192
+  },
+  "cpu": {
+    "available": true,
+    "process_cpu_ns": 53940000000
+  },
+  "store": {
+    "load_calls": 2859,
+    "load_mean_ns": 27665032,
+    "load_total_ns": 79094328285,
+    "semantics": "transparent Load/Update timing wrapper; no state transformations",
+    "update_calls": 545,
+    "update_mean_ns": 42343301,
+    "update_total_ns": 23077099142
+  },
+  "correctness": {
+    "passed": true,
+    "details": [],
+    "expected": {
+      "runs": 16,
+      "payload_tool_calls": 64,
+      "spawn_agent_calls": 0,
+      "wait_agents_calls": 0,
+      "model_calls": 80
+    },
+    "observed": {
+      "model_calls": 80,
+      "payload_tool_calls": 64,
+      "spawn_agent_calls": 0,
+      "wait_agents_calls": 0
+    }
+  },
+  "sqlite": {
+    "db_bytes": 3489792,
+    "events": 528,
+    "operations": 64,
+    "reopened_load_ok": 1,
+    "runs": 16,
+    "sessions": 16
+  },
+  "notes": [
+    "This is a small smoke/benchmark harness; throughput is not a claim that a full load test completed.",
+    "Store.Load/Update operate on full State snapshots; memory cost and copy/serialization work grow with history and active task count.",
+    "Peak memory/RSS are sampled at one-second intervals, so brief spikes may not be observed.",
+    "CPU time is sampled from /proc/self/stat on Linux; otherwise unavailable.",
+    "Runtime limits are explicit and bounded: history 64 MiB, tree history 192 MiB, request 16 MiB, state 256 MiB, artifact read 64 KiB."
+  ]
+}

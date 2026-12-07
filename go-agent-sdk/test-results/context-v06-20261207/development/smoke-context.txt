@@ -1,0 +1,14 @@
+context-stress pass=false elapsed=1423.4ms turns=12 compact=11/13 failed=2 report=/home/ubuntu/sdk-v06/results/smoke-context.json data=/home/ubuntu/sdk-v06/results/context-data-3497378730
+recent_suffix_raw: request=3239b15e187efd74b4dcfc88ffcf4b14: projected unknown message 
+recent_suffix_raw: request=bbb6009491fee8c7c5fa3ebbf484c293: projected unknown message 
+recent_suffix_raw: request=d31102ef7c52d5618784e67c09ab3d6b: projected unknown message 
+recent_suffix_raw: request=e68d5e2af23869aa5c2d8c37ce92ec98: projected unknown message 
+recent_suffix_raw: request=3a0d794a81a9331394d830588807df15: projected unknown message 
+recent_suffix_raw: request=484556cd6e2d494a71e79c103337fd6f: projected unknown message 
+recent_suffix_raw: request=78e1cc9d4b92bceb50bcec7deeaddcd5: projected unknown message 
+recent_suffix_raw: request=15a4436627ec7602f972a36c427e1603: projected unknown message 
+recent_suffix_raw: request=82fe2f29d87f6f80ab33416556a1c8c2: projected unknown message 
+recent_suffix_raw: request=62e6bf001b7e5986a19e20e6373eeeb6: projected unknown message 
+recent_suffix_raw: request=709566b4fe94202d9213721854f48d1d: projected unknown message 
+compaction_sources_references_and_reduction: record=45d4e1987860286d24eb4b4ca0eec272 status=failed before=4155 after=0 error=compaction_no_reduction: summary did not reduce the complete request
+compaction_sources_references_and_reduction: record=9afd604ae803dead91f9f6e85ef29ecd status=failed before=4155 after=0 error=compaction_no_reduction: summary did not reduce the complete request

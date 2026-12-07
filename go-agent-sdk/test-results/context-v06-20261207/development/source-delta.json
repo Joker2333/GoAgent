@@ -1,0 +1,39 @@
+{
+  "changed_go_files": [
+    "capability.go",
+    "compaction.go",
+    "context.go",
+    "context_v02_test.go",
+    "context_v04_test.go",
+    "controller_operation.go",
+    "engine.go",
+    "orchestrator.go",
+    "request.go",
+    "state_clone.go",
+    "stress/context/main.go",
+    "stress/context/verify.go",
+    "supervision.go",
+    "v02_types.go"
+  ],
+  "added_go_files": [
+    "context_plan_v06.go",
+    "context_plan_v06_test.go",
+    "context_quality.go",
+    "context_quality_example_test.go",
+    "context_quality_v06_test.go",
+    "context_read.go",
+    "context_read_supervision_v06_test.go",
+    "context_read_v06_test.go",
+    "integration/context_read_v06_test.go",
+    "integration/context_v06_test.go",
+    "stress/qualityeval/dataset.go",
+    "stress/qualityeval/gate.go",
+    "stress/qualityeval/http.go",
+    "stress/qualityeval/http_tls_test.go",
+    "stress/qualityeval/main.go",
+    "stress/qualityeval/main_test.go",
+    "stress/qualityeval/runner.go",
+    "token_estimator.go",
+    "token_estimator_v06_test.go"
+  ]
+}

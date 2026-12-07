@@ -1,0 +1,26 @@
+{
+  "all_operations_observed": true,
+  "all_payloads_exact": true,
+  "all_requests_settled": true,
+  "case": "ordinary-root-single-user-tool-loop",
+  "compactions": 0,
+  "context_window_tokens": 7000,
+  "elapsed_ms": 21.378103,
+  "keep_recent_user_turns": 1,
+  "limitation_reproduced_and_safe": true,
+  "main_calls": 5,
+  "note": "Ordinary single-user autonomous root protects the whole current user turn. This is a safe context boundary and a long-run usability limitation, not a successful 20-exchange run. No runtime was modified.",
+  "observed_at": "2026-12-07T03:18:01.624890851Z",
+  "ordinary_user_goal_preserved": true,
+  "pending": {
+    "id": "c0a632264117383cb74a710b21b361d0",
+    "kind": "context_blocked",
+    "prompt": "protected context or first complete group cannot be compressed within model capacity",
+    "expires_at": "0001-01-01T00:00:00Z"
+  },
+  "reason": "context_blocked",
+  "requested_tool_exchanges": 20,
+  "state": "suspended",
+  "summary_calls": 0,
+  "tool_calls": 5
+}

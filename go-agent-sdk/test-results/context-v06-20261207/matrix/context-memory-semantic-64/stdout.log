@@ -1,0 +1,7 @@
+progress elapsed=10.0s dispatched=63 requests=61 operations=62 compactions=29 history=269118B state_sample=0B heap=74213120B rss=99680256B gc=1231 goroutines=5
+progress elapsed=20.0s dispatched=82 requests=82 operations=84 compactions=39 history=362897B state_sample=0B heap=85177512B rss=156127232B gc=1725 goroutines=5
+progress elapsed=30.0s dispatched=97 requests=96 operations=97 compactions=46 history=421004B state_sample=0B heap=55359040B rss=151109632B gc=2039 goroutines=5
+progress elapsed=40.0s dispatched=108 requests=108 operations=109 compactions=52 history=474512B state_sample=0B heap=112160120B rss=235053056B gc=2349 goroutines=5
+progress elapsed=50.0s dispatched=118 requests=118 operations=118 compactions=57 history=518822B state_sample=0B heap=192746800B rss=247660544B gc=2557 goroutines=5
+progress elapsed=60.0s dispatched=126 requests=126 operations=126 compactions=61 history=554494B state_sample=0B heap=98925272B rss=308310016B gc=2765 goroutines=5
+context-stress pass=true elapsed=68296.6ms turns=64 compact=63/63 failed=0 report=/home/ubuntu/go-agent-sdk/test-results/context-v06-20261207/matrix/context-memory-semantic-64/result.json data=/home/ubuntu/go-agent-sdk/test-results/context-v06-20261207/matrix/context-memory-semantic-64/context-data-1893138362

@@ -1,0 +1,630 @@
+progress 31/64 boundaries, elapsed=10s heap=12 MiB goroutines=68
+progress 32/64 boundaries, elapsed=20s heap=22 MiB goroutines=68
+progress 37/64 boundaries, elapsed=30s heap=35 MiB goroutines=58
+{
+  "schema_version": "1.0",
+  "started_at": "2026-12-07T04:30:41.248177248Z",
+  "finished_at": "2026-12-07T04:31:16.349005369Z",
+  "duration_ns": 35100827439,
+  "environment": {
+    "go_version": "go1.27.3",
+    "goarch": "arm64",
+    "gomaxprocs": 6,
+    "goos": "linux",
+    "num_cpu": 6
+  },
+  "parameters": {
+    "children": 0,
+    "concurrency": 32,
+    "cpuprofile": "/home/ubuntu/go-agent-sdk/test-results/optimization-v04-20261207/memory-c032/cpu.pprof",
+    "io_delay": "0s",
+    "legacy_observer": false,
+    "limits": {
+      "max_history_bytes": 67108864,
+      "max_tree_history_bytes": 201326592,
+      "max_request_bytes": 16777216,
+      "max_state_bytes": 268435456,
+      "max_artifact_read_bytes": 65536
+    },
+    "release_to_all_boundaries_ns": 35085849348,
+    "store": "memory",
+    "tasks": 64,
+    "tasks_semantics": "total root sessions/runs; concurrency caps simultaneously active roots",
+    "timeout": "4m0s",
+    "tool_bytes": 1024,
+    "turns": 4
+  },
+  "success": true,
+  "tasks": [
+    {
+      "index": 0,
+      "session_id": "stress-20261207T043041.248177248-000000-1796617841251213827",
+      "run_id": "8a9335e15947b5f68474c4a8beb68510",
+      "state": "completed",
+      "latency_ns": 5509644276,
+      "correct": true
+    },
+    {
+      "index": 1,
+      "session_id": "stress-20261207T043041.248177248-000001-1796617841251263590",
+      "run_id": "a9f3911d36f01395c27636bb94b0c3e3",
+      "state": "completed",
+      "latency_ns": 7528140865,
+      "correct": true
+    },
+    {
+      "index": 2,
+      "session_id": "stress-20261207T043041.248177248-000002-1796617841251280344",
+      "run_id": "d95547665f51618a60758baf1b5cdb32",
+      "state": "completed",
+      "latency_ns": 6690362189,
+      "correct": true
+    },
+    {
+      "index": 3,
+      "session_id": "stress-20261207T043041.248177248-000003-1796617841251295228",
+      "run_id": "45522e5e09ed77fe41d4bf72a3e65eee",
+      "state": "completed",
+      "latency_ns": 6337909913,
+      "correct": true
+    },
+    {
+      "index": 4,
+      "session_id": "stress-20261207T043041.248177248-000004-1796617841251312935",
+      "run_id": "5ed916403e2c9bd020fe71558244c0ac",
+      "state": "completed",
+      "latency_ns": 5668752348,
+      "correct": true
+    },
+    {
+      "index": 5,
+      "session_id": "stress-20261207T043041.248177248-000005-1796617841251337197",
+      "run_id": "037600ade338af3b69108df303bf610e",
+      "state": "completed",
+      "latency_ns": 7512321356,
+      "correct": true
+    },
+    {
+      "index": 6,
+      "session_id": "stress-20261207T043041.248177248-000006-1796617841251367809",
+      "run_id": "68d1717de8c94d9aeeef87c9af6098ce",
+      "state": "completed",
+      "latency_ns": 7443391503,
+      "correct": true
+    },
+    {
+      "index": 7,
+      "session_id": "stress-20261207T043041.248177248-000007-1796617841251392950",
+      "run_id": "39604220cccffd336629ca957f71e95b",
+      "state": "completed",
+      "latency_ns": 25436395313,
+      "correct": true
+    },
+    {
+      "index": 8,
+      "session_id": "stress-20261207T043041.248177248-000008-1796617841251417712",
+      "run_id": "1c6419be737cdfbebd6f6c65c2ad4a73",
+      "state": "completed",
+      "latency_ns": 25371227352,
+      "correct": true
+    },
+    {
+      "index": 9,
+      "session_id": "stress-20261207T043041.248177248-000009-1796617841251454429",
+      "run_id": "6b1633b3c704e5584fe8ae316da7b305",
+      "state": "completed",
+      "latency_ns": 25405388728,
+      "correct": true
+    },
+    {
+      "index": 10,
+      "session_id": "stress-20261207T043041.248177248-000010-1796617841251500763",
+      "run_id": "7cbbba150d3313945dc1eba8f22a7cdb",
+      "state": "completed",
+      "latency_ns": 25725912024,
+      "correct": true
+    },
+    {
+      "index": 11,
+      "session_id": "stress-20261207T043041.248177248-000011-1796617841251539343",
+      "run_id": "be7ad17fc709c3e0f0406c5498d46b5d",
+      "state": "completed",
+      "latency_ns": 25392599108,
+      "correct": true
+    },
+    {
+      "index": 12,
+      "session_id": "stress-20261207T043041.248177248-000012-1796617841251574796",
+      "run_id": "2c20131e42b0539db24581cb748a71a0",
+      "state": "completed",
+      "latency_ns": 24974917539,
+      "correct": true
+    },
+    {
+      "index": 13,
+      "session_id": "stress-20261207T043041.248177248-000013-1796617841251632034",
+      "run_id": "b8eebf715eaebaee2d27e8b8a095e61e",
+      "state": "completed",
+      "latency_ns": 26104980371,
+      "correct": true
+    },
+    {
+      "index": 14,
+      "session_id": "stress-20261207T043041.248177248-000014-1796617841251670803",
+      "run_id": "abded9282c85a2e21c46000f74e58fb3",
+      "state": "completed",
+      "latency_ns": 26093079518,
+      "correct": true
+    },
+    {
+      "index": 15,
+      "session_id": "stress-20261207T043041.248177248-000015-1796617841251723175",
+      "run_id": "49c94122ebbb509af9978c0e966e57ce",
+      "state": "completed",
+      "latency_ns": 25633829960,
+      "correct": true
+    },
+    {
+      "index": 16,
+      "session_id": "stress-20261207T043041.248177248-000016-1796617841251765029",
+      "run_id": "8b6f0fa681b0c9c00a31c71823fd9fe6",
+      "state": "completed",
+      "latency_ns": 25631304494,
+      "correct": true
+    },
+    {
+      "index": 17,
+      "session_id": "stress-20261207T043041.248177248-000017-1796617841251817229",
+      "run_id": "496f02bf620655161ddcf668ed8d5fec",
+      "state": "completed",
+      "latency_ns": 24688136240,
+      "correct": true
+    },
+    {
+      "index": 18,
+      "session_id": "stress-20261207T043041.248177248-000018-1796617841251863464",
+      "run_id": "353b4071fcd942f218b8bc7459ab4cd0",
+      "state": "completed",
+      "latency_ns": 10068956670,
+      "correct": true
+    },
+    {
+      "index": 19,
+      "session_id": "stress-20261207T043041.248177248-000019-1796617841251915984",
+      "run_id": "590b087495465ea199aa3561b5fa2833",
+      "state": "completed",
+      "latency_ns": 24988287705,
+      "correct": true
+    },
+    {
+      "index": 20,
+      "session_id": "stress-20261207T043041.248177248-000020-1796617841251966879",
+      "run_id": "7b645ca7eeca16c51e08f72084913808",
+      "state": "completed",
+      "latency_ns": 25697344257,
+      "correct": true
+    },
+    {
+      "index": 21,
+      "session_id": "stress-20261207T043041.248177248-000021-1796617841252024109",
+      "run_id": "313cb4c746fc13e434c5f762a3a557aa",
+      "state": "completed",
+      "latency_ns": 25716237005,
+      "correct": true
+    },
+    {
+      "index": 22,
+      "session_id": "stress-20261207T043041.248177248-000022-1796617841252080608",
+      "run_id": "f760835780b98c333596db13842bd226",
+      "state": "completed",
+      "latency_ns": 9260955164,
+      "correct": true
+    },
+    {
+      "index": 23,
+      "session_id": "stress-20261207T043041.248177248-000023-1796617841252140086",
+      "run_id": "e1cc0522d85514aae934e4063cbb0bc9",
+      "state": "completed",
+      "latency_ns": 9990249911,
+      "correct": true
+    },
+    {
+      "index": 24,
+      "session_id": "stress-20261207T043041.248177248-000024-1796617841252198957",
+      "run_id": "fc746bbaca1673dc5664f342c40d8f18",
+      "state": "completed",
+      "latency_ns": 8097445542,
+      "correct": true
+    },
+    {
+      "index": 25,
+      "session_id": "stress-20261207T043041.248177248-000025-1796617841252277478",
+      "run_id": "3bc37aaac101773ee634f8708080eb34",
+      "state": "completed",
+      "latency_ns": 5854427692,
+      "correct": true
+    },
+    {
+      "index": 26,
+      "session_id": "stress-20261207T043041.248177248-000026-1796617841252364525",
+      "run_id": "9a83d654818830f3f493da7c448526ce",
+      "state": "completed",
+      "latency_ns": 5692633130,
+      "correct": true
+    },
+    {
+      "index": 27,
+      "session_id": "stress-20261207T043041.248177248-000027-1796617841252431166",
+      "run_id": "410f61081d2ba638701fdfee225d7551",
+      "state": "completed",
+      "latency_ns": 5691453007,
+      "correct": true
+    },
+    {
+      "index": 28,
+      "session_id": "stress-20261207T043041.248177248-000028-1796617841252500957",
+      "run_id": "475320baa8a8e9255253a485a5d18b94",
+      "state": "completed",
+      "latency_ns": 6021804419,
+      "correct": true
+    },
+    {
+      "index": 29,
+      "session_id": "stress-20261207T043041.248177248-000029-1796617841252571553",
+      "run_id": "eb4845049ad9b2b116a17cc9fffca042",
+      "state": "completed",
+      "latency_ns": 23923163161,
+      "correct": true
+    },
+    {
+      "index": 30,
+      "session_id": "stress-20261207T043041.248177248-000030-1796617841252659732",
+      "run_id": "5d6a2270fc92aa80a92cfeab32d66a3b",
+      "state": "completed",
+      "latency_ns": 25882133915,
+      "correct": true
+    },
+    {
+      "index": 31,
+      "session_id": "stress-20261207T043041.248177248-000031-1796617841252729433",
+      "run_id": "48b1d26c3774ba02e936c4c140bd0369",
+      "state": "completed",
+      "latency_ns": 25415306866,
+      "correct": true
+    },
+    {
+      "index": 32,
+      "session_id": "stress-20261207T043041.248177248-000032-1796617841252799643",
+      "run_id": "54072d3a1cc6d7de5cf26c912920cba3",
+      "state": "completed",
+      "latency_ns": 23992413455,
+      "correct": true
+    },
+    {
+      "index": 33,
+      "session_id": "stress-20261207T043041.248177248-000033-1796617841252873192",
+      "run_id": "2c26e697b1f4ed7fe7fdb615cb96d089",
+      "state": "completed",
+      "latency_ns": 9619409828,
+      "correct": true
+    },
+    {
+      "index": 34,
+      "session_id": "stress-20261207T043041.248177248-000034-1796617841253134283",
+      "run_id": "0dcff88f9f1a2bbb39dd02f00af835b2",
+      "state": "completed",
+      "latency_ns": 25016847542,
+      "correct": true
+    },
+    {
+      "index": 35,
+      "session_id": "stress-20261207T043041.248177248-000035-1796617841253490830",
+      "run_id": "691029e4ab808fc600f40c0e125dd3b1",
+      "state": "completed",
+      "latency_ns": 25319980722,
+      "correct": true
+    },
+    {
+      "index": 36,
+      "session_id": "stress-20261207T043041.248177248-000036-1796617841253591374",
+      "run_id": "54a0ef6489441d2780c7e70fbeea3bf7",
+      "state": "completed",
+      "latency_ns": 25678449771,
+      "correct": true
+    },
+    {
+      "index": 37,
+      "session_id": "stress-20261207T043041.248177248-000037-1796617841253693919",
+      "run_id": "af1d1952cfccbe1ed60f2c8969ff8e4a",
+      "state": "completed",
+      "latency_ns": 25660950278,
+      "correct": true
+    },
+    {
+      "index": 38,
+      "session_id": "stress-20261207T043041.248177248-000038-1796617841253777709",
+      "run_id": "1d88e43ae2030858455dd4e2a46b422f",
+      "state": "completed",
+      "latency_ns": 26144699208,
+      "correct": true
+    },
+    {
+      "index": 39,
+      "session_id": "stress-20261207T043041.248177248-000039-1796617841253868849",
+      "run_id": "61edf981a8d60591db1a63bfa0335a20",
+      "state": "completed",
+      "latency_ns": 24604043070,
+      "correct": true
+    },
+    {
+      "index": 40,
+      "session_id": "stress-20261207T043041.248177248-000040-1796617841253963551",
+      "run_id": "9c69a811189a1469805919a3de98a403",
+      "state": "completed",
+      "latency_ns": 25827420865,
+      "correct": true
+    },
+    {
+      "index": 41,
+      "session_id": "stress-20261207T043041.248177248-000041-1796617841254055447",
+      "run_id": "143f87cb953004eaf53334656366f564",
+      "state": "completed",
+      "latency_ns": 25275334639,
+      "correct": true
+    },
+    {
+      "index": 42,
+      "session_id": "stress-20261207T043041.248177248-000042-1796617841254145168",
+      "run_id": "e66846bce96d63a97656c11f2d554f32",
+      "state": "completed",
+      "latency_ns": 25713661899,
+      "correct": true
+    },
+    {
+      "index": 43,
+      "session_id": "stress-20261207T043041.248177248-000043-1796617841254240748",
+      "run_id": "06541366542dc083a2f4763961e67bb6",
+      "state": "completed",
+      "latency_ns": 25081327841,
+      "correct": true
+    },
+    {
+      "index": 44,
+      "session_id": "stress-20261207T043041.248177248-000044-1796617841254338075",
+      "run_id": "449894724d600d5e7dbb5975d6e37456",
+      "state": "completed",
+      "latency_ns": 9492685130,
+      "correct": true
+    },
+    {
+      "index": 45,
+      "session_id": "stress-20261207T043041.248177248-000045-1796617841254436404",
+      "run_id": "935705a132b2067c240421b2ce293f95",
+      "state": "completed",
+      "latency_ns": 9026714225,
+      "correct": true
+    },
+    {
+      "index": 46,
+      "session_id": "stress-20261207T043041.248177248-000046-1796617841254537817",
+      "run_id": "56c019906ea93c51a169dac0676bc5b3",
+      "state": "completed",
+      "latency_ns": 5915040262,
+      "correct": true
+    },
+    {
+      "index": 47,
+      "session_id": "stress-20261207T043041.248177248-000047-1796617841254655665",
+      "run_id": "855b3e31453b464aa765f5606cc55428",
+      "state": "completed",
+      "latency_ns": 7366356944,
+      "correct": true
+    },
+    {
+      "index": 48,
+      "session_id": "stress-20261207T043041.248177248-000048-1796617841254761780",
+      "run_id": "7e41e36546c2d7bc11a716f35533a68d",
+      "state": "completed",
+      "latency_ns": 23347423991,
+      "correct": true
+    },
+    {
+      "index": 49,
+      "session_id": "stress-20261207T043041.248177248-000049-1796617841254865745",
+      "run_id": "17b752c7f64399c7bdd7ac560c567545",
+      "state": "completed",
+      "latency_ns": 23512169490,
+      "correct": true
+    },
+    {
+      "index": 50,
+      "session_id": "stress-20261207T043041.248177248-000050-1796617841254972870",
+      "run_id": "5c65178e7fc8e48094eb53d38079c3cf",
+      "state": "completed",
+      "latency_ns": 8357315048,
+      "correct": true
+    },
+    {
+      "index": 51,
+      "session_id": "stress-20261207T043041.248177248-000051-1796617841255080757",
+      "run_id": "796e1be5b225562058a25564c8e0139b",
+      "state": "completed",
+      "latency_ns": 7815300634,
+      "correct": true
+    },
+    {
+      "index": 52,
+      "session_id": "stress-20261207T043041.248177248-000052-1796617841255190195",
+      "run_id": "3b2c44b666f4b776ca8ea2633405785b",
+      "state": "completed",
+      "latency_ns": 5669953271,
+      "correct": true
+    },
+    {
+      "index": 53,
+      "session_id": "stress-20261207T043041.248177248-000053-1796617841255302759",
+      "run_id": "15cb5a91a57d9c5b5a52dfb08030caae",
+      "state": "completed",
+      "latency_ns": 8647132569,
+      "correct": true
+    },
+    {
+      "index": 54,
+      "session_id": "stress-20261207T043041.248177248-000054-1796617841255427376",
+      "run_id": "a2419b650c8d4f404db059d393e608f8",
+      "state": "completed",
+      "latency_ns": 6438776319,
+      "correct": true
+    },
+    {
+      "index": 55,
+      "session_id": "stress-20261207T043041.248177248-000055-1796617841255543903",
+      "run_id": "9fa64c4557241375d7643d1aac9d7cf0",
+      "state": "completed",
+      "latency_ns": 6438613189,
+      "correct": true
+    },
+    {
+      "index": 56,
+      "session_id": "stress-20261207T043041.248177248-000056-1796617841255669012",
+      "run_id": "852b95ebafe0ea2516c931338b37ed0b",
+      "state": "completed",
+      "latency_ns": 8736400223,
+      "correct": true
+    },
+    {
+      "index": 57,
+      "session_id": "stress-20261207T043041.248177248-000057-1796617841255796214",
+      "run_id": "2fc565e082e0dca4fbfbae6a0f9e2690",
+      "state": "completed",
+      "latency_ns": 8337456137,
+      "correct": true
+    },
+    {
+      "index": 58,
+      "session_id": "stress-20261207T043041.248177248-000058-1796617841255926575",
+      "run_id": "bf1d6641392ccf09b7b7e80ff8df19dd",
+      "state": "completed",
+      "latency_ns": 9242068545,
+      "correct": true
+    },
+    {
+      "index": 59,
+      "session_id": "stress-20261207T043041.248177248-000059-1796617841256050921",
+      "run_id": "1206c93cfa8d29181b0e6aed52da84c7",
+      "state": "completed",
+      "latency_ns": 5582149182,
+      "correct": true
+    },
+    {
+      "index": 60,
+      "session_id": "stress-20261207T043041.248177248-000060-1796617841256181963",
+      "run_id": "92f0f340f4209647b80cfd9337f39617",
+      "state": "completed",
+      "latency_ns": 6804127971,
+      "correct": true
+    },
+    {
+      "index": 61,
+      "session_id": "stress-20261207T043041.248177248-000061-1796617841256307663",
+      "run_id": "52af97428c1f1f194206aa7175e9f271",
+      "state": "completed",
+      "latency_ns": 23048775811,
+      "correct": true
+    },
+    {
+      "index": 62,
+      "session_id": "stress-20261207T043041.248177248-000062-1796617841256436071",
+      "run_id": "d29398be163bac28b99e763f9f0bee04",
+      "state": "completed",
+      "latency_ns": 7320389017,
+      "correct": true
+    },
+    {
+      "index": 63,
+      "session_id": "stress-20261207T043041.248177248-000063-1796617841256569697",
+      "run_id": "652cd109554984f674204cdf596a09ed",
+      "state": "completed",
+      "latency_ns": 25520344034,
+      "correct": true
+    }
+  ],
+  "latency": {
+    "max_ns": 26144699208,
+    "p50_ns": 10068956670,
+    "p95_ns": 25882133915,
+    "p99_ns": 26144699208
+  },
+  "throughput": {
+    "completed_per_second": 1.8240972126743795,
+    "model_calls_per_second": 9.120486063371898,
+    "payload_tools_per_second": 7.296388850697518
+  },
+  "errors": {},
+  "concurrency": {
+    "configured": 32,
+    "model_active_at_end": 0,
+    "model_max_active": 2
+  },
+  "counts": {
+    "completed": 64,
+    "failed_or_unobserved": 0,
+    "model_calls": 320,
+    "payload_tool_calls": 256,
+    "payload_validation_failures": 0,
+    "payload_validations_passed": 256
+  },
+  "memory": {
+    "gc_cycles": 3715,
+    "go_sys_end": 116406568,
+    "go_sys_peak_sampled": 116406568,
+    "goroutines_after": 4,
+    "goroutines_before": 3,
+    "heap_alloc_end": 34224248,
+    "heap_alloc_peak_sampled": 52065176,
+    "heap_alloc_start": 3461520,
+    "rss_end_bytes": 72589312,
+    "rss_peak_sampled_bytes": 81424384,
+    "total_allocated_bytes": 45536749448
+  },
+  "cpu": {
+    "available": true,
+    "process_cpu_ns": 64090000000
+  },
+  "store": {
+    "boundary_load_calls": 128,
+    "boundary_load_mean_ns": 123838515,
+    "boundary_load_total_ns": 15851329948,
+    "load_calls": 4132,
+    "load_mean_ns": 162120141,
+    "load_total_ns": 669880423483,
+    "semantics": "transparent full State and optional BoundaryStore timing; no state transformations",
+    "update_calls": 2177,
+    "update_mean_ns": 166146069,
+    "update_total_ns": 361699993918
+  },
+  "correctness": {
+    "passed": true,
+    "details": [],
+    "expected": {
+      "runs": 64,
+      "payload_tool_calls": 256,
+      "spawn_agent_calls": 0,
+      "wait_agents_calls": 0,
+      "model_calls": 320
+    },
+    "observed": {
+      "model_calls": 320,
+      "payload_tool_calls": 256,
+      "spawn_agent_calls": 0,
+      "wait_agents_calls": 0
+    }
+  },
+  "notes": [
+    "This is a small smoke/benchmark harness; throughput is not a claim that a full load test completed.",
+    "Store.Load/Update operate on full State snapshots; memory cost and copy/serialization work grow with history and active task count.",
+    "Peak memory/RSS are sampled at one-second intervals, so brief spikes may not be observed.",
+    "CPU time is sampled from /proc/self/stat on Linux; otherwise unavailable.",
+    "Runtime limits are explicit and bounded: history 64 MiB, tree history 192 MiB, request 16 MiB, state 256 MiB, artifact read 64 KiB."
+  ]
+}

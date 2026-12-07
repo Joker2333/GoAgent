@@ -1,0 +1,64 @@
+toolkit files:
+README.md
+engine_test.go
+platform_linux.go
+platform_unsupported.go
+platform_unsupported_test.go
+read.go
+security_linux_test.go
+shell_linux.go
+shell_linux_test.go
+toolkit.go
+toolkit_test.go
+write.go
+write_stage_test.go
+
+test function count:
+26
+
+coverage:
+github.com/crawford/agent-runtime/toolkit/platform_linux.go:18:		openRoot	83.3%
+github.com/crawford/agent-runtime/toolkit/platform_linux.go:46:		openChild	82.4%
+github.com/crawford/agent-runtime/toolkit/platform_linux.go:73:		openRelative	86.7%
+github.com/crawford/agent-runtime/toolkit/platform_linux.go:97:		entryKind	75.0%
+github.com/crawford/agent-runtime/toolkit/platform_linux.go:114:	temporary	66.7%
+github.com/crawford/agent-runtime/toolkit/platform_linux.go:133:	unlinkTemp	100.0%
+github.com/crawford/agent-runtime/toolkit/platform_linux.go:137:	renameTemp	100.0%
+github.com/crawford/agent-runtime/toolkit/read.go:24:			digest		100.0%
+github.com/crawford/agent-runtime/toolkit/read.go:29:			readBytes	76.5%
+github.com/crawford/agent-runtime/toolkit/read.go:80:			textBytes	100.0%
+github.com/crawford/agent-runtime/toolkit/read.go:82:			read		100.0%
+github.com/crawford/agent-runtime/toolkit/read.go:136:			incomplete	80.0%
+github.com/crawford/agent-runtime/toolkit/read.go:146:			search		79.7%
+github.com/crawford/agent-runtime/toolkit/shell_linux.go:27:		Write		100.0%
+github.com/crawford/agent-runtime/toolkit/shell_linux.go:41:		shell		84.8%
+github.com/crawford/agent-runtime/toolkit/toolkit.go:61:		New		97.1%
+github.com/crawford/agent-runtime/toolkit/toolkit.go:115:		Close		100.0%
+github.com/crawford/agent-runtime/toolkit/toolkit.go:128:		Tools		100.0%
+github.com/crawford/agent-runtime/toolkit/toolkit.go:144:		Definition	100.0%
+github.com/crawford/agent-runtime/toolkit/toolkit.go:149:		Execute		91.7%
+github.com/crawford/agent-runtime/toolkit/toolkit.go:172:		decode		100.0%
+github.com/crawford/agent-runtime/toolkit/toolkit.go:189:		validPath	100.0%
+github.com/crawford/agent-runtime/toolkit/toolkit.go:204:		failure		75.0%
+github.com/crawford/agent-runtime/toolkit/toolkit.go:213:		result		83.3%
+github.com/crawford/agent-runtime/toolkit/toolkit.go:224:		fits		100.0%
+github.com/crawford/agent-runtime/toolkit/write.go:16:			validSHA	100.0%
+github.com/crawford/agent-runtime/toolkit/write.go:21:			current		100.0%
+github.com/crawford/agent-runtime/toolkit/write.go:38:			mutate		84.8%
+github.com/crawford/agent-runtime/toolkit/write.go:220:			defaultWriteFS	100.0%
+total:									(statements)	85.2%
+
+toolkit hashes:
+03197f4c7674c1fdaa100aa5dec1b82550e779c826aea39c029a051f44c03735  toolkit/README.md
+398cc5d3f238ce753817e79c05ee836f83daa3fb3f75734aecbd6faa40c00eda  toolkit/engine_test.go
+41c45114b3b78e8ff38b8dc3b69fb97c91da3e3e2a6000c58ea9288ae08134cb  toolkit/platform_linux.go
+634f88bfd05efdee0d9684db3d8bcb019897a98e3fddd2e152a911b160a8f4b8  toolkit/platform_unsupported.go
+0137629750fcfa451374940a190448d98dce9b325ee7c8267f176c0457cb470c  toolkit/platform_unsupported_test.go
+50f6f5b631e97ecba3e67170c019b93ff33adb4ba7d06dcd4fb88298a8e8dfb0  toolkit/read.go
+b8ce54b1801678564feb8af953085f11e290a87e030eea319c3d6e600b1ee79f  toolkit/security_linux_test.go
+656b677f8aed5c12565d991efcd11b1c06f392f7a38158daae94e2386ded4d8f  toolkit/shell_linux.go
+5b4700990d5582eb201b2dd6cf90d47ca0bc09ac5f3ea944e272c2ba1df3e2cf  toolkit/shell_linux_test.go
+2c126a18078fd058707603bf800aea74d86292f87f689ea1e90bf289618dc53c  toolkit/toolkit.go
+f069b5d3fd8fdf818a407f034c58c5ffcf441f89a27b5c31b55eca4d6f2573e9  toolkit/toolkit_test.go
+cf2450d8dacf0158560ea4bb62a5dda963c0d899f21090a4c8f177c4330f3d49  toolkit/write.go
+917249b2d71ec0c8a4df8801b8f03a20d764aaa61397fff018f8232d2f9c52a8  toolkit/write_stage_test.go

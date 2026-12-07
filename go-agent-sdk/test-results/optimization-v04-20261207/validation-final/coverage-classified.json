@@ -1,0 +1,67 @@
+{
+  "core": {
+    "covered": 4310,
+    "statements": 5068,
+    "percent": 85.04
+  },
+  "adapters/artifact": {
+    "covered": 143,
+    "statements": 184,
+    "percent": 77.72
+  },
+  "adapters/openai": {
+    "covered": 389,
+    "statements": 399,
+    "percent": 97.49
+  },
+  "adapters/sqlite": {
+    "covered": 336,
+    "statements": 390,
+    "percent": 86.15
+  },
+  "examples/demo": {
+    "covered": 0,
+    "statements": 189,
+    "percent": 0.0
+  },
+  "examples/unit": {
+    "covered": 77,
+    "statements": 103,
+    "percent": 74.76
+  },
+  "examples/v02": {
+    "covered": 0,
+    "statements": 362,
+    "percent": 0.0
+  },
+  "internal/notify": {
+    "covered": 42,
+    "statements": 42,
+    "percent": 100.0
+  },
+  "stress/concurrency": {
+    "covered": 0,
+    "statements": 675,
+    "percent": 0.0
+  },
+  "stress/context": {
+    "covered": 0,
+    "statements": 943,
+    "percent": 0.0
+  },
+  "stress/inspect": {
+    "covered": 0,
+    "statements": 86,
+    "percent": 0.0
+  },
+  "stress/rootcontext": {
+    "covered": 0,
+    "statements": 92,
+    "percent": 0.0
+  },
+  "sdk_excluding_examples_and_stress": {
+    "covered": 5220,
+    "statements": 6083,
+    "percent": 85.81
+  }
+}

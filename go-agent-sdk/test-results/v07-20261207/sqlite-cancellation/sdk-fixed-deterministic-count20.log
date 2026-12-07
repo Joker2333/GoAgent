@@ -1,0 +1,243 @@
+=== RUN   TestCanceledUpdateCanCloseImmediately
+--- PASS: TestCanceledUpdateCanCloseImmediately (0.01s)
+=== RUN   TestCanceledUpdateWaitsForDriverRollback
+=== RUN   TestCanceledUpdateWaitsForDriverRollback/warm-cache=false
+=== RUN   TestCanceledUpdateWaitsForDriverRollback/warm-cache=true
+--- PASS: TestCanceledUpdateWaitsForDriverRollback (0.01s)
+    --- PASS: TestCanceledUpdateWaitsForDriverRollback/warm-cache=false (0.01s)
+    --- PASS: TestCanceledUpdateWaitsForDriverRollback/warm-cache=true (0.00s)
+=== RUN   TestCanceledCacheMissOwnsRollback
+--- PASS: TestCanceledCacheMissOwnsRollback (0.00s)
+=== RUN   TestCanceledCallbackRollsBack
+--- PASS: TestCanceledCallbackRollsBack (0.00s)
+=== RUN   TestCanceledUpdateCanCloseImmediately
+--- PASS: TestCanceledUpdateCanCloseImmediately (0.00s)
+=== RUN   TestCanceledUpdateWaitsForDriverRollback
+=== RUN   TestCanceledUpdateWaitsForDriverRollback/warm-cache=false
+=== RUN   TestCanceledUpdateWaitsForDriverRollback/warm-cache=true
+--- PASS: TestCanceledUpdateWaitsForDriverRollback (0.01s)
+    --- PASS: TestCanceledUpdateWaitsForDriverRollback/warm-cache=false (0.01s)
+    --- PASS: TestCanceledUpdateWaitsForDriverRollback/warm-cache=true (0.00s)
+=== RUN   TestCanceledCacheMissOwnsRollback
+--- PASS: TestCanceledCacheMissOwnsRollback (0.00s)
+=== RUN   TestCanceledCallbackRollsBack
+--- PASS: TestCanceledCallbackRollsBack (0.00s)
+=== RUN   TestCanceledUpdateCanCloseImmediately
+--- PASS: TestCanceledUpdateCanCloseImmediately (0.00s)
+=== RUN   TestCanceledUpdateWaitsForDriverRollback
+=== RUN   TestCanceledUpdateWaitsForDriverRollback/warm-cache=false
+=== RUN   TestCanceledUpdateWaitsForDriverRollback/warm-cache=true
+--- PASS: TestCanceledUpdateWaitsForDriverRollback (0.01s)
+    --- PASS: TestCanceledUpdateWaitsForDriverRollback/warm-cache=false (0.01s)
+    --- PASS: TestCanceledUpdateWaitsForDriverRollback/warm-cache=true (0.00s)
+=== RUN   TestCanceledCacheMissOwnsRollback
+--- PASS: TestCanceledCacheMissOwnsRollback (0.00s)
+=== RUN   TestCanceledCallbackRollsBack
+--- PASS: TestCanceledCallbackRollsBack (0.00s)
+=== RUN   TestCanceledUpdateCanCloseImmediately
+--- PASS: TestCanceledUpdateCanCloseImmediately (0.00s)
+=== RUN   TestCanceledUpdateWaitsForDriverRollback
+=== RUN   TestCanceledUpdateWaitsForDriverRollback/warm-cache=false
+=== RUN   TestCanceledUpdateWaitsForDriverRollback/warm-cache=true
+--- PASS: TestCanceledUpdateWaitsForDriverRollback (0.01s)
+    --- PASS: TestCanceledUpdateWaitsForDriverRollback/warm-cache=false (0.00s)
+    --- PASS: TestCanceledUpdateWaitsForDriverRollback/warm-cache=true (0.00s)
+=== RUN   TestCanceledCacheMissOwnsRollback
+--- PASS: TestCanceledCacheMissOwnsRollback (0.00s)
+=== RUN   TestCanceledCallbackRollsBack
+--- PASS: TestCanceledCallbackRollsBack (0.00s)
+=== RUN   TestCanceledUpdateCanCloseImmediately
+--- PASS: TestCanceledUpdateCanCloseImmediately (0.00s)
+=== RUN   TestCanceledUpdateWaitsForDriverRollback
+=== RUN   TestCanceledUpdateWaitsForDriverRollback/warm-cache=false
+=== RUN   TestCanceledUpdateWaitsForDriverRollback/warm-cache=true
+--- PASS: TestCanceledUpdateWaitsForDriverRollback (0.01s)
+    --- PASS: TestCanceledUpdateWaitsForDriverRollback/warm-cache=false (0.01s)
+    --- PASS: TestCanceledUpdateWaitsForDriverRollback/warm-cache=true (0.00s)
+=== RUN   TestCanceledCacheMissOwnsRollback
+--- PASS: TestCanceledCacheMissOwnsRollback (0.00s)
+=== RUN   TestCanceledCallbackRollsBack
+--- PASS: TestCanceledCallbackRollsBack (0.00s)
+=== RUN   TestCanceledUpdateCanCloseImmediately
+--- PASS: TestCanceledUpdateCanCloseImmediately (0.00s)
+=== RUN   TestCanceledUpdateWaitsForDriverRollback
+=== RUN   TestCanceledUpdateWaitsForDriverRollback/warm-cache=false
+=== RUN   TestCanceledUpdateWaitsForDriverRollback/warm-cache=true
+--- PASS: TestCanceledUpdateWaitsForDriverRollback (0.01s)
+    --- PASS: TestCanceledUpdateWaitsForDriverRollback/warm-cache=false (0.00s)
+    --- PASS: TestCanceledUpdateWaitsForDriverRollback/warm-cache=true (0.01s)
+=== RUN   TestCanceledCacheMissOwnsRollback
+--- PASS: TestCanceledCacheMissOwnsRollback (0.01s)
+=== RUN   TestCanceledCallbackRollsBack
+--- PASS: TestCanceledCallbackRollsBack (0.00s)
+=== RUN   TestCanceledUpdateCanCloseImmediately
+--- PASS: TestCanceledUpdateCanCloseImmediately (0.00s)
+=== RUN   TestCanceledUpdateWaitsForDriverRollback
+=== RUN   TestCanceledUpdateWaitsForDriverRollback/warm-cache=false
+=== RUN   TestCanceledUpdateWaitsForDriverRollback/warm-cache=true
+--- PASS: TestCanceledUpdateWaitsForDriverRollback (0.01s)
+    --- PASS: TestCanceledUpdateWaitsForDriverRollback/warm-cache=false (0.00s)
+    --- PASS: TestCanceledUpdateWaitsForDriverRollback/warm-cache=true (0.00s)
+=== RUN   TestCanceledCacheMissOwnsRollback
+--- PASS: TestCanceledCacheMissOwnsRollback (0.00s)
+=== RUN   TestCanceledCallbackRollsBack
+--- PASS: TestCanceledCallbackRollsBack (0.00s)
+=== RUN   TestCanceledUpdateCanCloseImmediately
+--- PASS: TestCanceledUpdateCanCloseImmediately (0.00s)
+=== RUN   TestCanceledUpdateWaitsForDriverRollback
+=== RUN   TestCanceledUpdateWaitsForDriverRollback/warm-cache=false
+=== RUN   TestCanceledUpdateWaitsForDriverRollback/warm-cache=true
+--- PASS: TestCanceledUpdateWaitsForDriverRollback (0.01s)
+    --- PASS: TestCanceledUpdateWaitsForDriverRollback/warm-cache=false (0.00s)
+    --- PASS: TestCanceledUpdateWaitsForDriverRollback/warm-cache=true (0.00s)
+=== RUN   TestCanceledCacheMissOwnsRollback
+--- PASS: TestCanceledCacheMissOwnsRollback (0.01s)
+=== RUN   TestCanceledCallbackRollsBack
+--- PASS: TestCanceledCallbackRollsBack (0.00s)
+=== RUN   TestCanceledUpdateCanCloseImmediately
+--- PASS: TestCanceledUpdateCanCloseImmediately (0.00s)
+=== RUN   TestCanceledUpdateWaitsForDriverRollback
+=== RUN   TestCanceledUpdateWaitsForDriverRollback/warm-cache=false
+=== RUN   TestCanceledUpdateWaitsForDriverRollback/warm-cache=true
+--- PASS: TestCanceledUpdateWaitsForDriverRollback (0.01s)
+    --- PASS: TestCanceledUpdateWaitsForDriverRollback/warm-cache=false (0.00s)
+    --- PASS: TestCanceledUpdateWaitsForDriverRollback/warm-cache=true (0.00s)
+=== RUN   TestCanceledCacheMissOwnsRollback
+--- PASS: TestCanceledCacheMissOwnsRollback (0.00s)
+=== RUN   TestCanceledCallbackRollsBack
+--- PASS: TestCanceledCallbackRollsBack (0.00s)
+=== RUN   TestCanceledUpdateCanCloseImmediately
+--- PASS: TestCanceledUpdateCanCloseImmediately (0.00s)
+=== RUN   TestCanceledUpdateWaitsForDriverRollback
+=== RUN   TestCanceledUpdateWaitsForDriverRollback/warm-cache=false
+=== RUN   TestCanceledUpdateWaitsForDriverRollback/warm-cache=true
+--- PASS: TestCanceledUpdateWaitsForDriverRollback (0.01s)
+    --- PASS: TestCanceledUpdateWaitsForDriverRollback/warm-cache=false (0.00s)
+    --- PASS: TestCanceledUpdateWaitsForDriverRollback/warm-cache=true (0.00s)
+=== RUN   TestCanceledCacheMissOwnsRollback
+--- PASS: TestCanceledCacheMissOwnsRollback (0.00s)
+=== RUN   TestCanceledCallbackRollsBack
+--- PASS: TestCanceledCallbackRollsBack (0.00s)
+=== RUN   TestCanceledUpdateCanCloseImmediately
+--- PASS: TestCanceledUpdateCanCloseImmediately (0.00s)
+=== RUN   TestCanceledUpdateWaitsForDriverRollback
+=== RUN   TestCanceledUpdateWaitsForDriverRollback/warm-cache=false
+=== RUN   TestCanceledUpdateWaitsForDriverRollback/warm-cache=true
+--- PASS: TestCanceledUpdateWaitsForDriverRollback (0.01s)
+    --- PASS: TestCanceledUpdateWaitsForDriverRollback/warm-cache=false (0.00s)
+    --- PASS: TestCanceledUpdateWaitsForDriverRollback/warm-cache=true (0.00s)
+=== RUN   TestCanceledCacheMissOwnsRollback
+--- PASS: TestCanceledCacheMissOwnsRollback (0.00s)
+=== RUN   TestCanceledCallbackRollsBack
+--- PASS: TestCanceledCallbackRollsBack (0.00s)
+=== RUN   TestCanceledUpdateCanCloseImmediately
+--- PASS: TestCanceledUpdateCanCloseImmediately (0.00s)
+=== RUN   TestCanceledUpdateWaitsForDriverRollback
+=== RUN   TestCanceledUpdateWaitsForDriverRollback/warm-cache=false
+=== RUN   TestCanceledUpdateWaitsForDriverRollback/warm-cache=true
+--- PASS: TestCanceledUpdateWaitsForDriverRollback (0.01s)
+    --- PASS: TestCanceledUpdateWaitsForDriverRollback/warm-cache=false (0.01s)
+    --- PASS: TestCanceledUpdateWaitsForDriverRollback/warm-cache=true (0.01s)
+=== RUN   TestCanceledCacheMissOwnsRollback
+--- PASS: TestCanceledCacheMissOwnsRollback (0.00s)
+=== RUN   TestCanceledCallbackRollsBack
+--- PASS: TestCanceledCallbackRollsBack (0.00s)
+=== RUN   TestCanceledUpdateCanCloseImmediately
+--- PASS: TestCanceledUpdateCanCloseImmediately (0.00s)
+=== RUN   TestCanceledUpdateWaitsForDriverRollback
+=== RUN   TestCanceledUpdateWaitsForDriverRollback/warm-cache=false
+=== RUN   TestCanceledUpdateWaitsForDriverRollback/warm-cache=true
+--- PASS: TestCanceledUpdateWaitsForDriverRollback (0.01s)
+    --- PASS: TestCanceledUpdateWaitsForDriverRollback/warm-cache=false (0.01s)
+    --- PASS: TestCanceledUpdateWaitsForDriverRollback/warm-cache=true (0.00s)
+=== RUN   TestCanceledCacheMissOwnsRollback
+--- PASS: TestCanceledCacheMissOwnsRollback (0.01s)
+=== RUN   TestCanceledCallbackRollsBack
+--- PASS: TestCanceledCallbackRollsBack (0.00s)
+=== RUN   TestCanceledUpdateCanCloseImmediately
+--- PASS: TestCanceledUpdateCanCloseImmediately (0.00s)
+=== RUN   TestCanceledUpdateWaitsForDriverRollback
+=== RUN   TestCanceledUpdateWaitsForDriverRollback/warm-cache=false
+=== RUN   TestCanceledUpdateWaitsForDriverRollback/warm-cache=true
+--- PASS: TestCanceledUpdateWaitsForDriverRollback (0.01s)
+    --- PASS: TestCanceledUpdateWaitsForDriverRollback/warm-cache=false (0.00s)
+    --- PASS: TestCanceledUpdateWaitsForDriverRollback/warm-cache=true (0.00s)
+=== RUN   TestCanceledCacheMissOwnsRollback
+--- PASS: TestCanceledCacheMissOwnsRollback (0.00s)
+=== RUN   TestCanceledCallbackRollsBack
+--- PASS: TestCanceledCallbackRollsBack (0.00s)
+=== RUN   TestCanceledUpdateCanCloseImmediately
+--- PASS: TestCanceledUpdateCanCloseImmediately (0.00s)
+=== RUN   TestCanceledUpdateWaitsForDriverRollback
+=== RUN   TestCanceledUpdateWaitsForDriverRollback/warm-cache=false
+=== RUN   TestCanceledUpdateWaitsForDriverRollback/warm-cache=true
+--- PASS: TestCanceledUpdateWaitsForDriverRollback (0.01s)
+    --- PASS: TestCanceledUpdateWaitsForDriverRollback/warm-cache=false (0.00s)
+    --- PASS: TestCanceledUpdateWaitsForDriverRollback/warm-cache=true (0.01s)
+=== RUN   TestCanceledCacheMissOwnsRollback
+--- PASS: TestCanceledCacheMissOwnsRollback (0.01s)
+=== RUN   TestCanceledCallbackRollsBack
+--- PASS: TestCanceledCallbackRollsBack (0.00s)
+=== RUN   TestCanceledUpdateCanCloseImmediately
+--- PASS: TestCanceledUpdateCanCloseImmediately (0.00s)
+=== RUN   TestCanceledUpdateWaitsForDriverRollback
+=== RUN   TestCanceledUpdateWaitsForDriverRollback/warm-cache=false
+=== RUN   TestCanceledUpdateWaitsForDriverRollback/warm-cache=true
+--- PASS: TestCanceledUpdateWaitsForDriverRollback (0.01s)
+    --- PASS: TestCanceledUpdateWaitsForDriverRollback/warm-cache=false (0.00s)
+    --- PASS: TestCanceledUpdateWaitsForDriverRollback/warm-cache=true (0.00s)
+=== RUN   TestCanceledCacheMissOwnsRollback
+--- PASS: TestCanceledCacheMissOwnsRollback (0.00s)
+=== RUN   TestCanceledCallbackRollsBack
+--- PASS: TestCanceledCallbackRollsBack (0.00s)
+=== RUN   TestCanceledUpdateCanCloseImmediately
+--- PASS: TestCanceledUpdateCanCloseImmediately (0.00s)
+=== RUN   TestCanceledUpdateWaitsForDriverRollback
+=== RUN   TestCanceledUpdateWaitsForDriverRollback/warm-cache=false
+=== RUN   TestCanceledUpdateWaitsForDriverRollback/warm-cache=true
+--- PASS: TestCanceledUpdateWaitsForDriverRollback (0.01s)
+    --- PASS: TestCanceledUpdateWaitsForDriverRollback/warm-cache=false (0.00s)
+    --- PASS: TestCanceledUpdateWaitsForDriverRollback/warm-cache=true (0.00s)
+=== RUN   TestCanceledCacheMissOwnsRollback
+--- PASS: TestCanceledCacheMissOwnsRollback (0.00s)
+=== RUN   TestCanceledCallbackRollsBack
+--- PASS: TestCanceledCallbackRollsBack (0.00s)
+=== RUN   TestCanceledUpdateCanCloseImmediately
+--- PASS: TestCanceledUpdateCanCloseImmediately (0.00s)
+=== RUN   TestCanceledUpdateWaitsForDriverRollback
+=== RUN   TestCanceledUpdateWaitsForDriverRollback/warm-cache=false
+=== RUN   TestCanceledUpdateWaitsForDriverRollback/warm-cache=true
+--- PASS: TestCanceledUpdateWaitsForDriverRollback (0.01s)
+    --- PASS: TestCanceledUpdateWaitsForDriverRollback/warm-cache=false (0.00s)
+    --- PASS: TestCanceledUpdateWaitsForDriverRollback/warm-cache=true (0.00s)
+=== RUN   TestCanceledCacheMissOwnsRollback
+--- PASS: TestCanceledCacheMissOwnsRollback (0.00s)
+=== RUN   TestCanceledCallbackRollsBack
+--- PASS: TestCanceledCallbackRollsBack (0.00s)
+=== RUN   TestCanceledUpdateCanCloseImmediately
+--- PASS: TestCanceledUpdateCanCloseImmediately (0.00s)
+=== RUN   TestCanceledUpdateWaitsForDriverRollback
+=== RUN   TestCanceledUpdateWaitsForDriverRollback/warm-cache=false
+=== RUN   TestCanceledUpdateWaitsForDriverRollback/warm-cache=true
+--- PASS: TestCanceledUpdateWaitsForDriverRollback (0.01s)
+    --- PASS: TestCanceledUpdateWaitsForDriverRollback/warm-cache=false (0.01s)
+    --- PASS: TestCanceledUpdateWaitsForDriverRollback/warm-cache=true (0.01s)
+=== RUN   TestCanceledCacheMissOwnsRollback
+--- PASS: TestCanceledCacheMissOwnsRollback (0.01s)
+=== RUN   TestCanceledCallbackRollsBack
+--- PASS: TestCanceledCallbackRollsBack (0.00s)
+=== RUN   TestCanceledUpdateCanCloseImmediately
+--- PASS: TestCanceledUpdateCanCloseImmediately (0.00s)
+=== RUN   TestCanceledUpdateWaitsForDriverRollback
+=== RUN   TestCanceledUpdateWaitsForDriverRollback/warm-cache=false
+=== RUN   TestCanceledUpdateWaitsForDriverRollback/warm-cache=true
+--- PASS: TestCanceledUpdateWaitsForDriverRollback (0.01s)
+    --- PASS: TestCanceledUpdateWaitsForDriverRollback/warm-cache=false (0.01s)
+    --- PASS: TestCanceledUpdateWaitsForDriverRollback/warm-cache=true (0.01s)
+=== RUN   TestCanceledCacheMissOwnsRollback
+--- PASS: TestCanceledCacheMissOwnsRollback (0.01s)
+=== RUN   TestCanceledCallbackRollsBack
+--- PASS: TestCanceledCallbackRollsBack (0.00s)
+PASS
+ok  	github.com/crawford/agent-runtime/adapters/sqlite	0.464s
+exit=0

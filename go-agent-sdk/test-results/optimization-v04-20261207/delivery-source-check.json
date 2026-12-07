@@ -1,0 +1,22 @@
+{
+  "checked_at_utc": "2026-12-07T04:50:44.867091+00:00",
+  "matrix_end_check": {
+    "checked_at_utc": "2026-12-07T04:47:08.882481+00:00",
+    "unchanged": true,
+    "changed": []
+  },
+  "runtime_tests_harness_go_mod_sum_unchanged": true,
+  "binaries_unchanged": true,
+  "post_matrix_source_script_changes": [
+    "scripts/summarize_validation.py"
+  ],
+  "explanation": "Only validation coverage postprocessing reclassified stress/internal packages after the matrix; raw unit logs, coverage profile and tested Go sources were not changed.",
+  "evidence_assertions": {
+    "ordinary_matrix_passed": 14,
+    "expected_budget_pause": 1,
+    "supplementary_observer_passed": 2,
+    "root_modes_verified": true,
+    "top_level_unit_passed": 254,
+    "unit_failed": 0
+  }
+}

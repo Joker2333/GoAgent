@@ -1,0 +1,8 @@
+SQLite adapter conservative optimization — validation
+Mon Dec  7 04:19:30 UTC 2026
+go version go1.27.3 linux/arm64
+
+COMMAND: go test -race ./adapters/sqlite -count=5 -timeout=180s
+ok  	github.com/crawford/agent-runtime/adapters/sqlite	20.125s
+
+COMMAND: go vet ./adapters/sqlite

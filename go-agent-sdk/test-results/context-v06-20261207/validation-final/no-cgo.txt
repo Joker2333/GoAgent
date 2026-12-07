@@ -1,0 +1,21 @@
+ok  	github.com/crawford/agent-runtime	4.327s
+ok  	github.com/crawford/agent-runtime/adapters/anthropic	0.374s
+ok  	github.com/crawford/agent-runtime/adapters/artifact	0.129s
+ok  	github.com/crawford/agent-runtime/adapters/mcp	1.501s
+ok  	github.com/crawford/agent-runtime/adapters/openai	0.205s
+ok  	github.com/crawford/agent-runtime/adapters/sqlite	1.049s
+ok  	github.com/crawford/agent-runtime/cmd/agent	0.366s
+?   	github.com/crawford/agent-runtime/examples/demo	[no test files]
+?   	github.com/crawford/agent-runtime/examples/quickstart	[no test files]
+ok  	github.com/crawford/agent-runtime/examples/unit	0.045s
+?   	github.com/crawford/agent-runtime/examples/v02	[no test files]
+ok  	github.com/crawford/agent-runtime/integration	2.149s
+ok  	github.com/crawford/agent-runtime/internal/notify	0.004s
+ok  	github.com/crawford/agent-runtime/kit	0.082s
+ok  	github.com/crawford/agent-runtime/skills	0.086s
+?   	github.com/crawford/agent-runtime/stress/concurrency	[no test files]
+?   	github.com/crawford/agent-runtime/stress/context	[no test files]
+?   	github.com/crawford/agent-runtime/stress/inspect	[no test files]
+ok  	github.com/crawford/agent-runtime/stress/qualityeval	0.112s
+?   	github.com/crawford/agent-runtime/stress/rootcontext	[no test files]
+ok  	github.com/crawford/agent-runtime/toolkit	0.318s

@@ -1,0 +1,1 @@
+context-stress pass=true elapsed=843.8ms turns=8 compact=7/7 failed=0 report=test-results/stress-20261207/smoke-context-fixed.json data=test-results/stress-20261207/context-data-286159514

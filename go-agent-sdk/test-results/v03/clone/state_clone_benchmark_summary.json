@@ -1,0 +1,112 @@
+[
+  {
+    "benchmark": "BenchmarkStateClone/Small",
+    "json_ns": 1045902.0,
+    "directed_ns": 65677.0,
+    "speedup": 15.924935670021469,
+    "json_B": 233428,
+    "directed_B": 77376,
+    "memory_reduction_pct": 66.85230563599912,
+    "json_allocs": 724,
+    "directed_allocs": 328
+  },
+  {
+    "benchmark": "BenchmarkStateClone/Medium",
+    "json_ns": 22046237.0,
+    "directed_ns": 973826.0,
+    "speedup": 22.638784546726008,
+    "json_B": 9948975,
+    "directed_B": 1582693,
+    "memory_reduction_pct": 84.09189891420976,
+    "json_allocs": 13526,
+    "directed_allocs": 5921
+  },
+  {
+    "benchmark": "BenchmarkStateClone/History",
+    "json_ns": 162945895.0,
+    "directed_ns": 7364844.0,
+    "speedup": 22.124826405012787,
+    "json_B": 88182157,
+    "directed_B": 11822526,
+    "memory_reduction_pct": 86.59306326562186,
+    "json_allocs": 96434,
+    "directed_allocs": 42415
+  },
+  {
+    "benchmark": "BenchmarkStateCloneHotValues/Run",
+    "json_ns": 384122.0,
+    "directed_ns": 16475.0,
+    "speedup": 23.31544764795144,
+    "json_B": 90650,
+    "directed_B": 31024,
+    "memory_reduction_pct": 65.77606177606178,
+    "json_allocs": 254,
+    "directed_allocs": 117
+  },
+  {
+    "benchmark": "BenchmarkStateCloneHotValues/Messages",
+    "json_ns": 299030.0,
+    "directed_ns": 11591.0,
+    "speedup": 25.798464325769995,
+    "json_B": 73065,
+    "directed_B": 24192,
+    "memory_reduction_pct": 66.88975569698215,
+    "json_allocs": 202,
+    "directed_allocs": 87
+  },
+  {
+    "benchmark": "BenchmarkStateCloneHotValues/RawJSON",
+    "json_ns": 2155.0,
+    "directed_ns": 137.5,
+    "speedup": 15.672727272727272,
+    "json_B": 712,
+    "directed_B": 320,
+    "memory_reduction_pct": 55.0561797752809,
+    "json_allocs": 5,
+    "directed_allocs": 1
+  },
+  {
+    "benchmark": "BenchmarkStateCloneMemoryStore/Small/Load",
+    "json_ns": 1068785.0,
+    "directed_ns": 66248.0,
+    "speedup": 16.133090810288614,
+    "json_B": 235148,
+    "directed_B": 77376,
+    "memory_reduction_pct": 67.09476584959259,
+    "json_allocs": 725,
+    "directed_allocs": 328
+  },
+  {
+    "benchmark": "BenchmarkStateCloneMemoryStore/Small/Update",
+    "json_ns": 2147530.0,
+    "directed_ns": 136324.0,
+    "speedup": 15.753132243772189,
+    "json_B": 471381,
+    "directed_B": 154945,
+    "memory_reduction_pct": 67.12956186184849,
+    "json_allocs": 1452,
+    "directed_allocs": 657
+  },
+  {
+    "benchmark": "BenchmarkStateCloneMemoryStore/History/Load",
+    "json_ns": 164177356.0,
+    "directed_ns": 6404774.0,
+    "speedup": 25.63359081834894,
+    "json_B": 74515334,
+    "directed_B": 11822526,
+    "memory_reduction_pct": 84.1341031900897,
+    "json_allocs": 96411,
+    "directed_allocs": 42415
+  },
+  {
+    "benchmark": "BenchmarkStateCloneMemoryStore/History/Update",
+    "json_ns": 326084541.0,
+    "directed_ns": 13952880.0,
+    "speedup": 23.370411054921995,
+    "json_B": 149032632,
+    "directed_B": 23645243,
+    "memory_reduction_pct": 84.13418411613371,
+    "json_allocs": 192835,
+    "directed_allocs": 84831
+  }
+]

@@ -1,0 +1,27 @@
+[verify] modules and uncached unit tests
+all modules verified
+[verify] race, two full rounds
+ok  	github.com/crawford/agent-runtime	38.463s
+ok  	github.com/crawford/agent-runtime/adapters/anthropic	7.311s
+ok  	github.com/crawford/agent-runtime/adapters/artifact	1.527s
+ok  	github.com/crawford/agent-runtime/adapters/mcp	8.118s
+ok  	github.com/crawford/agent-runtime/adapters/openai	3.059s
+ok  	github.com/crawford/agent-runtime/adapters/sqlite	10.001s
+ok  	github.com/crawford/agent-runtime/cmd/agent	2.707s
+?   	github.com/crawford/agent-runtime/examples/demo	[no test files]
+?   	github.com/crawford/agent-runtime/examples/quickstart	[no test files]
+ok  	github.com/crawford/agent-runtime/examples/unit	1.488s
+?   	github.com/crawford/agent-runtime/examples/v02	[no test files]
+ok  	github.com/crawford/agent-runtime/integration	23.539s
+ok  	github.com/crawford/agent-runtime/internal/notify	1.028s
+ok  	github.com/crawford/agent-runtime/kit	1.505s
+ok  	github.com/crawford/agent-runtime/skills	1.753s
+?   	github.com/crawford/agent-runtime/stress/concurrency	[no test files]
+?   	github.com/crawford/agent-runtime/stress/context	[no test files]
+?   	github.com/crawford/agent-runtime/stress/inspect	[no test files]
+?   	github.com/crawford/agent-runtime/stress/rootcontext	[no test files]
+--- FAIL: TestShellCancelKillsProcessGroup (0.00s)
+    shell_linux_test.go:122: read /proc/111790/stat: no such process
+FAIL
+FAIL	github.com/crawford/agent-runtime/toolkit	1.222s
+FAIL

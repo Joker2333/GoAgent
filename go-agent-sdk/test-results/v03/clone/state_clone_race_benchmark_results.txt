@@ -1,0 +1,9 @@
+goos: linux
+goarch: arm64
+pkg: github.com/crawford/agent-runtime
+BenchmarkStateClone/Small/JSONRoundTrip-6         	       6	  19194967 ns/op	   3.97 MB/s	     76292 json_bytes	  337484 B/op	     756 allocs/op
+BenchmarkStateClone/Small/Directed-6              	     717	    163840 ns/op	 465.65 MB/s	     76292 json_bytes	   77376 B/op	     328 allocs/op
+BenchmarkStateClone/History/JSONRoundTrip-6       	       1	3119455346 ns/op	   4.50 MB/s	  14022739 json_bytes	115688248 B/op	   96478 allocs/op
+BenchmarkStateClone/History/Directed-6            	       5	  22732292 ns/op	 616.86 MB/s	  14022739 json_bytes	11822520 B/op	   42415 allocs/op
+PASS
+ok  	github.com/crawford/agent-runtime	5.991s

@@ -1,0 +1,29 @@
+{
+  "name": "sqlite-c016-legacy-observer",
+  "command": [
+    "/home/ubuntu/go-agent-sdk/stress/concurrency/concurrency",
+    "-legacy-observer",
+    "-store",
+    "sqlite",
+    "-concurrency",
+    "16",
+    "-tasks",
+    "16",
+    "-turns",
+    "4",
+    "-tool-bytes",
+    "1024",
+    "-io-delay",
+    "0s",
+    "-timeout",
+    "5m",
+    "-cpuprofile",
+    "/home/ubuntu/go-agent-sdk/test-results/optimization-v04-20261207/supplementary/sqlite-c016-legacy-observer/cpu.pprof",
+    "-out",
+    "/home/ubuntu/go-agent-sdk/test-results/optimization-v04-20261207/supplementary/sqlite-c016-legacy-observer/result.json"
+  ],
+  "started_at": "2026-12-07T04:48:17.708451+00:00",
+  "timeout_seconds": 360,
+  "rss_limit_mib": 8192,
+  "termination_reason": "exited"
+}

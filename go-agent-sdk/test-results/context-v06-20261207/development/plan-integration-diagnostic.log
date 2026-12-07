@@ -1,0 +1,9 @@
+=== RUN   TestContextV06SQLiteSummaryGenerationRecoveryAndNoDuplicateCharge
+    context_v06_test.go:212: operation 5cc9883b6ed4d4264917f4a9091251e8 tool=read_context state=failed_known result_error=context_view: incomplete tool result group
+    context_v06_test.go:212: operation 8e870f20e7e5aa751d89bdfa5cf7ad8d tool=context_checkpoint state=succeeded result_error=<nil>
+    context_v06_test.go:214: run result={Text: JSON:null Artifacts:[] Completeness:partial Verification:unverified Error:context_view: incomplete tool result group} pending=<nil>
+    context_v06_test.go:215: restart repeated summary or failed canonical recovery: state=failed reason=tool_error summaries=1 main=2 recovered=0 generation=1
+--- FAIL: TestContextV06SQLiteSummaryGenerationRecoveryAndNoDuplicateCharge (0.22s)
+FAIL
+FAIL	github.com/crawford/agent-runtime/integration	0.225s
+FAIL

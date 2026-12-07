@@ -1,0 +1,19 @@
+Deterministic v0.2 demo: no API keys or external network.
+Workspace retained (0700): /tmp/go-agent-v02-758085253
+Context policy: example-local toolTurnContext adapter keeps the latest tool exchange; SDK default user-turn policy would protect the entire isolated tool loop.
+1. worker-b child=7459a44fa44fee20fd35906576823f43 suspended=awaiting_approval operation=a5f76902644cfb12826d336b5faaae65 grant=3ce16cf76d4ef2299b9af6211c94694a
+1. worker-a child=c961f49b62bf4a429ebfe9fb9ebc2ed7 suspended=awaiting_approval operation=ea7dec5d4ffa89a802e406e3360b176c grant=b95baef0e94211f12e35748d652c738e
+2. Paused entire tree, preserving both approvals; Engine and SQLite closed.
+3. Reopened same SQLite; RecoveryHold removed at version 7; root explicitly continued.
+4. Approved worker-a only: one effect; worker-b remains awaiting_approval (independent boundary).
+   worker-a compaction committed: 2681 -> 1309 estimated tokens; markers=Observed historical markers: part_1 part_2
+   worker-a same child=c961f49b62bf4a429ebfe9fb9ebc2ed7 same operation=ea7dec5d4ffa89a802e406e3360b176c effects=1 attempts=1
+   worker-b compaction committed: 2681 -> 1309 estimated tokens; markers=Observed historical markers: part_1 part_2
+   worker-b same child=7459a44fa44fee20fd35906576823f43 same operation=a5f76902644cfb12826d336b5faaae65 effects=1 attempts=1
+   Budget verified: 17 persisted requests include 2 summary requests; local sum == root tree account.
+5. Root completed: Both workers joined with durable business receipts.
+Root LOCAL counters: model_requests=3 tool_operations=3 known_usage=6338+384=6722
+TREE shared budget: model_requests=17/64 tool_operations=13/32 known_usage=29278+1216=30494/1000000 reserved=0 unknown=false
+Audit events=120; SQLite=/tmp/go-agent-v02-758085253/runtime.sqlite; business ledger=/tmp/go-agent-v02-758085253/business-ledger
+PASS: same children/commit operations; one durable effect each; committed automatic compactions; all requests and summaries charged once to root.
+Limits: offline synthetic usage; cooperative close/reopen at settled approvals, not process-kill/crash testing or a universal exactly-once guarantee. No microcompaction claimed.

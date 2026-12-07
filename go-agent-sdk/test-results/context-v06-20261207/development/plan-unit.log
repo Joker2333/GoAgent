@@ -1,0 +1,94 @@
+=== RUN   TestContextV06StopsAtSmallestOptimisticCompletePrefix
+--- PASS: TestContextV06StopsAtSmallestOptimisticCompletePrefix (0.00s)
+=== RUN   TestContextV06ActualSummaryCanExpandTheOptimisticBatch
+--- PASS: TestContextV06ActualSummaryCanExpandTheOptimisticBatch (0.00s)
+=== RUN   TestContextV06SemanticMaximumBatchAndDefaultEight
+=== RUN   TestContextV06SemanticMaximumBatchAndDefaultEight/explicit-one
+=== RUN   TestContextV06SemanticMaximumBatchAndDefaultEight/explicit-two
+=== RUN   TestContextV06SemanticMaximumBatchAndDefaultEight/default-eight
+--- PASS: TestContextV06SemanticMaximumBatchAndDefaultEight (0.01s)
+    --- PASS: TestContextV06SemanticMaximumBatchAndDefaultEight/explicit-one (0.00s)
+    --- PASS: TestContextV06SemanticMaximumBatchAndDefaultEight/explicit-two (0.00s)
+    --- PASS: TestContextV06SemanticMaximumBatchAndDefaultEight/default-eight (0.00s)
+=== RUN   TestContextV06ProjectionPreservesSuffixSiblingsAndPins
+--- PASS: TestContextV06ProjectionPreservesSuffixSiblingsAndPins (0.00s)
+=== RUN   TestContextV06MicroOneBodyThenRealReduction
+--- PASS: TestContextV06MicroOneBodyThenRealReduction (0.00s)
+=== RUN   TestContextV06MicroNonReducingManifestIsNotInstalled
+--- PASS: TestContextV06MicroNonReducingManifestIsNotInstalled (0.00s)
+=== RUN   TestContextV06MicroRequiredFactFallsBackToCanonicalSemanticSource
+--- PASS: TestContextV06MicroRequiredFactFallsBackToCanonicalSemanticSource (0.00s)
+=== RUN   TestContextV06SummaryGenerationsAndControlledCanonicalRebuild
+=== RUN   TestContextV06SummaryGenerationsAndControlledCanonicalRebuild/first
+=== RUN   TestContextV06SummaryGenerationsAndControlledCanonicalRebuild/legacy-zero
+=== RUN   TestContextV06SummaryGenerationsAndControlledCanonicalRebuild/continued
+=== RUN   TestContextV06SummaryGenerationsAndControlledCanonicalRebuild/last-recursive
+=== RUN   TestContextV06SummaryGenerationsAndControlledCanonicalRebuild/limit-rebuild
+=== RUN   TestContextV06SummaryGenerationsAndControlledCanonicalRebuild/past-limit-rebuild
+--- PASS: TestContextV06SummaryGenerationsAndControlledCanonicalRebuild (0.01s)
+    --- PASS: TestContextV06SummaryGenerationsAndControlledCanonicalRebuild/first (0.00s)
+    --- PASS: TestContextV06SummaryGenerationsAndControlledCanonicalRebuild/legacy-zero (0.00s)
+    --- PASS: TestContextV06SummaryGenerationsAndControlledCanonicalRebuild/continued (0.00s)
+    --- PASS: TestContextV06SummaryGenerationsAndControlledCanonicalRebuild/last-recursive (0.00s)
+    --- PASS: TestContextV06SummaryGenerationsAndControlledCanonicalRebuild/limit-rebuild (0.00s)
+    --- PASS: TestContextV06SummaryGenerationsAndControlledCanonicalRebuild/past-limit-rebuild (0.00s)
+=== RUN   TestContextV06ExplicitGenerationLimitOverridesDefault
+--- PASS: TestContextV06ExplicitGenerationLimitOverridesDefault (0.00s)
+=== RUN   TestContextV06OversizedCanonicalRebuildBlocksWithoutChangingView
+--- PASS: TestContextV06OversizedCanonicalRebuildBlocksWithoutChangingView (0.00s)
+=== RUN   TestContextV06CloneStateQualityMatchesJSONAndIsolatesFacts
+=== RUN   TestContextV06CloneStateQualityMatchesJSONAndIsolatesFacts/run_role
+=== RUN   TestContextV06CloneStateQualityMatchesJSONAndIsolatesFacts/boundary
+=== RUN   TestContextV06CloneStateQualityMatchesJSONAndIsolatesFacts/view
+=== RUN   TestContextV06CloneStateQualityMatchesJSONAndIsolatesFacts/compaction_snapshot
+=== RUN   TestContextV06CloneStateQualityMatchesJSONAndIsolatesFacts/compaction_prior_view
+=== RUN   TestContextV06CloneStateQualityMatchesJSONAndIsolatesFacts/run_definition
+--- PASS: TestContextV06CloneStateQualityMatchesJSONAndIsolatesFacts (0.00s)
+    --- PASS: TestContextV06CloneStateQualityMatchesJSONAndIsolatesFacts/run_role (0.00s)
+    --- PASS: TestContextV06CloneStateQualityMatchesJSONAndIsolatesFacts/boundary (0.00s)
+    --- PASS: TestContextV06CloneStateQualityMatchesJSONAndIsolatesFacts/view (0.00s)
+    --- PASS: TestContextV06CloneStateQualityMatchesJSONAndIsolatesFacts/compaction_snapshot (0.00s)
+    --- PASS: TestContextV06CloneStateQualityMatchesJSONAndIsolatesFacts/compaction_prior_view (0.00s)
+    --- PASS: TestContextV06CloneStateQualityMatchesJSONAndIsolatesFacts/run_definition (0.00s)
+=== RUN   TestContextV06ControllerMicroStopsAtTargetWithoutArchivingAll
+--- PASS: TestContextV06ControllerMicroStopsAtTargetWithoutArchivingAll (0.01s)
+=== RUN   TestContextV06ControllerQualityFailureRetainsExistingView
+--- PASS: TestContextV06ControllerQualityFailureRetainsExistingView (0.00s)
+=== RUN   TestContextV06EngineQualityRejectionStillSettlesUsage
+=== RUN   TestContextV06EngineQualityRejectionStillSettlesUsage/short-default
+=== RUN   TestContextV06EngineQualityRejectionStillSettlesUsage/short-explicit-zero
+=== RUN   TestContextV06EngineQualityRejectionStillSettlesUsage/exact-fact
+=== RUN   TestContextV06EngineQualityRejectionStillSettlesUsage/host-validator
+--- PASS: TestContextV06EngineQualityRejectionStillSettlesUsage (0.05s)
+    --- PASS: TestContextV06EngineQualityRejectionStillSettlesUsage/short-default (0.01s)
+    --- PASS: TestContextV06EngineQualityRejectionStillSettlesUsage/short-explicit-zero (0.01s)
+    --- PASS: TestContextV06EngineQualityRejectionStillSettlesUsage/exact-fact (0.01s)
+    --- PASS: TestContextV06EngineQualityRejectionStillSettlesUsage/host-validator (0.01s)
+=== RUN   TestContextV06CommittedSummaryGenerationMatchesCanonicalProvenance
+=== RUN   TestContextV06CommittedSummaryGenerationMatchesCanonicalProvenance/first
+=== RUN   TestContextV06CommittedSummaryGenerationMatchesCanonicalProvenance/legacy
+=== RUN   TestContextV06CommittedSummaryGenerationMatchesCanonicalProvenance/continued
+=== RUN   TestContextV06CommittedSummaryGenerationMatchesCanonicalProvenance/controlled-rebuild
+--- PASS: TestContextV06CommittedSummaryGenerationMatchesCanonicalProvenance (0.01s)
+    --- PASS: TestContextV06CommittedSummaryGenerationMatchesCanonicalProvenance/first (0.00s)
+    --- PASS: TestContextV06CommittedSummaryGenerationMatchesCanonicalProvenance/legacy (0.00s)
+    --- PASS: TestContextV06CommittedSummaryGenerationMatchesCanonicalProvenance/continued (0.00s)
+    --- PASS: TestContextV06CommittedSummaryGenerationMatchesCanonicalProvenance/controlled-rebuild (0.00s)
+=== RUN   TestContextV06GenerationLimitWithoutNewEligibleGroupBlocks
+=== RUN   TestContextV06GenerationLimitWithoutNewEligibleGroupBlocks/all-eligible-already-covered
+=== RUN   TestContextV06GenerationLimitWithoutNewEligibleGroupBlocks/remaining-old-group-is-pinned
+--- PASS: TestContextV06GenerationLimitWithoutNewEligibleGroupBlocks (0.00s)
+    --- PASS: TestContextV06GenerationLimitWithoutNewEligibleGroupBlocks/all-eligible-already-covered (0.00s)
+    --- PASS: TestContextV06GenerationLimitWithoutNewEligibleGroupBlocks/remaining-old-group-is-pinned (0.00s)
+=== RUN   TestContextV06ControllerKeepsFittingViewWhenNoNewRebuildSource
+--- PASS: TestContextV06ControllerKeepsFittingViewWhenNoNewRebuildSource (0.00s)
+=== RUN   TestContextV06ExplicitZeroQualityUsesSixteenRunesAndFourGenerations
+=== RUN   TestContextV06ExplicitZeroQualityUsesSixteenRunesAndFourGenerations/nil
+=== RUN   TestContextV06ExplicitZeroQualityUsesSixteenRunesAndFourGenerations/explicit-empty
+=== RUN   TestContextV06ExplicitZeroQualityUsesSixteenRunesAndFourGenerations/fact-only
+--- PASS: TestContextV06ExplicitZeroQualityUsesSixteenRunesAndFourGenerations (0.00s)
+    --- PASS: TestContextV06ExplicitZeroQualityUsesSixteenRunesAndFourGenerations/nil (0.00s)
+    --- PASS: TestContextV06ExplicitZeroQualityUsesSixteenRunesAndFourGenerations/explicit-empty (0.00s)
+    --- PASS: TestContextV06ExplicitZeroQualityUsesSixteenRunesAndFourGenerations/fact-only (0.00s)
+PASS
+ok  	github.com/crawford/agent-runtime	0.117s

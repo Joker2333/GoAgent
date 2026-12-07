@@ -1,0 +1,49 @@
+{
+  "final_sqlite_fix": true,
+  "cases": [
+    {
+      "name": "sqlite-c016",
+      "completed": true,
+      "returncode": 0,
+      "wall_seconds": 11.005214798999077,
+      "checks": {
+        "passed": true,
+        "details": [],
+        "expected": {
+          "runs": 16,
+          "payload_tool_calls": 64,
+          "spawn_agent_calls": 0,
+          "wait_agents_calls": 0,
+          "model_calls": 80
+        },
+        "observed": {
+          "model_calls": 80,
+          "payload_tool_calls": 64,
+          "spawn_agent_calls": 0,
+          "wait_agents_calls": 0
+        }
+      }
+    },
+    {
+      "name": "context-sqlite-semantic-40",
+      "completed": true,
+      "returncode": 0,
+      "wall_seconds": 122.07387038699744,
+      "checks": {
+        "artifact_read_sha_and_body": true,
+        "child_completed_parent_joined": true,
+        "compaction_sources_references_and_reduction": true,
+        "complete_tool_groups": true,
+        "context_mode_exercised": true,
+        "duration_and_turn_minima": true,
+        "local_and_ancestor_budget_consistency": true,
+        "one_continuous_tree": true,
+        "payload_exact_once_and_immutable": true,
+        "recent_suffix_raw": true,
+        "request_dispatch_and_usage_settlement": true,
+        "summary_not_canonical": true,
+        "window_admission": true
+      }
+    }
+  ]
+}

@@ -1,0 +1,274 @@
+=== RUN   TestHTTPStatusNoRetryAndRedaction
+=== RUN   TestHTTPStatusNoRetryAndRedaction/401
+=== RUN   TestHTTPStatusNoRetryAndRedaction/429
+=== RUN   TestHTTPStatusNoRetryAndRedaction/503
+=== RUN   TestHTTPStatusNoRetryAndRedaction/307
+--- PASS: TestHTTPStatusNoRetryAndRedaction (0.00s)
+    --- PASS: TestHTTPStatusNoRetryAndRedaction/401 (0.00s)
+    --- PASS: TestHTTPStatusNoRetryAndRedaction/429 (0.00s)
+    --- PASS: TestHTTPStatusNoRetryAndRedaction/503 (0.00s)
+    --- PASS: TestHTTPStatusNoRetryAndRedaction/307 (0.00s)
+=== RUN   TestRedirectDisabledAndClientNotMutated
+--- PASS: TestRedirectDisabledAndClientNotMutated (0.00s)
+=== RUN   TestTransportErrorSanitizedAndContext
+--- PASS: TestTransportErrorSanitizedAndContext (0.00s)
+=== RUN   TestContentTypeRequired
+=== RUN   TestContentTypeRequired/#00
+=== RUN   TestContentTypeRequired/application/json
+=== RUN   TestContentTypeRequired/text/plain
+=== RUN   TestContentTypeRequired/invalid;=
+--- PASS: TestContentTypeRequired (0.00s)
+    --- PASS: TestContentTypeRequired/#00 (0.00s)
+    --- PASS: TestContentTypeRequired/application/json (0.00s)
+    --- PASS: TestContentTypeRequired/text/plain (0.00s)
+    --- PASS: TestContentTypeRequired/invalid;= (0.00s)
+=== RUN   TestEnginePublicAPIFullParallelToolLoop
+    integration_test.go:202: state=completed reason= result={Text:all done JSON:null Artifacts:[] Completeness:complete Verification:unverified Error:<nil>} req=2 execute=2 auth=6 ops=[57bb82679156057db8efabd39f1f71d9 f29ec8d00c330822d9c32ebe06c868e6]
+--- FAIL: TestEnginePublicAPIFullParallelToolLoop (0.02s)
+=== RUN   TestConcurrentGenerate
+--- PASS: TestConcurrentGenerate (0.00s)
+=== RUN   TestPublicConfiguration
+--- PASS: TestPublicConfiguration (0.00s)
+=== RUN   TestRequestEncodingAndHeaders
+--- PASS: TestRequestEncodingAndHeaders (0.00s)
+=== RUN   TestRequestDefaultsAndVersionOverride
+--- PASS: TestRequestDefaultsAndVersionOverride (0.00s)
+=== RUN   TestInvalidRequestsNeverReachHTTP
+=== RUN   TestInvalidRequestsNeverReachHTTP/only_system
+=== RUN   TestInvalidRequestsNeverReachHTTP/unresolved
+=== RUN   TestInvalidRequestsNeverReachHTTP/interrupted_results
+=== RUN   TestInvalidRequestsNeverReachHTTP/unknown_role
+=== RUN   TestInvalidRequestsNeverReachHTTP/orphan_result
+=== RUN   TestInvalidRequestsNeverReachHTTP/duplicate_result
+=== RUN   TestInvalidRequestsNeverReachHTTP/bad_JSON
+=== RUN   TestInvalidRequestsNeverReachHTTP/bad_schema
+=== RUN   TestInvalidRequestsNeverReachHTTP/duplicate_tools
+=== RUN   TestInvalidRequestsNeverReachHTTP/no_messages
+=== RUN   TestInvalidRequestsNeverReachHTTP/negative_max
+=== RUN   TestInvalidRequestsNeverReachHTTP/late_system
+=== RUN   TestInvalidRequestsNeverReachHTTP/bad_utf8
+=== RUN   TestInvalidRequestsNeverReachHTTP/bad_trace
+=== RUN   TestInvalidRequestsNeverReachHTTP/wrong_call_role
+=== RUN   TestInvalidRequestsNeverReachHTTP/wrong_result_role
+--- PASS: TestInvalidRequestsNeverReachHTTP (0.00s)
+    --- PASS: TestInvalidRequestsNeverReachHTTP/only_system (0.00s)
+    --- PASS: TestInvalidRequestsNeverReachHTTP/unresolved (0.00s)
+    --- PASS: TestInvalidRequestsNeverReachHTTP/interrupted_results (0.00s)
+    --- PASS: TestInvalidRequestsNeverReachHTTP/unknown_role (0.00s)
+    --- PASS: TestInvalidRequestsNeverReachHTTP/orphan_result (0.00s)
+    --- PASS: TestInvalidRequestsNeverReachHTTP/duplicate_result (0.00s)
+    --- PASS: TestInvalidRequestsNeverReachHTTP/bad_JSON (0.00s)
+    --- PASS: TestInvalidRequestsNeverReachHTTP/bad_schema (0.00s)
+    --- PASS: TestInvalidRequestsNeverReachHTTP/duplicate_tools (0.00s)
+    --- PASS: TestInvalidRequestsNeverReachHTTP/no_messages (0.00s)
+    --- PASS: TestInvalidRequestsNeverReachHTTP/negative_max (0.00s)
+    --- PASS: TestInvalidRequestsNeverReachHTTP/late_system (0.00s)
+    --- PASS: TestInvalidRequestsNeverReachHTTP/bad_utf8 (0.00s)
+    --- PASS: TestInvalidRequestsNeverReachHTTP/bad_trace (0.00s)
+    --- PASS: TestInvalidRequestsNeverReachHTTP/wrong_call_role (0.00s)
+    --- PASS: TestInvalidRequestsNeverReachHTTP/wrong_result_role (0.00s)
+=== RUN   TestArtifactLimitsAndWhitelist
+    request_test.go:251: request manifest limit bypassed
+--- FAIL: TestArtifactLimitsAndWhitelist (0.01s)
+=== RUN   TestAdjacentUserMessagesCoalesce
+--- PASS: TestAdjacentUserMessagesCoalesce (0.00s)
+=== RUN   TestTextAndMultipleToolsSSE
+    stream_test.go:34: [{call-a first {"a":"你���","n":1}} {call-b second {"b":true}}]
+--- FAIL: TestTextAndMultipleToolsSSE (0.00s)
+=== RUN   TestInitialToolObjectAndText
+--- PASS: TestInitialToolObjectAndText (0.00s)
+=== RUN   TestUsageSnapshotsAndUnknown
+=== RUN   TestUsageSnapshotsAndUnknown/missing_all
+=== RUN   TestUsageSnapshotsAndUnknown/input_only
+=== RUN   TestUsageSnapshotsAndUnknown/output_only
+=== RUN   TestUsageSnapshotsAndUnknown/sparse_cumulative
+=== RUN   TestUsageSnapshotsAndUnknown/cache_snapshots
+=== RUN   TestUsageSnapshotsAndUnknown/known_zero
+--- PASS: TestUsageSnapshotsAndUnknown (0.00s)
+    --- PASS: TestUsageSnapshotsAndUnknown/missing_all (0.00s)
+    --- PASS: TestUsageSnapshotsAndUnknown/input_only (0.00s)
+    --- PASS: TestUsageSnapshotsAndUnknown/output_only (0.00s)
+    --- PASS: TestUsageSnapshotsAndUnknown/sparse_cumulative (0.00s)
+    --- PASS: TestUsageSnapshotsAndUnknown/cache_snapshots (0.00s)
+    --- PASS: TestUsageSnapshotsAndUnknown/known_zero (0.00s)
+=== RUN   TestUsageInvalidPreservesKnownCounters
+=== RUN   TestUsageInvalidPreservesKnownCounters/{"input_tokens":9,"output_tokens":7}
+=== RUN   TestUsageInvalidPreservesKnownCounters/{"output_tokens":-1}
+=== RUN   TestUsageInvalidPreservesKnownCounters/{"output_tokens":4}
+=== RUN   TestUsageInvalidPreservesKnownCounters/{"output_tokens":1.5}
+=== RUN   TestUsageInvalidPreservesKnownCounters/{"output_tokens":1e2}
+=== RUN   TestUsageInvalidPreservesKnownCounters/{"input_tokens":"10","output_tokens":7}
+=== RUN   TestUsageInvalidPreservesKnownCounters/{"output_tokens":null}
+=== RUN   TestUsageInvalidPreservesKnownCounters/{"cache_read_input_tokens":-1,"output_tokens":7}
+=== RUN   TestUsageInvalidPreservesKnownCounters/{"input_tokens":9223372036854775807,"output_tokens":7}
+=== RUN   TestUsageInvalidPreservesKnownCounters/{"cache_creation_input_tokens":9223372036854775807}
+=== RUN   TestUsageInvalidPreservesKnownCounters/{"output_tokens":9223372036854775808}
+=== RUN   TestUsageInvalidPreservesKnownCounters/[]
+--- PASS: TestUsageInvalidPreservesKnownCounters (0.01s)
+    --- PASS: TestUsageInvalidPreservesKnownCounters/{"input_tokens":9,"output_tokens":7} (0.00s)
+    --- PASS: TestUsageInvalidPreservesKnownCounters/{"output_tokens":-1} (0.00s)
+    --- PASS: TestUsageInvalidPreservesKnownCounters/{"output_tokens":4} (0.00s)
+    --- PASS: TestUsageInvalidPreservesKnownCounters/{"output_tokens":1.5} (0.00s)
+    --- PASS: TestUsageInvalidPreservesKnownCounters/{"output_tokens":1e2} (0.00s)
+    --- PASS: TestUsageInvalidPreservesKnownCounters/{"input_tokens":"10","output_tokens":7} (0.00s)
+    --- PASS: TestUsageInvalidPreservesKnownCounters/{"output_tokens":null} (0.00s)
+    --- PASS: TestUsageInvalidPreservesKnownCounters/{"cache_read_input_tokens":-1,"output_tokens":7} (0.00s)
+    --- PASS: TestUsageInvalidPreservesKnownCounters/{"input_tokens":9223372036854775807,"output_tokens":7} (0.00s)
+    --- PASS: TestUsageInvalidPreservesKnownCounters/{"cache_creation_input_tokens":9223372036854775807} (0.00s)
+    --- PASS: TestUsageInvalidPreservesKnownCounters/{"output_tokens":9223372036854775808} (0.00s)
+    --- PASS: TestUsageInvalidPreservesKnownCounters/[] (0.00s)
+=== RUN   TestAdversarialSSEFailClosed
+=== RUN   TestAdversarialSSEFailClosed/terminal_hides_delta
+=== RUN   TestAdversarialSSEFailClosed/unsupported_block_refusal
+=== RUN   TestAdversarialSSEFailClosed/duplicate_start
+=== RUN   TestAdversarialSSEFailClosed/wrong_delta_index
+=== RUN   TestAdversarialSSEFailClosed/empty_stream
+=== RUN   TestAdversarialSSEFailClosed/missing_start
+=== RUN   TestAdversarialSSEFailClosed/unfinished_tool
+=== RUN   TestAdversarialSSEFailClosed/refused
+=== RUN   TestAdversarialSSEFailClosed/JSON_primitive
+=== RUN   TestAdversarialSSEFailClosed/type_mismatch
+=== RUN   TestAdversarialSSEFailClosed/unsupported_block_image
+=== RUN   TestAdversarialSSEFailClosed/unsupported_block_server_tool_use
+=== RUN   TestAdversarialSSEFailClosed/unsupported_block_web_search_tool_result
+=== RUN   TestAdversarialSSEFailClosed/text_delta_on_tool
+=== RUN   TestAdversarialSSEFailClosed/unsupported_block_redacted_thinking
+=== RUN   TestAdversarialSSEFailClosed/EOF_before_stop
+=== RUN   TestAdversarialSSEFailClosed/event_without_data
+=== RUN   TestAdversarialSSEFailClosed/unfinished_object
+=== RUN   TestAdversarialSSEFailClosed/duplicate_arguments
+=== RUN   TestAdversarialSSEFailClosed/error_after_valid_tool
+=== RUN   TestAdversarialSSEFailClosed/unsupported_block_future_block
+=== RUN   TestAdversarialSSEFailClosed/unsupported_delta_refusal_delta
+=== RUN   TestAdversarialSSEFailClosed/truncated_tool_response
+=== RUN   TestAdversarialSSEFailClosed/stop_sequence
+=== RUN   TestAdversarialSSEFailClosed/missing_usage_but_malformed_delta
+=== RUN   TestAdversarialSSEFailClosed/delta_before_block
+=== RUN   TestAdversarialSSEFailClosed/changed_stop_reason
+=== RUN   TestAdversarialSSEFailClosed/mixed_initial_and_delta
+=== RUN   TestAdversarialSSEFailClosed/unknown_event_hides_block
+=== RUN   TestAdversarialSSEFailClosed/input_delta_on_text
+=== RUN   TestAdversarialSSEFailClosed/unsupported_delta_thinking_delta
+=== RUN   TestAdversarialSSEFailClosed/premature_stop
+=== RUN   TestAdversarialSSEFailClosed/array_arguments
+=== RUN   TestAdversarialSSEFailClosed/duplicate_IDs
+=== RUN   TestAdversarialSSEFailClosed/wrong_stop_reason
+=== RUN   TestAdversarialSSEFailClosed/duplicate_JSON_envelope_key
+=== RUN   TestAdversarialSSEFailClosed/blank_name
+=== RUN   TestAdversarialSSEFailClosed/unsupported_block_thinking
+=== RUN   TestAdversarialSSEFailClosed/embedded_error
+=== RUN   TestAdversarialSSEFailClosed/null_arguments
+=== RUN   TestAdversarialSSEFailClosed/extra_JSON
+=== RUN   TestAdversarialSSEFailClosed/oversized_ID
+=== RUN   TestAdversarialSSEFailClosed/pause_turn
+=== RUN   TestAdversarialSSEFailClosed/malformed_JSON
+=== RUN   TestAdversarialSSEFailClosed/duplicate_event_field
+=== RUN   TestAdversarialSSEFailClosed/ping_hides_delta
+=== RUN   TestAdversarialSSEFailClosed/skipped_block_index
+=== RUN   TestAdversarialSSEFailClosed/negative_index
+=== RUN   TestAdversarialSSEFailClosed/double_block_start
+=== RUN   TestAdversarialSSEFailClosed/content_after_message_delta
+=== RUN   TestAdversarialSSEFailClosed/unsupported_delta_signature_delta
+=== RUN   TestAdversarialSSEFailClosed/unsupported_delta_future_delta
+=== RUN   TestAdversarialSSEFailClosed/blank_ID
+=== RUN   TestAdversarialSSEFailClosed/duplicate_stop
+=== RUN   TestAdversarialSSEFailClosed/error_before_start
+=== RUN   TestAdversarialSSEFailClosed/unframed_stop
+=== RUN   TestAdversarialSSEFailClosed/tool_reason_without_tools
+=== RUN   TestAdversarialSSEFailClosed/unsupported_delta_citations_delta
+--- PASS: TestAdversarialSSEFailClosed (0.04s)
+    --- PASS: TestAdversarialSSEFailClosed/terminal_hides_delta (0.00s)
+    --- PASS: TestAdversarialSSEFailClosed/unsupported_block_refusal (0.00s)
+    --- PASS: TestAdversarialSSEFailClosed/duplicate_start (0.00s)
+    --- PASS: TestAdversarialSSEFailClosed/wrong_delta_index (0.00s)
+    --- PASS: TestAdversarialSSEFailClosed/empty_stream (0.00s)
+    --- PASS: TestAdversarialSSEFailClosed/missing_start (0.00s)
+    --- PASS: TestAdversarialSSEFailClosed/unfinished_tool (0.00s)
+    --- PASS: TestAdversarialSSEFailClosed/refused (0.00s)
+    --- PASS: TestAdversarialSSEFailClosed/JSON_primitive (0.00s)
+    --- PASS: TestAdversarialSSEFailClosed/type_mismatch (0.00s)
+    --- PASS: TestAdversarialSSEFailClosed/unsupported_block_image (0.00s)
+    --- PASS: TestAdversarialSSEFailClosed/unsupported_block_server_tool_use (0.00s)
+    --- PASS: TestAdversarialSSEFailClosed/unsupported_block_web_search_tool_result (0.00s)
+    --- PASS: TestAdversarialSSEFailClosed/text_delta_on_tool (0.00s)
+    --- PASS: TestAdversarialSSEFailClosed/unsupported_block_redacted_thinking (0.00s)
+    --- PASS: TestAdversarialSSEFailClosed/EOF_before_stop (0.00s)
+    --- PASS: TestAdversarialSSEFailClosed/event_without_data (0.00s)
+    --- PASS: TestAdversarialSSEFailClosed/unfinished_object (0.00s)
+    --- PASS: TestAdversarialSSEFailClosed/duplicate_arguments (0.00s)
+    --- PASS: TestAdversarialSSEFailClosed/error_after_valid_tool (0.00s)
+    --- PASS: TestAdversarialSSEFailClosed/unsupported_block_future_block (0.00s)
+    --- PASS: TestAdversarialSSEFailClosed/unsupported_delta_refusal_delta (0.00s)
+    --- PASS: TestAdversarialSSEFailClosed/truncated_tool_response (0.00s)
+    --- PASS: TestAdversarialSSEFailClosed/stop_sequence (0.00s)
+    --- PASS: TestAdversarialSSEFailClosed/missing_usage_but_malformed_delta (0.00s)
+    --- PASS: TestAdversarialSSEFailClosed/delta_before_block (0.00s)
+    --- PASS: TestAdversarialSSEFailClosed/changed_stop_reason (0.00s)
+    --- PASS: TestAdversarialSSEFailClosed/mixed_initial_and_delta (0.00s)
+    --- PASS: TestAdversarialSSEFailClosed/unknown_event_hides_block (0.00s)
+    --- PASS: TestAdversarialSSEFailClosed/input_delta_on_text (0.00s)
+    --- PASS: TestAdversarialSSEFailClosed/unsupported_delta_thinking_delta (0.00s)
+    --- PASS: TestAdversarialSSEFailClosed/premature_stop (0.00s)
+    --- PASS: TestAdversarialSSEFailClosed/array_arguments (0.00s)
+    --- PASS: TestAdversarialSSEFailClosed/duplicate_IDs (0.00s)
+    --- PASS: TestAdversarialSSEFailClosed/wrong_stop_reason (0.00s)
+    --- PASS: TestAdversarialSSEFailClosed/duplicate_JSON_envelope_key (0.00s)
+    --- PASS: TestAdversarialSSEFailClosed/blank_name (0.00s)
+    --- PASS: TestAdversarialSSEFailClosed/unsupported_block_thinking (0.00s)
+    --- PASS: TestAdversarialSSEFailClosed/embedded_error (0.00s)
+    --- PASS: TestAdversarialSSEFailClosed/null_arguments (0.00s)
+    --- PASS: TestAdversarialSSEFailClosed/extra_JSON (0.00s)
+    --- PASS: TestAdversarialSSEFailClosed/oversized_ID (0.00s)
+    --- PASS: TestAdversarialSSEFailClosed/pause_turn (0.00s)
+    --- PASS: TestAdversarialSSEFailClosed/malformed_JSON (0.00s)
+    --- PASS: TestAdversarialSSEFailClosed/duplicate_event_field (0.00s)
+    --- PASS: TestAdversarialSSEFailClosed/ping_hides_delta (0.00s)
+    --- PASS: TestAdversarialSSEFailClosed/skipped_block_index (0.00s)
+    --- PASS: TestAdversarialSSEFailClosed/negative_index (0.00s)
+    --- PASS: TestAdversarialSSEFailClosed/double_block_start (0.00s)
+    --- PASS: TestAdversarialSSEFailClosed/content_after_message_delta (0.00s)
+    --- PASS: TestAdversarialSSEFailClosed/unsupported_delta_signature_delta (0.00s)
+    --- PASS: TestAdversarialSSEFailClosed/unsupported_delta_future_delta (0.00s)
+    --- PASS: TestAdversarialSSEFailClosed/blank_ID (0.00s)
+    --- PASS: TestAdversarialSSEFailClosed/duplicate_stop (0.00s)
+    --- PASS: TestAdversarialSSEFailClosed/error_before_start (0.00s)
+    --- PASS: TestAdversarialSSEFailClosed/unframed_stop (0.00s)
+    --- PASS: TestAdversarialSSEFailClosed/tool_reason_without_tools (0.00s)
+    --- PASS: TestAdversarialSSEFailClosed/unsupported_delta_citations_delta (0.00s)
+=== RUN   TestSSEForwardCompatibilityAndFraming
+=== RUN   TestSSEForwardCompatibilityAndFraming/no_event_field
+=== RUN   TestSSEForwardCompatibilityAndFraming/multi-line_data
+=== RUN   TestSSEForwardCompatibilityAndFraming/LF
+=== RUN   TestSSEForwardCompatibilityAndFraming/CRLF
+=== RUN   TestSSEForwardCompatibilityAndFraming/CR
+=== RUN   TestSSEForwardCompatibilityAndFraming/BOM_comments_metadata
+--- PASS: TestSSEForwardCompatibilityAndFraming (0.01s)
+    --- PASS: TestSSEForwardCompatibilityAndFraming/no_event_field (0.00s)
+    --- PASS: TestSSEForwardCompatibilityAndFraming/multi-line_data (0.00s)
+    --- PASS: TestSSEForwardCompatibilityAndFraming/LF (0.00s)
+    --- PASS: TestSSEForwardCompatibilityAndFraming/CRLF (0.00s)
+    --- PASS: TestSSEForwardCompatibilityAndFraming/CR (0.00s)
+    --- PASS: TestSSEForwardCompatibilityAndFraming/BOM_comments_metadata (0.00s)
+=== RUN   TestLimits
+=== RUN   TestLimits/event
+=== RUN   TestLimits/event_count
+=== RUN   TestLimits/argument
+=== RUN   TestLimits/response_bytes
+=== RUN   TestLimits/line
+--- PASS: TestLimits (0.17s)
+    --- PASS: TestLimits/event (0.00s)
+    --- PASS: TestLimits/event_count (0.08s)
+    --- PASS: TestLimits/argument (0.02s)
+    --- PASS: TestLimits/response_bytes (0.04s)
+    --- PASS: TestLimits/line (0.01s)
+=== RUN   TestEmitErrorAndCancellationDiscardCalls
+--- PASS: TestEmitErrorAndCancellationDiscardCalls (0.00s)
+=== RUN   TestCancellationWhileAwaitingSSE
+--- PASS: TestCancellationWhileAwaitingSSE (0.01s)
+=== RUN   TestEOFIdentity
+--- PASS: TestEOFIdentity (0.00s)
+=== RUN   TestValidJSONSecurityBoundaries
+--- PASS: TestValidJSONSecurityBoundaries (0.00s)
+FAIL
+FAIL	github.com/crawford/agent-runtime/adapters/anthropic	0.295s
+FAIL

@@ -1,0 +1,11 @@
+fuzz: elapsed: 0s, gathering baseline coverage: 0/5 completed
+fuzz: elapsed: 0s, gathering baseline coverage: 5/5 completed, now fuzzing with 2 workers
+fuzz: elapsed: 3s, execs: 31456 (10483/sec), new interesting: 102 (total: 107)
+fuzz: elapsed: 6s, execs: 74437 (14330/sec), new interesting: 144 (total: 149)
+fuzz: elapsed: 9s, execs: 116365 (13965/sec), new interesting: 203 (total: 208)
+fuzz: elapsed: 12s, execs: 161594 (15086/sec), new interesting: 242 (total: 247)
+fuzz: elapsed: 15s, execs: 201827 (13413/sec), new interesting: 261 (total: 266)
+fuzz: elapsed: 18s, execs: 225306 (7824/sec), new interesting: 263 (total: 268)
+fuzz: elapsed: 20s, execs: 277752 (25437/sec), new interesting: 265 (total: 270)
+PASS
+ok  	github.com/crawford/agent-runtime	20.076s

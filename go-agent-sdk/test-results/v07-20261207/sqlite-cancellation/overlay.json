@@ -1,0 +1,5 @@
+{
+  "Replace": {
+    "/usr/local/go/src/database/sql/sql.go": "/home/ubuntu/sdk-v07/sqlite-diagnosis/run-20261207-CTr58W/stdlib-sql-overlay.go"
+  }
+}

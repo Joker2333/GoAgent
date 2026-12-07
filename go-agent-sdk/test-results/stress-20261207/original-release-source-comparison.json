@@ -1,0 +1,7 @@
+{
+  "original_release": "Go_Agent_Runtime_SDK_v0.3.0.zip",
+  "original_go_files_and_module_files_checked": 77,
+  "differences": [],
+  "unchanged": true,
+  "note": "New stress tools are additive; no original Go file, existing test or module file was changed."
+}

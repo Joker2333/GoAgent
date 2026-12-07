@@ -1,0 +1,19 @@
+Deterministic v0.2 demo: no API keys or external network.
+Workspace retained (0700): /tmp/go-agent-v02-3591448819
+Context policy: SDK DefaultContextManager; KeepRecentTurns=1 complete settled tool exchanges when no non-delegation user turn exists.
+1. worker-b child=8f9a79335eaff86dcfbac0d91ae4b36d suspended=awaiting_approval operation=b22bd1d154287cf99ed31c5ff7c9dbff grant=358e7bfa25f66f37a3b69d0d62374f58
+1. worker-a child=f43dd063ad8360df90abc87761609389 suspended=awaiting_approval operation=52f5ee5de0b6281bb5b8693f1bc72518 grant=962ca8495931612ae6b2989ec62d4129
+2. Paused entire tree, preserving both approvals; Engine and SQLite closed.
+3. Reopened same SQLite; RecoveryHold removed at version 7; root explicitly continued.
+4. Approved worker-a only: one effect; worker-b remains awaiting_approval (independent boundary).
+   worker-a compaction committed: 2733 -> 1370 estimated tokens; markers=Observed historical markers: part_1 part_2
+   worker-a same child=f43dd063ad8360df90abc87761609389 same operation=52f5ee5de0b6281bb5b8693f1bc72518 effects=1 attempts=1
+   worker-b compaction committed: 2733 -> 1370 estimated tokens; markers=Observed historical markers: part_1 part_2
+   worker-b same child=8f9a79335eaff86dcfbac0d91ae4b36d same operation=b22bd1d154287cf99ed31c5ff7c9dbff effects=1 attempts=1
+   Budget verified: 17 persisted requests include 2 summary requests; local sum == root tree account.
+5. Root completed: Both workers joined with durable business receipts.
+Root LOCAL counters: model_requests=3 tool_operations=3 known_usage=6578+384=6962
+TREE shared budget: model_requests=17/64 tool_operations=13/32 known_usage=30334+1216=31550/1000000 reserved=0 unknown=false
+Audit events=120; SQLite=/tmp/go-agent-v02-3591448819/runtime.sqlite; business ledger=/tmp/go-agent-v02-3591448819/business-ledger
+PASS: same children/commit operations; one durable effect each; committed automatic compactions; all requests and summaries charged once to root.
+Limits: offline synthetic usage; cooperative close/reopen at settled approvals, not process-kill/crash testing or a universal exactly-once guarantee. No microcompaction claimed.

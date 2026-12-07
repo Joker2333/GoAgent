@@ -1,0 +1,71 @@
+=== benchmark environment ===
+Mon Dec  7 02:19:29 UTC 2026
+go version go1.27.3 linux/arm64
+aarch64
+
+=== benchmark comparison ===
+goos: linux
+goarch: arm64
+pkg: github.com/crawford/agent-runtime
+BenchmarkStateClone/Small/JSONRoundTrip-6         	     579	   1075860 ns/op	  70.91 MB/s	     76292 json_bytes	  234314 B/op	     724 allocs/op
+BenchmarkStateClone/Small/JSONRoundTrip-6         	     571	   1045902 ns/op	  72.94 MB/s	     76292 json_bytes	  233428 B/op	     724 allocs/op
+BenchmarkStateClone/Small/JSONRoundTrip-6         	     571	   1031556 ns/op	  73.96 MB/s	     76292 json_bytes	  230025 B/op	     724 allocs/op
+BenchmarkStateClone/Small/Directed-6              	   10000	     65677 ns/op	1161.62 MB/s	     76292 json_bytes	   77376 B/op	     328 allocs/op
+BenchmarkStateClone/Small/Directed-6              	    9181	     66129 ns/op	1153.68 MB/s	     76292 json_bytes	   77376 B/op	     328 allocs/op
+BenchmarkStateClone/Small/Directed-6              	    9163	     62215 ns/op	1226.26 MB/s	     76292 json_bytes	   77376 B/op	     328 allocs/op
+BenchmarkStateClone/Medium/JSONRoundTrip-6        	      24	  21726732 ns/op	  85.36 MB/s	   1854601 json_bytes	 8853433 B/op	   13517 allocs/op
+BenchmarkStateClone/Medium/JSONRoundTrip-6        	      24	  22142408 ns/op	  83.76 MB/s	   1854601 json_bytes	10178931 B/op	   13530 allocs/op
+BenchmarkStateClone/Medium/JSONRoundTrip-6        	      25	  22046237 ns/op	  84.12 MB/s	   1854601 json_bytes	 9948975 B/op	   13526 allocs/op
+BenchmarkStateClone/Medium/Directed-6             	     609	    973117 ns/op	1905.84 MB/s	   1854601 json_bytes	 1582693 B/op	    5921 allocs/op
+BenchmarkStateClone/Medium/Directed-6             	     602	    973826 ns/op	1904.45 MB/s	   1854601 json_bytes	 1582694 B/op	    5921 allocs/op
+BenchmarkStateClone/Medium/Directed-6             	     607	    986576 ns/op	1879.83 MB/s	   1854601 json_bytes	 1582692 B/op	    5921 allocs/op
+BenchmarkStateClone/History/JSONRoundTrip-6       	       4	 154224226 ns/op	  90.92 MB/s	  14022739 json_bytes	74514512 B/op	   96409 allocs/op
+BenchmarkStateClone/History/JSONRoundTrip-6       	       3	 167627791 ns/op	  83.65 MB/s	  14022739 json_bytes	88182157 B/op	   96434 allocs/op
+BenchmarkStateClone/History/JSONRoundTrip-6       	       4	 162945895 ns/op	  86.06 MB/s	  14022739 json_bytes	115511824 B/op	   96454 allocs/op
+BenchmarkStateClone/History/Directed-6            	     100	   6356509 ns/op	2206.04 MB/s	  14022739 json_bytes	11822526 B/op	   42415 allocs/op
+BenchmarkStateClone/History/Directed-6            	      97	   7623797 ns/op	1839.34 MB/s	  14022739 json_bytes	11822528 B/op	   42415 allocs/op
+BenchmarkStateClone/History/Directed-6            	      92	   7364844 ns/op	1904.01 MB/s	  14022739 json_bytes	11822523 B/op	   42415 allocs/op
+BenchmarkStateCloneHotValues/Run/JSONRoundTrip-6  	    1546	    385291 ns/op	   91415 B/op	     254 allocs/op
+BenchmarkStateCloneHotValues/Run/JSONRoundTrip-6  	    1502	    381420 ns/op	   90650 B/op	     254 allocs/op
+BenchmarkStateCloneHotValues/Run/JSONRoundTrip-6  	    1490	    384122 ns/op	   90456 B/op	     254 allocs/op
+BenchmarkStateCloneHotValues/Messages/JSONRoundTrip-6         	    1942	    299030 ns/op	   72970 B/op	     202 allocs/op
+BenchmarkStateCloneHotValues/Messages/JSONRoundTrip-6         	    1968	    301162 ns/op	   73352 B/op	     202 allocs/op
+BenchmarkStateCloneHotValues/Messages/JSONRoundTrip-6         	    1929	    297834 ns/op	   73065 B/op	     202 allocs/op
+BenchmarkStateCloneHotValues/RawJSON/JSONRoundTrip-6          	  264480	      2146 ns/op	     712 B/op	       5 allocs/op
+BenchmarkStateCloneHotValues/RawJSON/JSONRoundTrip-6          	  263578	      2155 ns/op	     712 B/op	       5 allocs/op
+BenchmarkStateCloneHotValues/RawJSON/JSONRoundTrip-6          	  263518	      2162 ns/op	     712 B/op	       5 allocs/op
+BenchmarkStateCloneHotValues/Run/Directed-6                   	   35944	     16938 ns/op	   31024 B/op	     117 allocs/op
+BenchmarkStateCloneHotValues/Run/Directed-6                   	   36120	     16455 ns/op	   31024 B/op	     117 allocs/op
+BenchmarkStateCloneHotValues/Run/Directed-6                   	   36243	     16475 ns/op	   31024 B/op	     117 allocs/op
+BenchmarkStateCloneHotValues/Messages/Directed-6              	   51489	     11590 ns/op	   24192 B/op	      87 allocs/op
+BenchmarkStateCloneHotValues/Messages/Directed-6              	   50481	     11591 ns/op	   24192 B/op	      87 allocs/op
+BenchmarkStateCloneHotValues/Messages/Directed-6              	   51075	     11651 ns/op	   24192 B/op	      87 allocs/op
+BenchmarkStateCloneHotValues/RawJSON/Directed-6               	 4331054	       137.5 ns/op	     320 B/op	       1 allocs/op
+BenchmarkStateCloneHotValues/RawJSON/Directed-6               	 4248422	       137.0 ns/op	     320 B/op	       1 allocs/op
+BenchmarkStateCloneHotValues/RawJSON/Directed-6               	 4286586	       138.4 ns/op	     320 B/op	       1 allocs/op
+BenchmarkStateCloneMemoryStore/Small/Load/JSONRoundTrip-6     	     568	   1056159 ns/op	  235148 B/op	     726 allocs/op
+BenchmarkStateCloneMemoryStore/Small/Load/JSONRoundTrip-6     	     562	   1132728 ns/op	  236646 B/op	     725 allocs/op
+BenchmarkStateCloneMemoryStore/Small/Load/JSONRoundTrip-6     	     546	   1068785 ns/op	  233377 B/op	     725 allocs/op
+BenchmarkStateCloneMemoryStore/Small/Update/JSONRoundTrip-6   	     280	   2156672 ns/op	  465759 B/op	    1452 allocs/op
+BenchmarkStateCloneMemoryStore/Small/Update/JSONRoundTrip-6   	     277	   2147530 ns/op	  480276 B/op	    1454 allocs/op
+BenchmarkStateCloneMemoryStore/Small/Update/JSONRoundTrip-6   	     279	   2144587 ns/op	  471381 B/op	    1452 allocs/op
+BenchmarkStateCloneMemoryStore/Small/Load/Directed-6          	    9295	     66779 ns/op	   77376 B/op	     328 allocs/op
+BenchmarkStateCloneMemoryStore/Small/Load/Directed-6          	    8852	     66248 ns/op	   77376 B/op	     328 allocs/op
+BenchmarkStateCloneMemoryStore/Small/Load/Directed-6          	    9267	     64631 ns/op	   77377 B/op	     328 allocs/op
+BenchmarkStateCloneMemoryStore/Small/Update/Directed-6        	    3918	    139129 ns/op	  154945 B/op	     657 allocs/op
+BenchmarkStateCloneMemoryStore/Small/Update/Directed-6        	    4462	    136324 ns/op	  154945 B/op	     657 allocs/op
+BenchmarkStateCloneMemoryStore/Small/Update/Directed-6        	    4288	    134381 ns/op	  154944 B/op	     657 allocs/op
+BenchmarkStateCloneMemoryStore/History/Load/JSONRoundTrip-6   	       4	 165744510 ns/op	95014968 B/op	   96440 allocs/op
+BenchmarkStateCloneMemoryStore/History/Load/JSONRoundTrip-6   	       4	 162570946 ns/op	54021170 B/op	   96410 allocs/op
+BenchmarkStateCloneMemoryStore/History/Load/JSONRoundTrip-6   	       4	 164177356 ns/op	74515334 B/op	   96411 allocs/op
+BenchmarkStateCloneMemoryStore/History/Update/JSONRoundTrip-6 	       2	 326084541 ns/op	149032584 B/op	  192834 allocs/op
+BenchmarkStateCloneMemoryStore/History/Update/JSONRoundTrip-6 	       2	 325145766 ns/op	149032632 B/op	  192835 allocs/op
+BenchmarkStateCloneMemoryStore/History/Update/JSONRoundTrip-6 	       2	 330198622 ns/op	190029364 B/op	  192878 allocs/op
+BenchmarkStateCloneMemoryStore/History/Load/Directed-6        	     100	   6398606 ns/op	11822526 B/op	   42415 allocs/op
+BenchmarkStateCloneMemoryStore/History/Load/Directed-6        	     100	   6404774 ns/op	11822526 B/op	   42415 allocs/op
+BenchmarkStateCloneMemoryStore/History/Load/Directed-6        	      96	   6409442 ns/op	11822525 B/op	   42415 allocs/op
+BenchmarkStateCloneMemoryStore/History/Update/Directed-6      	      45	  13952880 ns/op	23645244 B/op	   84831 allocs/op
+BenchmarkStateCloneMemoryStore/History/Update/Directed-6      	      48	  13886283 ns/op	23645243 B/op	   84831 allocs/op
+BenchmarkStateCloneMemoryStore/History/Update/Directed-6      	      46	  14141023 ns/op	23645241 B/op	   84831 allocs/op
+PASS
+ok  	github.com/crawford/agent-runtime	45.865s

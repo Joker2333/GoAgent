@@ -1,0 +1,403 @@
+=== RUN   TestDiagnosisRollbackOrdering
+    diagnosis_ordering_test.go:44: Update returned; BeginTx cancellable=false; rollback completion not implied by ErrTxDone
+    diagnosis_ordering_test.go:49: immediate Load: <nil>
+--- PASS: TestDiagnosisRollbackOrdering (0.01s)
+=== RUN   TestDiagnosisRollbackOrdering
+    diagnosis_ordering_test.go:44: Update returned; BeginTx cancellable=false; rollback completion not implied by ErrTxDone
+    diagnosis_ordering_test.go:49: immediate Load: <nil>
+--- PASS: TestDiagnosisRollbackOrdering (0.00s)
+=== RUN   TestDiagnosisRollbackOrdering
+    diagnosis_ordering_test.go:44: Update returned; BeginTx cancellable=false; rollback completion not implied by ErrTxDone
+    diagnosis_ordering_test.go:49: immediate Load: <nil>
+--- PASS: TestDiagnosisRollbackOrdering (0.00s)
+=== RUN   TestDiagnosisRollbackOrdering
+    diagnosis_ordering_test.go:44: Update returned; BeginTx cancellable=false; rollback completion not implied by ErrTxDone
+    diagnosis_ordering_test.go:49: immediate Load: <nil>
+--- PASS: TestDiagnosisRollbackOrdering (0.00s)
+=== RUN   TestDiagnosisRollbackOrdering
+    diagnosis_ordering_test.go:44: Update returned; BeginTx cancellable=false; rollback completion not implied by ErrTxDone
+    diagnosis_ordering_test.go:49: immediate Load: <nil>
+--- PASS: TestDiagnosisRollbackOrdering (0.00s)
+=== RUN   TestDiagnosisRollbackOrdering
+    diagnosis_ordering_test.go:44: Update returned; BeginTx cancellable=false; rollback completion not implied by ErrTxDone
+    diagnosis_ordering_test.go:49: immediate Load: <nil>
+--- PASS: TestDiagnosisRollbackOrdering (0.00s)
+=== RUN   TestDiagnosisRollbackOrdering
+    diagnosis_ordering_test.go:44: Update returned; BeginTx cancellable=false; rollback completion not implied by ErrTxDone
+    diagnosis_ordering_test.go:49: immediate Load: <nil>
+--- PASS: TestDiagnosisRollbackOrdering (0.00s)
+=== RUN   TestDiagnosisRollbackOrdering
+    diagnosis_ordering_test.go:44: Update returned; BeginTx cancellable=false; rollback completion not implied by ErrTxDone
+    diagnosis_ordering_test.go:49: immediate Load: <nil>
+--- PASS: TestDiagnosisRollbackOrdering (0.00s)
+=== RUN   TestDiagnosisRollbackOrdering
+    diagnosis_ordering_test.go:44: Update returned; BeginTx cancellable=false; rollback completion not implied by ErrTxDone
+    diagnosis_ordering_test.go:49: immediate Load: <nil>
+--- PASS: TestDiagnosisRollbackOrdering (0.00s)
+=== RUN   TestDiagnosisRollbackOrdering
+    diagnosis_ordering_test.go:44: Update returned; BeginTx cancellable=false; rollback completion not implied by ErrTxDone
+    diagnosis_ordering_test.go:49: immediate Load: <nil>
+--- PASS: TestDiagnosisRollbackOrdering (0.00s)
+=== RUN   TestDiagnosisRollbackOrdering
+    diagnosis_ordering_test.go:44: Update returned; BeginTx cancellable=false; rollback completion not implied by ErrTxDone
+    diagnosis_ordering_test.go:49: immediate Load: <nil>
+--- PASS: TestDiagnosisRollbackOrdering (0.00s)
+=== RUN   TestDiagnosisRollbackOrdering
+    diagnosis_ordering_test.go:44: Update returned; BeginTx cancellable=false; rollback completion not implied by ErrTxDone
+    diagnosis_ordering_test.go:49: immediate Load: <nil>
+--- PASS: TestDiagnosisRollbackOrdering (0.00s)
+=== RUN   TestDiagnosisRollbackOrdering
+    diagnosis_ordering_test.go:44: Update returned; BeginTx cancellable=false; rollback completion not implied by ErrTxDone
+    diagnosis_ordering_test.go:49: immediate Load: <nil>
+--- PASS: TestDiagnosisRollbackOrdering (0.00s)
+=== RUN   TestDiagnosisRollbackOrdering
+    diagnosis_ordering_test.go:44: Update returned; BeginTx cancellable=false; rollback completion not implied by ErrTxDone
+    diagnosis_ordering_test.go:49: immediate Load: <nil>
+--- PASS: TestDiagnosisRollbackOrdering (0.00s)
+=== RUN   TestDiagnosisRollbackOrdering
+    diagnosis_ordering_test.go:44: Update returned; BeginTx cancellable=false; rollback completion not implied by ErrTxDone
+    diagnosis_ordering_test.go:49: immediate Load: <nil>
+--- PASS: TestDiagnosisRollbackOrdering (0.00s)
+=== RUN   TestDiagnosisRollbackOrdering
+    diagnosis_ordering_test.go:44: Update returned; BeginTx cancellable=false; rollback completion not implied by ErrTxDone
+    diagnosis_ordering_test.go:49: immediate Load: <nil>
+--- PASS: TestDiagnosisRollbackOrdering (0.00s)
+=== RUN   TestDiagnosisRollbackOrdering
+    diagnosis_ordering_test.go:44: Update returned; BeginTx cancellable=false; rollback completion not implied by ErrTxDone
+    diagnosis_ordering_test.go:49: immediate Load: <nil>
+--- PASS: TestDiagnosisRollbackOrdering (0.00s)
+=== RUN   TestDiagnosisRollbackOrdering
+    diagnosis_ordering_test.go:44: Update returned; BeginTx cancellable=false; rollback completion not implied by ErrTxDone
+    diagnosis_ordering_test.go:49: immediate Load: <nil>
+--- PASS: TestDiagnosisRollbackOrdering (0.00s)
+=== RUN   TestDiagnosisRollbackOrdering
+    diagnosis_ordering_test.go:44: Update returned; BeginTx cancellable=false; rollback completion not implied by ErrTxDone
+    diagnosis_ordering_test.go:49: immediate Load: <nil>
+--- PASS: TestDiagnosisRollbackOrdering (0.00s)
+=== RUN   TestDiagnosisRollbackOrdering
+    diagnosis_ordering_test.go:44: Update returned; BeginTx cancellable=false; rollback completion not implied by ErrTxDone
+    diagnosis_ordering_test.go:49: immediate Load: <nil>
+--- PASS: TestDiagnosisRollbackOrdering (0.00s)
+=== RUN   TestDiagnosisRollbackOrdering
+    diagnosis_ordering_test.go:44: Update returned; BeginTx cancellable=false; rollback completion not implied by ErrTxDone
+    diagnosis_ordering_test.go:49: immediate Load: <nil>
+--- PASS: TestDiagnosisRollbackOrdering (0.00s)
+=== RUN   TestDiagnosisRollbackOrdering
+    diagnosis_ordering_test.go:44: Update returned; BeginTx cancellable=false; rollback completion not implied by ErrTxDone
+    diagnosis_ordering_test.go:49: immediate Load: <nil>
+--- PASS: TestDiagnosisRollbackOrdering (0.00s)
+=== RUN   TestDiagnosisRollbackOrdering
+    diagnosis_ordering_test.go:44: Update returned; BeginTx cancellable=false; rollback completion not implied by ErrTxDone
+    diagnosis_ordering_test.go:49: immediate Load: <nil>
+--- PASS: TestDiagnosisRollbackOrdering (0.00s)
+=== RUN   TestDiagnosisRollbackOrdering
+    diagnosis_ordering_test.go:44: Update returned; BeginTx cancellable=false; rollback completion not implied by ErrTxDone
+    diagnosis_ordering_test.go:49: immediate Load: <nil>
+--- PASS: TestDiagnosisRollbackOrdering (0.00s)
+=== RUN   TestDiagnosisRollbackOrdering
+    diagnosis_ordering_test.go:44: Update returned; BeginTx cancellable=false; rollback completion not implied by ErrTxDone
+    diagnosis_ordering_test.go:49: immediate Load: <nil>
+--- PASS: TestDiagnosisRollbackOrdering (0.00s)
+=== RUN   TestDiagnosisRollbackOrdering
+    diagnosis_ordering_test.go:44: Update returned; BeginTx cancellable=false; rollback completion not implied by ErrTxDone
+    diagnosis_ordering_test.go:49: immediate Load: <nil>
+--- PASS: TestDiagnosisRollbackOrdering (0.00s)
+=== RUN   TestDiagnosisRollbackOrdering
+    diagnosis_ordering_test.go:44: Update returned; BeginTx cancellable=false; rollback completion not implied by ErrTxDone
+    diagnosis_ordering_test.go:49: immediate Load: <nil>
+--- PASS: TestDiagnosisRollbackOrdering (0.00s)
+=== RUN   TestDiagnosisRollbackOrdering
+    diagnosis_ordering_test.go:44: Update returned; BeginTx cancellable=false; rollback completion not implied by ErrTxDone
+    diagnosis_ordering_test.go:49: immediate Load: <nil>
+--- PASS: TestDiagnosisRollbackOrdering (0.00s)
+=== RUN   TestDiagnosisRollbackOrdering
+    diagnosis_ordering_test.go:44: Update returned; BeginTx cancellable=false; rollback completion not implied by ErrTxDone
+    diagnosis_ordering_test.go:49: immediate Load: <nil>
+--- PASS: TestDiagnosisRollbackOrdering (0.00s)
+=== RUN   TestDiagnosisRollbackOrdering
+    diagnosis_ordering_test.go:44: Update returned; BeginTx cancellable=false; rollback completion not implied by ErrTxDone
+    diagnosis_ordering_test.go:49: immediate Load: <nil>
+--- PASS: TestDiagnosisRollbackOrdering (0.00s)
+=== RUN   TestDiagnosisRollbackOrdering
+    diagnosis_ordering_test.go:44: Update returned; BeginTx cancellable=false; rollback completion not implied by ErrTxDone
+    diagnosis_ordering_test.go:49: immediate Load: <nil>
+--- PASS: TestDiagnosisRollbackOrdering (0.00s)
+=== RUN   TestDiagnosisRollbackOrdering
+    diagnosis_ordering_test.go:44: Update returned; BeginTx cancellable=false; rollback completion not implied by ErrTxDone
+    diagnosis_ordering_test.go:49: immediate Load: <nil>
+--- PASS: TestDiagnosisRollbackOrdering (0.00s)
+=== RUN   TestDiagnosisRollbackOrdering
+    diagnosis_ordering_test.go:44: Update returned; BeginTx cancellable=false; rollback completion not implied by ErrTxDone
+    diagnosis_ordering_test.go:49: immediate Load: <nil>
+--- PASS: TestDiagnosisRollbackOrdering (0.00s)
+=== RUN   TestDiagnosisRollbackOrdering
+    diagnosis_ordering_test.go:44: Update returned; BeginTx cancellable=false; rollback completion not implied by ErrTxDone
+    diagnosis_ordering_test.go:49: immediate Load: <nil>
+--- PASS: TestDiagnosisRollbackOrdering (0.00s)
+=== RUN   TestDiagnosisRollbackOrdering
+    diagnosis_ordering_test.go:44: Update returned; BeginTx cancellable=false; rollback completion not implied by ErrTxDone
+    diagnosis_ordering_test.go:49: immediate Load: <nil>
+--- PASS: TestDiagnosisRollbackOrdering (0.00s)
+=== RUN   TestDiagnosisRollbackOrdering
+    diagnosis_ordering_test.go:44: Update returned; BeginTx cancellable=false; rollback completion not implied by ErrTxDone
+    diagnosis_ordering_test.go:49: immediate Load: <nil>
+--- PASS: TestDiagnosisRollbackOrdering (0.00s)
+=== RUN   TestDiagnosisRollbackOrdering
+    diagnosis_ordering_test.go:44: Update returned; BeginTx cancellable=false; rollback completion not implied by ErrTxDone
+    diagnosis_ordering_test.go:49: immediate Load: <nil>
+--- PASS: TestDiagnosisRollbackOrdering (0.00s)
+=== RUN   TestDiagnosisRollbackOrdering
+    diagnosis_ordering_test.go:44: Update returned; BeginTx cancellable=false; rollback completion not implied by ErrTxDone
+    diagnosis_ordering_test.go:49: immediate Load: <nil>
+--- PASS: TestDiagnosisRollbackOrdering (0.00s)
+=== RUN   TestDiagnosisRollbackOrdering
+    diagnosis_ordering_test.go:44: Update returned; BeginTx cancellable=false; rollback completion not implied by ErrTxDone
+    diagnosis_ordering_test.go:49: immediate Load: <nil>
+--- PASS: TestDiagnosisRollbackOrdering (0.00s)
+=== RUN   TestDiagnosisRollbackOrdering
+    diagnosis_ordering_test.go:44: Update returned; BeginTx cancellable=false; rollback completion not implied by ErrTxDone
+    diagnosis_ordering_test.go:49: immediate Load: <nil>
+--- PASS: TestDiagnosisRollbackOrdering (0.00s)
+=== RUN   TestDiagnosisRollbackOrdering
+    diagnosis_ordering_test.go:44: Update returned; BeginTx cancellable=false; rollback completion not implied by ErrTxDone
+    diagnosis_ordering_test.go:49: immediate Load: <nil>
+--- PASS: TestDiagnosisRollbackOrdering (0.00s)
+=== RUN   TestDiagnosisRollbackOrdering
+    diagnosis_ordering_test.go:44: Update returned; BeginTx cancellable=false; rollback completion not implied by ErrTxDone
+    diagnosis_ordering_test.go:49: immediate Load: <nil>
+--- PASS: TestDiagnosisRollbackOrdering (0.00s)
+=== RUN   TestDiagnosisRollbackOrdering
+    diagnosis_ordering_test.go:44: Update returned; BeginTx cancellable=false; rollback completion not implied by ErrTxDone
+    diagnosis_ordering_test.go:49: immediate Load: <nil>
+--- PASS: TestDiagnosisRollbackOrdering (0.00s)
+=== RUN   TestDiagnosisRollbackOrdering
+    diagnosis_ordering_test.go:44: Update returned; BeginTx cancellable=false; rollback completion not implied by ErrTxDone
+    diagnosis_ordering_test.go:49: immediate Load: <nil>
+--- PASS: TestDiagnosisRollbackOrdering (0.00s)
+=== RUN   TestDiagnosisRollbackOrdering
+    diagnosis_ordering_test.go:44: Update returned; BeginTx cancellable=false; rollback completion not implied by ErrTxDone
+    diagnosis_ordering_test.go:49: immediate Load: <nil>
+--- PASS: TestDiagnosisRollbackOrdering (0.00s)
+=== RUN   TestDiagnosisRollbackOrdering
+    diagnosis_ordering_test.go:44: Update returned; BeginTx cancellable=false; rollback completion not implied by ErrTxDone
+    diagnosis_ordering_test.go:49: immediate Load: <nil>
+--- PASS: TestDiagnosisRollbackOrdering (0.00s)
+=== RUN   TestDiagnosisRollbackOrdering
+    diagnosis_ordering_test.go:44: Update returned; BeginTx cancellable=false; rollback completion not implied by ErrTxDone
+    diagnosis_ordering_test.go:49: immediate Load: <nil>
+--- PASS: TestDiagnosisRollbackOrdering (0.00s)
+=== RUN   TestDiagnosisRollbackOrdering
+    diagnosis_ordering_test.go:44: Update returned; BeginTx cancellable=false; rollback completion not implied by ErrTxDone
+    diagnosis_ordering_test.go:49: immediate Load: <nil>
+--- PASS: TestDiagnosisRollbackOrdering (0.00s)
+=== RUN   TestDiagnosisRollbackOrdering
+    diagnosis_ordering_test.go:44: Update returned; BeginTx cancellable=false; rollback completion not implied by ErrTxDone
+    diagnosis_ordering_test.go:49: immediate Load: <nil>
+--- PASS: TestDiagnosisRollbackOrdering (0.00s)
+=== RUN   TestDiagnosisRollbackOrdering
+    diagnosis_ordering_test.go:44: Update returned; BeginTx cancellable=false; rollback completion not implied by ErrTxDone
+    diagnosis_ordering_test.go:49: immediate Load: <nil>
+--- PASS: TestDiagnosisRollbackOrdering (0.00s)
+=== RUN   TestDiagnosisRollbackOrdering
+    diagnosis_ordering_test.go:44: Update returned; BeginTx cancellable=false; rollback completion not implied by ErrTxDone
+    diagnosis_ordering_test.go:49: immediate Load: <nil>
+--- PASS: TestDiagnosisRollbackOrdering (0.00s)
+=== RUN   TestDiagnosisRollbackOrdering
+    diagnosis_ordering_test.go:44: Update returned; BeginTx cancellable=false; rollback completion not implied by ErrTxDone
+    diagnosis_ordering_test.go:49: immediate Load: <nil>
+--- PASS: TestDiagnosisRollbackOrdering (0.00s)
+=== RUN   TestDiagnosisRollbackOrdering
+    diagnosis_ordering_test.go:44: Update returned; BeginTx cancellable=false; rollback completion not implied by ErrTxDone
+    diagnosis_ordering_test.go:49: immediate Load: <nil>
+--- PASS: TestDiagnosisRollbackOrdering (0.00s)
+=== RUN   TestDiagnosisRollbackOrdering
+    diagnosis_ordering_test.go:44: Update returned; BeginTx cancellable=false; rollback completion not implied by ErrTxDone
+    diagnosis_ordering_test.go:49: immediate Load: <nil>
+--- PASS: TestDiagnosisRollbackOrdering (0.00s)
+=== RUN   TestDiagnosisRollbackOrdering
+    diagnosis_ordering_test.go:44: Update returned; BeginTx cancellable=false; rollback completion not implied by ErrTxDone
+    diagnosis_ordering_test.go:49: immediate Load: <nil>
+--- PASS: TestDiagnosisRollbackOrdering (0.00s)
+=== RUN   TestDiagnosisRollbackOrdering
+    diagnosis_ordering_test.go:44: Update returned; BeginTx cancellable=false; rollback completion not implied by ErrTxDone
+    diagnosis_ordering_test.go:49: immediate Load: <nil>
+--- PASS: TestDiagnosisRollbackOrdering (0.00s)
+=== RUN   TestDiagnosisRollbackOrdering
+    diagnosis_ordering_test.go:44: Update returned; BeginTx cancellable=false; rollback completion not implied by ErrTxDone
+    diagnosis_ordering_test.go:49: immediate Load: <nil>
+--- PASS: TestDiagnosisRollbackOrdering (0.00s)
+=== RUN   TestDiagnosisRollbackOrdering
+    diagnosis_ordering_test.go:44: Update returned; BeginTx cancellable=false; rollback completion not implied by ErrTxDone
+    diagnosis_ordering_test.go:49: immediate Load: <nil>
+--- PASS: TestDiagnosisRollbackOrdering (0.00s)
+=== RUN   TestDiagnosisRollbackOrdering
+    diagnosis_ordering_test.go:44: Update returned; BeginTx cancellable=false; rollback completion not implied by ErrTxDone
+    diagnosis_ordering_test.go:49: immediate Load: <nil>
+--- PASS: TestDiagnosisRollbackOrdering (0.00s)
+=== RUN   TestDiagnosisRollbackOrdering
+    diagnosis_ordering_test.go:44: Update returned; BeginTx cancellable=false; rollback completion not implied by ErrTxDone
+    diagnosis_ordering_test.go:49: immediate Load: <nil>
+--- PASS: TestDiagnosisRollbackOrdering (0.00s)
+=== RUN   TestDiagnosisRollbackOrdering
+    diagnosis_ordering_test.go:44: Update returned; BeginTx cancellable=false; rollback completion not implied by ErrTxDone
+    diagnosis_ordering_test.go:49: immediate Load: <nil>
+--- PASS: TestDiagnosisRollbackOrdering (0.00s)
+=== RUN   TestDiagnosisRollbackOrdering
+    diagnosis_ordering_test.go:44: Update returned; BeginTx cancellable=false; rollback completion not implied by ErrTxDone
+    diagnosis_ordering_test.go:49: immediate Load: <nil>
+--- PASS: TestDiagnosisRollbackOrdering (0.00s)
+=== RUN   TestDiagnosisRollbackOrdering
+    diagnosis_ordering_test.go:44: Update returned; BeginTx cancellable=false; rollback completion not implied by ErrTxDone
+    diagnosis_ordering_test.go:49: immediate Load: <nil>
+--- PASS: TestDiagnosisRollbackOrdering (0.00s)
+=== RUN   TestDiagnosisRollbackOrdering
+    diagnosis_ordering_test.go:44: Update returned; BeginTx cancellable=false; rollback completion not implied by ErrTxDone
+    diagnosis_ordering_test.go:49: immediate Load: <nil>
+--- PASS: TestDiagnosisRollbackOrdering (0.00s)
+=== RUN   TestDiagnosisRollbackOrdering
+    diagnosis_ordering_test.go:44: Update returned; BeginTx cancellable=false; rollback completion not implied by ErrTxDone
+    diagnosis_ordering_test.go:49: immediate Load: <nil>
+--- PASS: TestDiagnosisRollbackOrdering (0.00s)
+=== RUN   TestDiagnosisRollbackOrdering
+    diagnosis_ordering_test.go:44: Update returned; BeginTx cancellable=false; rollback completion not implied by ErrTxDone
+    diagnosis_ordering_test.go:49: immediate Load: <nil>
+--- PASS: TestDiagnosisRollbackOrdering (0.00s)
+=== RUN   TestDiagnosisRollbackOrdering
+    diagnosis_ordering_test.go:44: Update returned; BeginTx cancellable=false; rollback completion not implied by ErrTxDone
+    diagnosis_ordering_test.go:49: immediate Load: <nil>
+--- PASS: TestDiagnosisRollbackOrdering (0.00s)
+=== RUN   TestDiagnosisRollbackOrdering
+    diagnosis_ordering_test.go:44: Update returned; BeginTx cancellable=false; rollback completion not implied by ErrTxDone
+    diagnosis_ordering_test.go:49: immediate Load: <nil>
+--- PASS: TestDiagnosisRollbackOrdering (0.00s)
+=== RUN   TestDiagnosisRollbackOrdering
+    diagnosis_ordering_test.go:44: Update returned; BeginTx cancellable=false; rollback completion not implied by ErrTxDone
+    diagnosis_ordering_test.go:49: immediate Load: <nil>
+--- PASS: TestDiagnosisRollbackOrdering (0.00s)
+=== RUN   TestDiagnosisRollbackOrdering
+    diagnosis_ordering_test.go:44: Update returned; BeginTx cancellable=false; rollback completion not implied by ErrTxDone
+    diagnosis_ordering_test.go:49: immediate Load: <nil>
+--- PASS: TestDiagnosisRollbackOrdering (0.00s)
+=== RUN   TestDiagnosisRollbackOrdering
+    diagnosis_ordering_test.go:44: Update returned; BeginTx cancellable=false; rollback completion not implied by ErrTxDone
+    diagnosis_ordering_test.go:49: immediate Load: <nil>
+--- PASS: TestDiagnosisRollbackOrdering (0.00s)
+=== RUN   TestDiagnosisRollbackOrdering
+    diagnosis_ordering_test.go:44: Update returned; BeginTx cancellable=false; rollback completion not implied by ErrTxDone
+    diagnosis_ordering_test.go:49: immediate Load: <nil>
+--- PASS: TestDiagnosisRollbackOrdering (0.00s)
+=== RUN   TestDiagnosisRollbackOrdering
+    diagnosis_ordering_test.go:44: Update returned; BeginTx cancellable=false; rollback completion not implied by ErrTxDone
+    diagnosis_ordering_test.go:49: immediate Load: <nil>
+--- PASS: TestDiagnosisRollbackOrdering (0.00s)
+=== RUN   TestDiagnosisRollbackOrdering
+    diagnosis_ordering_test.go:44: Update returned; BeginTx cancellable=false; rollback completion not implied by ErrTxDone
+    diagnosis_ordering_test.go:49: immediate Load: <nil>
+--- PASS: TestDiagnosisRollbackOrdering (0.00s)
+=== RUN   TestDiagnosisRollbackOrdering
+    diagnosis_ordering_test.go:44: Update returned; BeginTx cancellable=false; rollback completion not implied by ErrTxDone
+    diagnosis_ordering_test.go:49: immediate Load: <nil>
+--- PASS: TestDiagnosisRollbackOrdering (0.00s)
+=== RUN   TestDiagnosisRollbackOrdering
+    diagnosis_ordering_test.go:44: Update returned; BeginTx cancellable=false; rollback completion not implied by ErrTxDone
+    diagnosis_ordering_test.go:49: immediate Load: <nil>
+--- PASS: TestDiagnosisRollbackOrdering (0.00s)
+=== RUN   TestDiagnosisRollbackOrdering
+    diagnosis_ordering_test.go:44: Update returned; BeginTx cancellable=false; rollback completion not implied by ErrTxDone
+    diagnosis_ordering_test.go:49: immediate Load: <nil>
+--- PASS: TestDiagnosisRollbackOrdering (0.00s)
+=== RUN   TestDiagnosisRollbackOrdering
+    diagnosis_ordering_test.go:44: Update returned; BeginTx cancellable=false; rollback completion not implied by ErrTxDone
+    diagnosis_ordering_test.go:49: immediate Load: <nil>
+--- PASS: TestDiagnosisRollbackOrdering (0.00s)
+=== RUN   TestDiagnosisRollbackOrdering
+    diagnosis_ordering_test.go:44: Update returned; BeginTx cancellable=false; rollback completion not implied by ErrTxDone
+    diagnosis_ordering_test.go:49: immediate Load: <nil>
+--- PASS: TestDiagnosisRollbackOrdering (0.00s)
+=== RUN   TestDiagnosisRollbackOrdering
+    diagnosis_ordering_test.go:44: Update returned; BeginTx cancellable=false; rollback completion not implied by ErrTxDone
+    diagnosis_ordering_test.go:49: immediate Load: <nil>
+--- PASS: TestDiagnosisRollbackOrdering (0.00s)
+=== RUN   TestDiagnosisRollbackOrdering
+    diagnosis_ordering_test.go:44: Update returned; BeginTx cancellable=false; rollback completion not implied by ErrTxDone
+    diagnosis_ordering_test.go:49: immediate Load: <nil>
+--- PASS: TestDiagnosisRollbackOrdering (0.00s)
+=== RUN   TestDiagnosisRollbackOrdering
+    diagnosis_ordering_test.go:44: Update returned; BeginTx cancellable=false; rollback completion not implied by ErrTxDone
+    diagnosis_ordering_test.go:49: immediate Load: <nil>
+--- PASS: TestDiagnosisRollbackOrdering (0.00s)
+=== RUN   TestDiagnosisRollbackOrdering
+    diagnosis_ordering_test.go:44: Update returned; BeginTx cancellable=false; rollback completion not implied by ErrTxDone
+    diagnosis_ordering_test.go:49: immediate Load: <nil>
+--- PASS: TestDiagnosisRollbackOrdering (0.00s)
+=== RUN   TestDiagnosisRollbackOrdering
+    diagnosis_ordering_test.go:44: Update returned; BeginTx cancellable=false; rollback completion not implied by ErrTxDone
+    diagnosis_ordering_test.go:49: immediate Load: <nil>
+--- PASS: TestDiagnosisRollbackOrdering (0.00s)
+=== RUN   TestDiagnosisRollbackOrdering
+    diagnosis_ordering_test.go:44: Update returned; BeginTx cancellable=false; rollback completion not implied by ErrTxDone
+    diagnosis_ordering_test.go:49: immediate Load: <nil>
+--- PASS: TestDiagnosisRollbackOrdering (0.00s)
+=== RUN   TestDiagnosisRollbackOrdering
+    diagnosis_ordering_test.go:44: Update returned; BeginTx cancellable=false; rollback completion not implied by ErrTxDone
+    diagnosis_ordering_test.go:49: immediate Load: <nil>
+--- PASS: TestDiagnosisRollbackOrdering (0.00s)
+=== RUN   TestDiagnosisRollbackOrdering
+    diagnosis_ordering_test.go:44: Update returned; BeginTx cancellable=false; rollback completion not implied by ErrTxDone
+    diagnosis_ordering_test.go:49: immediate Load: <nil>
+--- PASS: TestDiagnosisRollbackOrdering (0.00s)
+=== RUN   TestDiagnosisRollbackOrdering
+    diagnosis_ordering_test.go:44: Update returned; BeginTx cancellable=false; rollback completion not implied by ErrTxDone
+    diagnosis_ordering_test.go:49: immediate Load: <nil>
+--- PASS: TestDiagnosisRollbackOrdering (0.00s)
+=== RUN   TestDiagnosisRollbackOrdering
+    diagnosis_ordering_test.go:44: Update returned; BeginTx cancellable=false; rollback completion not implied by ErrTxDone
+    diagnosis_ordering_test.go:49: immediate Load: <nil>
+--- PASS: TestDiagnosisRollbackOrdering (0.00s)
+=== RUN   TestDiagnosisRollbackOrdering
+    diagnosis_ordering_test.go:44: Update returned; BeginTx cancellable=false; rollback completion not implied by ErrTxDone
+    diagnosis_ordering_test.go:49: immediate Load: <nil>
+--- PASS: TestDiagnosisRollbackOrdering (0.00s)
+=== RUN   TestDiagnosisRollbackOrdering
+    diagnosis_ordering_test.go:44: Update returned; BeginTx cancellable=false; rollback completion not implied by ErrTxDone
+    diagnosis_ordering_test.go:49: immediate Load: <nil>
+--- PASS: TestDiagnosisRollbackOrdering (0.00s)
+=== RUN   TestDiagnosisRollbackOrdering
+    diagnosis_ordering_test.go:44: Update returned; BeginTx cancellable=false; rollback completion not implied by ErrTxDone
+    diagnosis_ordering_test.go:49: immediate Load: <nil>
+--- PASS: TestDiagnosisRollbackOrdering (0.00s)
+=== RUN   TestDiagnosisRollbackOrdering
+    diagnosis_ordering_test.go:44: Update returned; BeginTx cancellable=false; rollback completion not implied by ErrTxDone
+    diagnosis_ordering_test.go:49: immediate Load: <nil>
+--- PASS: TestDiagnosisRollbackOrdering (0.00s)
+=== RUN   TestDiagnosisRollbackOrdering
+    diagnosis_ordering_test.go:44: Update returned; BeginTx cancellable=false; rollback completion not implied by ErrTxDone
+    diagnosis_ordering_test.go:49: immediate Load: <nil>
+--- PASS: TestDiagnosisRollbackOrdering (0.00s)
+=== RUN   TestDiagnosisRollbackOrdering
+    diagnosis_ordering_test.go:44: Update returned; BeginTx cancellable=false; rollback completion not implied by ErrTxDone
+    diagnosis_ordering_test.go:49: immediate Load: <nil>
+--- PASS: TestDiagnosisRollbackOrdering (0.00s)
+=== RUN   TestDiagnosisRollbackOrdering
+    diagnosis_ordering_test.go:44: Update returned; BeginTx cancellable=false; rollback completion not implied by ErrTxDone
+    diagnosis_ordering_test.go:49: immediate Load: <nil>
+--- PASS: TestDiagnosisRollbackOrdering (0.00s)
+=== RUN   TestDiagnosisRollbackOrdering
+    diagnosis_ordering_test.go:44: Update returned; BeginTx cancellable=false; rollback completion not implied by ErrTxDone
+    diagnosis_ordering_test.go:49: immediate Load: <nil>
+--- PASS: TestDiagnosisRollbackOrdering (0.00s)
+=== RUN   TestDiagnosisRollbackOrdering
+    diagnosis_ordering_test.go:44: Update returned; BeginTx cancellable=false; rollback completion not implied by ErrTxDone
+    diagnosis_ordering_test.go:49: immediate Load: <nil>
+--- PASS: TestDiagnosisRollbackOrdering (0.00s)
+=== RUN   TestDiagnosisRollbackOrdering
+    diagnosis_ordering_test.go:44: Update returned; BeginTx cancellable=false; rollback completion not implied by ErrTxDone
+    diagnosis_ordering_test.go:49: immediate Load: <nil>
+--- PASS: TestDiagnosisRollbackOrdering (0.00s)
+=== RUN   TestDiagnosisRollbackOrdering
+    diagnosis_ordering_test.go:44: Update returned; BeginTx cancellable=false; rollback completion not implied by ErrTxDone
+    diagnosis_ordering_test.go:49: immediate Load: <nil>
+--- PASS: TestDiagnosisRollbackOrdering (0.00s)
+PASS
+ok  	github.com/crawford/agent-runtime/adapters/sqlite	0.396s
+exit=0

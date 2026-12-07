@@ -1,0 +1,10 @@
+{"rss_kib": 432, "rss_high_water_kib": 432, "threads": 1, "cpu_seconds": 0.0, "elapsed_seconds": 0.0003784119980991818, "timestamp": "2026-12-07T10:51:55.550847+00:00"}
+{"rss_kib": 30908, "rss_high_water_kib": 31152, "threads": 11, "cpu_seconds": 1.16, "elapsed_seconds": 1.0006983370003582, "timestamp": "2026-12-07T10:51:56.551253+00:00"}
+{"rss_kib": 36728, "rss_high_water_kib": 43412, "threads": 11, "cpu_seconds": 2.27, "elapsed_seconds": 2.001136299000791, "timestamp": "2026-12-07T10:51:57.552419+00:00"}
+{"rss_kib": 36152, "rss_high_water_kib": 43412, "threads": 11, "cpu_seconds": 3.32, "elapsed_seconds": 3.0023449340005754, "timestamp": "2026-12-07T10:51:58.552869+00:00"}
+{"rss_kib": 38312, "rss_high_water_kib": 43412, "threads": 11, "cpu_seconds": 4.53, "elapsed_seconds": 4.002736341000855, "timestamp": "2026-12-07T10:51:59.553283+00:00"}
+{"rss_kib": 38584, "rss_high_water_kib": 43412, "threads": 11, "cpu_seconds": 5.77, "elapsed_seconds": 5.003159940999467, "timestamp": "2026-12-07T10:52:00.553723+00:00"}
+{"rss_kib": 40948, "rss_high_water_kib": 47048, "threads": 11, "cpu_seconds": 7.02, "elapsed_seconds": 6.003591504999349, "timestamp": "2026-12-07T10:52:01.554140+00:00"}
+{"rss_kib": 40840, "rss_high_water_kib": 48356, "threads": 11, "cpu_seconds": 8.26, "elapsed_seconds": 7.004032539000036, "timestamp": "2026-12-07T10:52:02.554594+00:00"}
+{"rss_kib": 41656, "rss_high_water_kib": 48356, "threads": 12, "cpu_seconds": 9.49, "elapsed_seconds": 8.004485757999646, "timestamp": "2026-12-07T10:52:03.555028+00:00"}
+{"rss_kib": 43072, "rss_high_water_kib": 48492, "threads": 12, "cpu_seconds": 10.7, "elapsed_seconds": 9.00489379300052, "timestamp": "2026-12-07T10:52:04.555442+00:00"}

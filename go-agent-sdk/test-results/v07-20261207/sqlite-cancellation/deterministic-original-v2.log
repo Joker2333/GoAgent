@@ -1,0 +1,8 @@
+=== RUN   TestDiagnosisRollbackOrdering
+    diagnosis_ordering_test.go:44: Update returned; BeginTx cancellable=true; rollback completion not implied by ErrTxDone
+    diagnosis_ordering_test.go:49: immediate Load: SQL logic error: cannot start a transaction within a transaction (1)
+    diagnosis_ordering_test.go:57: confirmed regression: Store returned before SQLite ROLLBACK; immediate Load failed: SQL logic error: cannot start a transaction within a transaction (1)
+--- FAIL: TestDiagnosisRollbackOrdering (0.01s)
+FAIL
+FAIL	github.com/crawford/agent-runtime/adapters/sqlite	0.013s
+FAIL

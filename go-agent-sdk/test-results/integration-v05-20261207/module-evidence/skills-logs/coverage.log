@@ -1,0 +1,24 @@
+$ GOTOOLCHAIN=go1.23.12 go test -coverprofile=coverage.out ./skills
+ok  	github.com/crawford/agent-runtime/skills	0.043s	coverage: 92.4% of statements
+github.com/crawford/agent-runtime/skills/dir_linux.go:18:	LoadDir			85.7%
+github.com/crawford/agent-runtime/skills/dir_linux.go:53:	Open			83.3%
+github.com/crawford/agent-runtime/skills/fs.go:18:		LoadFS			91.2%
+github.com/crawford/agent-runtime/skills/fs.go:100:		boundedDir		78.6%
+github.com/crawford/agent-runtime/skills/fs.go:143:		boundedFile		70.6%
+github.com/crawford/agent-runtime/skills/skills.go:40:		DefaultLimits		100.0%
+github.com/crawford/agent-runtime/skills/skills.go:51:		WithLimits		100.0%
+github.com/crawford/agent-runtime/skills/skills.go:58:		loadLimits		94.1%
+github.com/crawford/agent-runtime/skills/skills.go:131:		LoadRegistry		100.0%
+github.com/crawford/agent-runtime/skills/skills.go:139:		loadSources		100.0%
+github.com/crawford/agent-runtime/skills/skills.go:170:		Catalog			100.0%
+github.com/crawford/agent-runtime/skills/skills.go:178:		Inspect			100.0%
+github.com/crawford/agent-runtime/skills/skills.go:200:		Activate		100.0%
+github.com/crawford/agent-runtime/skills/skills.go:236:		Apply			93.8%
+github.com/crawford/agent-runtime/skills/skills.go:259:		validName		100.0%
+github.com/crawford/agent-runtime/skills/yaml.go:15:		splitFrontmatter	96.0%
+github.com/crawford/agent-runtime/skills/yaml.go:52:		parse			97.9%
+github.com/crawford/agent-runtime/skills/yaml.go:126:		requireString		100.0%
+github.com/crawford/agent-runtime/skills/yaml.go:133:		parseMetadata		100.0%
+github.com/crawford/agent-runtime/skills/yaml.go:159:		validateNode		93.3%
+total:								(statements)		92.4%
+exit=0

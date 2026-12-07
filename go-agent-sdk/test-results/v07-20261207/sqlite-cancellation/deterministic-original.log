@@ -1,0 +1,10 @@
+2026-12-07T10:54:39,421012906+00:00
+=== RUN   TestDiagnosisRollbackOrdering
+    diagnosis_ordering_test.go:44: Update returned; BeginTx cancellable=true; rollback completion not implied by ErrTxDone
+    diagnosis_ordering_test.go:48: immediate Load: SQL logic error: cannot start a transaction within a transaction (1)
+    diagnosis_ordering_test.go:58: SQL logic error: cannot start a transaction within a transaction (1)
+--- FAIL: TestDiagnosisRollbackOrdering (0.01s)
+FAIL
+FAIL	github.com/crawford/agent-runtime/adapters/sqlite	0.014s
+FAIL
+exit=1

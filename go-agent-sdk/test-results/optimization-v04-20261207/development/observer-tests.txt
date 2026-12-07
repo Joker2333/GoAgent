@@ -1,0 +1,26 @@
+# github.com/crawford/agent-runtime/adapters/sqlite [github.com/crawford/agent-runtime/adapters/sqlite.test]
+adapters/sqlite/backup_test.go:18:24: store.db.Exec undefined (type *sql.Conn has no field or method Exec)
+adapters/sqlite/migration_test.go:114:21: store.db.QueryRow undefined (type *sql.Conn has no field or method QueryRow)
+adapters/sqlite/migration_test.go:211:21: store.db.QueryRow undefined (type *sql.Conn has no field or method QueryRow)
+adapters/sqlite/migration_test.go:260:26: store.db.Exec undefined (type *sql.Conn has no field or method Exec)
+adapters/sqlite/migration_test.go:296:26: store.db.Exec undefined (type *sql.Conn has no field or method Exec)
+adapters/sqlite/sqlite_test.go:87:17: s.db.QueryRow undefined (type *sql.Conn has no field or method QueryRow)
+adapters/sqlite/sqlite_test.go:90:17: s.db.QueryRow undefined (type *sql.Conn has no field or method QueryRow)
+adapters/sqlite/sqlite_test.go:101:17: s.db.QueryRow undefined (type *sql.Conn has no field or method QueryRow)
+adapters/sqlite/sqlite_test.go:104:17: s.db.QueryRow undefined (type *sql.Conn has no field or method QueryRow)
+adapters/sqlite/sqlite_test.go:112:18: s.db.QueryRow undefined (type *sql.Conn has no field or method QueryRow)
+adapters/sqlite/sqlite_test.go:112:18: too many errors
+ok  	github.com/crawford/agent-runtime	0.315s
+ok  	github.com/crawford/agent-runtime/adapters/artifact	0.009s [no tests to run]
+ok  	github.com/crawford/agent-runtime/adapters/openai	0.008s [no tests to run]
+FAIL	github.com/crawford/agent-runtime/adapters/sqlite [build failed]
+?   	github.com/crawford/agent-runtime/examples/demo	[no test files]
+ok  	github.com/crawford/agent-runtime/examples/unit	0.007s [no tests to run]
+?   	github.com/crawford/agent-runtime/examples/v02	[no test files]
+ok  	github.com/crawford/agent-runtime/integration	0.008s [no tests to run]
+ok  	github.com/crawford/agent-runtime/internal/notify	0.004s
+?   	github.com/crawford/agent-runtime/stress/concurrency	[no test files]
+?   	github.com/crawford/agent-runtime/stress/context	[no test files]
+?   	github.com/crawford/agent-runtime/stress/inspect	[no test files]
+?   	github.com/crawford/agent-runtime/stress/rootcontext	[no test files]
+FAIL

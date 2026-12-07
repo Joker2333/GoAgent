@@ -1,0 +1,28 @@
+{
+  "name": "sqlite-c016",
+  "command": [
+    "/home/ubuntu/go-agent-sdk/stress/concurrency/concurrency",
+    "-store",
+    "sqlite",
+    "-concurrency",
+    "16",
+    "-tasks",
+    "16",
+    "-turns",
+    "4",
+    "-tool-bytes",
+    "1024",
+    "-io-delay",
+    "0s",
+    "-timeout",
+    "5m",
+    "-cpuprofile",
+    "/home/ubuntu/go-agent-sdk/test-results/stress-20261207/sqlite-c016/cpu.pprof",
+    "-out",
+    "/home/ubuntu/go-agent-sdk/test-results/stress-20261207/sqlite-c016/result.json"
+  ],
+  "started_at": "2026-12-07T02:52:09.787828+00:00",
+  "timeout_seconds": 360,
+  "rss_limit_mib": 8192,
+  "termination_reason": "exited"
+}

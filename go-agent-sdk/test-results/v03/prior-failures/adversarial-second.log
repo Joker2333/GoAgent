@@ -1,0 +1,59 @@
+=== RUN   TestUnitAdversarialEmptyCompletionNotSuccess
+=== RUN   TestUnitAdversarialEmptyCompletionNotSuccess/empty-provider
+=== RUN   TestUnitAdversarialEmptyCompletionNotSuccess/empty-strategy
+--- PASS: TestUnitAdversarialEmptyCompletionNotSuccess (0.02s)
+    --- PASS: TestUnitAdversarialEmptyCompletionNotSuccess/empty-provider (0.01s)
+    --- PASS: TestUnitAdversarialEmptyCompletionNotSuccess/empty-strategy (0.01s)
+=== RUN   TestUnitAdversarialNeedInputStillValidatesDecision
+=== RUN   TestUnitAdversarialNeedInputStillValidatesDecision/valid-mixed-v02
+=== RUN   TestUnitAdversarialNeedInputStillValidatesDecision/invalid-call
+=== RUN   TestUnitAdversarialNeedInputStillValidatesDecision/invalid-final-json
+--- PASS: TestUnitAdversarialNeedInputStillValidatesDecision (0.02s)
+    --- PASS: TestUnitAdversarialNeedInputStillValidatesDecision/valid-mixed-v02 (0.01s)
+    --- PASS: TestUnitAdversarialNeedInputStillValidatesDecision/invalid-call (0.01s)
+    --- PASS: TestUnitAdversarialNeedInputStillValidatesDecision/invalid-final-json (0.01s)
+=== RUN   TestUnitAdversarialMalformedFinalCannotHideBehindCalls
+=== RUN   TestUnitAdversarialMalformedFinalCannotHideBehindCalls/final-only
+=== RUN   TestUnitAdversarialMalformedFinalCannotHideBehindCalls/with-calls
+--- PASS: TestUnitAdversarialMalformedFinalCannotHideBehindCalls (0.02s)
+    --- PASS: TestUnitAdversarialMalformedFinalCannotHideBehindCalls/final-only (0.01s)
+    --- PASS: TestUnitAdversarialMalformedFinalCannotHideBehindCalls/with-calls (0.01s)
+=== RUN   TestUnitAdversarialSupervisorJSONFailClosed
+=== RUN   TestUnitAdversarialSupervisorJSONFailClosed/valid-v02
+=== RUN   TestUnitAdversarialSupervisorJSONFailClosed/unknown-field
+=== RUN   TestUnitAdversarialSupervisorJSONFailClosed/trailing-json
+--- PASS: TestUnitAdversarialSupervisorJSONFailClosed (0.02s)
+    --- PASS: TestUnitAdversarialSupervisorJSONFailClosed/valid-v02 (0.01s)
+    --- PASS: TestUnitAdversarialSupervisorJSONFailClosed/unknown-field (0.01s)
+    --- PASS: TestUnitAdversarialSupervisorJSONFailClosed/trailing-json (0.01s)
+=== RUN   TestUnitAdversarialInvalidVerdictCannotHideBehindChecks
+=== RUN   TestUnitAdversarialInvalidVerdictCannotHideBehindChecks/checks-only-v02
+=== RUN   TestUnitAdversarialInvalidVerdictCannotHideBehindChecks/verifier-invalid-kind
+=== RUN   TestUnitAdversarialInvalidVerdictCannotHideBehindChecks/model-invalid-kind-and-calls
+--- PASS: TestUnitAdversarialInvalidVerdictCannotHideBehindChecks (0.02s)
+    --- PASS: TestUnitAdversarialInvalidVerdictCannotHideBehindChecks/checks-only-v02 (0.01s)
+    --- PASS: TestUnitAdversarialInvalidVerdictCannotHideBehindChecks/verifier-invalid-kind (0.01s)
+    --- PASS: TestUnitAdversarialInvalidVerdictCannotHideBehindChecks/model-invalid-kind-and-calls (0.01s)
+=== RUN   TestUnitAdversarialStopSettlesReturnedModelUsage
+=== RUN   TestUnitAdversarialStopSettlesReturnedModelUsage/pause
+=== RUN   TestUnitAdversarialStopSettlesReturnedModelUsage/cancel
+--- PASS: TestUnitAdversarialStopSettlesReturnedModelUsage (0.01s)
+    --- PASS: TestUnitAdversarialStopSettlesReturnedModelUsage/pause (0.00s)
+    --- PASS: TestUnitAdversarialStopSettlesReturnedModelUsage/cancel (0.01s)
+=== RUN   TestUnitAdversarialInactiveStopSettlesOrphanRequest
+=== RUN   TestUnitAdversarialInactiveStopSettlesOrphanRequest/pause
+    unit_adversarial_test.go:286: inactive pause published boundary without classifying orphan model exposure: run=suspended/human_pause request=in_flight settled=false reservation={RequestID:99115b7cdad27cee503d952ec1b9a867 RunID:033682293d041823628d3f204388b3ba Amount:847 Remaining:847 Settled:false Unknown:false Usage:{InputTokens:0 OutputTokens:0 Unknown:false} Accounts:[033682293d041823628d3f204388b3ba]} accountUnknown=false sessionUnknown=false
+=== RUN   TestUnitAdversarialInactiveStopSettlesOrphanRequest/cancel
+    unit_adversarial_test.go:286: inactive cancel published boundary without classifying orphan model exposure: run=cancelled/cancelled request=in_flight settled=false reservation={RequestID:e69a86f4edec2ed5af0f36d2b4842e59 RunID:08cdf9339f0903797826cce977ac3c6d Amount:847 Remaining:847 Settled:false Unknown:false Usage:{InputTokens:0 OutputTokens:0 Unknown:false} Accounts:[08cdf9339f0903797826cce977ac3c6d]} accountUnknown=false sessionUnknown=false
+--- FAIL: TestUnitAdversarialInactiveStopSettlesOrphanRequest (0.02s)
+    --- FAIL: TestUnitAdversarialInactiveStopSettlesOrphanRequest/pause (0.01s)
+    --- FAIL: TestUnitAdversarialInactiveStopSettlesOrphanRequest/cancel (0.01s)
+=== RUN   TestUnitAdversarialInactivePauseCannotCompleteUnsettledEffect
+    unit_adversarial_test.go:334: invariant: unowned in-flight operation; recover or reconcile before proceeding
+--- FAIL: TestUnitAdversarialInactivePauseCannotCompleteUnsettledEffect (0.01s)
+=== RUN   TestUnitAdversarialReconcileRejectsCrossScopeArtifact
+    unit_adversarial_test.go:359: cross-scope resolution accepted into run/session history: final=completed artifactsInLedger=false messages=[{ID:msg-4a7029ca9dbe13eb459ed04d2bbd098033ba9700274184b15c289ae623d9893e Origin:host_input Pinned:true Role:user Text:keep reconciled artifacts within the authenticated scope JSON:null ToolCalls:[] ToolCallID: OperationID: Artifacts:[]} {ID:msg-025e79290d97fda313aa415c1b1cd997516ec703c554429190e7b0caa6d395eb Origin: Pinned:false Role:assistant Text: JSON:null ToolCalls:[{ID:call Name:write Arguments:{}}] ToolCallID: OperationID: Artifacts:[]} {ID:msg-a4fb599b988e3316bfe7e312d24cc4ff0e5f7c54c2aaca98bf26abdef7250a93 Origin: Pinned:false Role:tool Text:host observed status JSON:null ToolCalls:[] ToolCallID:call OperationID:bf85eca7893275f7ad38b33c05e0ce42 Artifacts:[{ID:foreign-evidence Scope:{Namespace:another-tenant Subject:bob} ContentType:text/plain Size:1 SHA256:digest Retention: Durable:false}]} {ID: Origin: Pinned:false Role:assistant Text:done JSON:null ToolCalls:[] ToolCallID: OperationID: Artifacts:[]}]
+--- FAIL: TestUnitAdversarialReconcileRejectsCrossScopeArtifact (0.01s)
+FAIL
+FAIL	github.com/crawford/agent-runtime	0.159s
+FAIL

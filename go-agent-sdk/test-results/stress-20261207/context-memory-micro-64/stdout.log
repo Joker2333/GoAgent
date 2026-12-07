@@ -1,0 +1,20 @@
+progress elapsed=10.0s dispatched=45 requests=43 operations=46 compactions=19 history=197774B state_sample=0B heap=30765120B rss=57323520B gc=1421 goroutines=5
+progress elapsed=20.0s dispatched=58 requests=57 operations=60 compactions=26 history=255881B state_sample=0B heap=33663256B rss=70455296B gc=1986 goroutines=5
+progress elapsed=30.0s dispatched=67 requests=67 operations=69 compactions=31 history=296152B state_sample=0B heap=45992088B rss=94777344B gc=2448 goroutines=5
+progress elapsed=40.0s dispatched=75 requests=74 operations=76 compactions=35 history=331544B state_sample=0B heap=39092216B rss=98390016B gc=2850 goroutines=5
+progress elapsed=50.0s dispatched=81 requests=81 operations=82 compactions=38 history=358578B state_sample=0B heap=55515368B rss=123166720B gc=3170 goroutines=5
+progress elapsed=60.0s dispatched=86 requests=85 operations=88 compactions=40 history=385052B state_sample=0B heap=48981136B rss=146432000B gc=3473 goroutines=5
+progress elapsed=70.0s dispatched=91 requests=91 operations=92 compactions=43 history=403168B state_sample=0B heap=98228008B rss=142888960B gc=3739 goroutines=5
+progress elapsed=80.0s dispatched=95 requests=95 operations=96 compactions=45 history=421004B state_sample=0B heap=97925896B rss=157335552B gc=3985 goroutines=5
+progress elapsed=90.0s dispatched=99 requests=99 operations=101 compactions=47 history=438840B state_sample=0B heap=105625256B rss=148058112B gc=4181 goroutines=5
+progress elapsed=100.0s dispatched=103 requests=103 operations=104 compactions=49 history=456676B state_sample=0B heap=69843632B rss=162377728B gc=4391 goroutines=5
+progress elapsed=110.0s dispatched=107 requests=106 operations=108 compactions=51 history=474232B state_sample=0B heap=122989416B rss=189419520B gc=4604 goroutines=5
+progress elapsed=120.0s dispatched=109 requests=109 operations=112 compactions=52 history=487749B state_sample=0B heap=142892008B rss=198643712B gc=4805 goroutines=5
+progress elapsed=130.0s dispatched=113 requests=113 operations=114 compactions=54 history=500986B state_sample=0B heap=99189312B rss=193019904B gc=4998 goroutines=5
+progress elapsed=140.0s dispatched=115 requests=115 operations=118 compactions=55 history=514503B state_sample=0B heap=128341344B rss=197095424B gc=5151 goroutines=5
+progress elapsed=150.0s dispatched=119 requests=119 operations=120 compactions=57 history=527740B state_sample=0B heap=142785352B rss=217370624B gc=5329 goroutines=5
+progress elapsed=160.0s dispatched=121 requests=121 operations=123 compactions=58 history=541257B state_sample=34461582B heap=146727288B rss=207732736B gc=5508 goroutines=5
+progress elapsed=170.0s dispatched=123 requests=123 operations=126 compactions=59 history=554494B state_sample=0B heap=185282624B rss=218587136B gc=5648 goroutines=5
+progress elapsed=180.0s dispatched=126 requests=126 operations=128 compactions=61 history=563412B state_sample=0B heap=126651296B rss=256847872B gc=5806 goroutines=5
+progress elapsed=190.0s dispatched=129 requests=129 operations=130 compactions=62 history=572330B state_sample=0B heap=159185608B rss=225918976B gc=5946 goroutines=5
+context-stress pass=true elapsed=193897.1ms turns=64 compact=62/62 failed=0 report=/home/ubuntu/go-agent-sdk/test-results/stress-20261207/context-memory-micro-64/result.json data=/home/ubuntu/go-agent-sdk/test-results/stress-20261207/context-memory-micro-64/context-data-4269291382

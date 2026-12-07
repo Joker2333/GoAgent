@@ -1,0 +1,3 @@
+go version go1.23.12 linux/arm64
+$ go vet ./adapters/mcp
+EXIT_STATUS=0

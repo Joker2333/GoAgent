@@ -1,0 +1,9 @@
+Deterministic v0.2 demo: no API keys or external network.
+Workspace retained (0700): /tmp/go-agent-v02-706822394
+1. worker-a child=190daed418a37e0c9d4f2c24aabfea86 suspended=awaiting_approval operation=2bfa52c6d497fe8d4a71228e86d8e807 grant=7c816330feeac238a657a50d92201fe6
+1. worker-b child=7dfd9df372272667b8737202a12a6c54 suspended=awaiting_approval operation=ff7f283a9323f2104d5bbefc551b0888 grant=19c16fdf8b4ab62e2e5b97363747af88
+2. Paused entire tree, preserving both approvals; Engine and SQLite closed.
+3. Reopened same SQLite; RecoveryHold removed at version 7; root explicitly continued.
+4. Approved worker-a only: one effect; worker-b remains awaiting_approval (independent boundary).
+v02: root did not complete: failed/provider_error provider_error: fixture output 266 exceeds bound 256
+exit status 1

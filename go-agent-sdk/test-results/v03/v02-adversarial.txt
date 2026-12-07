@@ -1,0 +1,67 @@
+=== RUN   TestUnitAdversarialEmptyCompletionNotSuccess
+=== RUN   TestUnitAdversarialEmptyCompletionNotSuccess/empty-provider
+    unit_adversarial_test.go:64: content-free response/decision became success: state=completed reason= result={Text: JSON:null Artifacts:[] Completeness:complete Verification:unverified Error:<nil>}
+=== RUN   TestUnitAdversarialEmptyCompletionNotSuccess/empty-strategy
+    unit_adversarial_test.go:64: content-free response/decision became success: state=completed reason= result={Text: JSON:null Artifacts:[] Completeness:complete Verification:unverified Error:<nil>}
+--- FAIL: TestUnitAdversarialEmptyCompletionNotSuccess (0.02s)
+    --- FAIL: TestUnitAdversarialEmptyCompletionNotSuccess/empty-provider (0.01s)
+    --- FAIL: TestUnitAdversarialEmptyCompletionNotSuccess/empty-strategy (0.01s)
+=== RUN   TestUnitAdversarialNeedInputStillValidatesDecision
+=== RUN   TestUnitAdversarialNeedInputStillValidatesDecision/valid-mixed-v02
+=== RUN   TestUnitAdversarialNeedInputStillValidatesDecision/invalid-call
+    unit_adversarial_test.go:93: NeedInput masked malformed decision data: suspended/need_input
+=== RUN   TestUnitAdversarialNeedInputStillValidatesDecision/invalid-final-json
+    unit_adversarial_test.go:93: NeedInput masked malformed decision data: suspended/need_input
+--- FAIL: TestUnitAdversarialNeedInputStillValidatesDecision (0.03s)
+    --- PASS: TestUnitAdversarialNeedInputStillValidatesDecision/valid-mixed-v02 (0.01s)
+    --- FAIL: TestUnitAdversarialNeedInputStillValidatesDecision/invalid-call (0.01s)
+    --- FAIL: TestUnitAdversarialNeedInputStillValidatesDecision/invalid-final-json (0.01s)
+=== RUN   TestUnitAdversarialMalformedFinalCannotHideBehindCalls
+=== RUN   TestUnitAdversarialMalformedFinalCannotHideBehindCalls/final-only
+=== RUN   TestUnitAdversarialMalformedFinalCannotHideBehindCalls/with-calls
+    unit_adversarial_test.go:117: malformed final was ignored and executable calls admitted: completed/ reads=1
+--- FAIL: TestUnitAdversarialMalformedFinalCannotHideBehindCalls (0.03s)
+    --- PASS: TestUnitAdversarialMalformedFinalCannotHideBehindCalls/final-only (0.01s)
+    --- FAIL: TestUnitAdversarialMalformedFinalCannotHideBehindCalls/with-calls (0.02s)
+=== RUN   TestUnitAdversarialSupervisorJSONFailClosed
+=== RUN   TestUnitAdversarialSupervisorJSONFailClosed/valid-v02
+=== RUN   TestUnitAdversarialSupervisorJSONFailClosed/unknown-field
+    unit_adversarial_test.go:142: invalid structured verdict passed: completed/ verification=verified
+=== RUN   TestUnitAdversarialSupervisorJSONFailClosed/trailing-json
+--- FAIL: TestUnitAdversarialSupervisorJSONFailClosed (0.03s)
+    --- PASS: TestUnitAdversarialSupervisorJSONFailClosed/valid-v02 (0.01s)
+    --- FAIL: TestUnitAdversarialSupervisorJSONFailClosed/unknown-field (0.01s)
+    --- PASS: TestUnitAdversarialSupervisorJSONFailClosed/trailing-json (0.01s)
+=== RUN   TestUnitAdversarialInvalidVerdictCannotHideBehindChecks
+=== RUN   TestUnitAdversarialInvalidVerdictCannotHideBehindChecks/checks-only-v02
+=== RUN   TestUnitAdversarialInvalidVerdictCannotHideBehindChecks/verifier-invalid-kind
+    unit_adversarial_test.go:182: checks masked invalid verdict and executed I/O: completed/ reads=1 reviews=2
+=== RUN   TestUnitAdversarialInvalidVerdictCannotHideBehindChecks/model-invalid-kind-and-calls
+    unit_adversarial_test.go:182: checks masked invalid verdict and executed I/O: completed/ reads=1 reviews=2
+--- FAIL: TestUnitAdversarialInvalidVerdictCannotHideBehindChecks (0.06s)
+    --- PASS: TestUnitAdversarialInvalidVerdictCannotHideBehindChecks/checks-only-v02 (0.02s)
+    --- FAIL: TestUnitAdversarialInvalidVerdictCannotHideBehindChecks/verifier-invalid-kind (0.02s)
+    --- FAIL: TestUnitAdversarialInvalidVerdictCannotHideBehindChecks/model-invalid-kind-and-calls (0.02s)
+=== RUN   TestUnitAdversarialStopSettlesReturnedModelUsage
+=== RUN   TestUnitAdversarialStopSettlesReturnedModelUsage/pause
+=== RUN   TestUnitAdversarialStopSettlesReturnedModelUsage/cancel
+--- PASS: TestUnitAdversarialStopSettlesReturnedModelUsage (0.02s)
+    --- PASS: TestUnitAdversarialStopSettlesReturnedModelUsage/pause (0.01s)
+    --- PASS: TestUnitAdversarialStopSettlesReturnedModelUsage/cancel (0.01s)
+=== RUN   TestUnitAdversarialInactiveStopSettlesOrphanRequest
+=== RUN   TestUnitAdversarialInactiveStopSettlesOrphanRequest/pause
+    unit_adversarial_test.go:286: inactive pause published boundary without classifying orphan model exposure: run=suspended/human_pause request=in_flight settled=false reservation={RequestID:68c66d72d1aa50ec18d6d21a8571bdf0 RunID:be526d3cf5a135f49648158dac5c9831 Amount:772 Remaining:772 Settled:false Unknown:false Usage:{InputTokens:0 OutputTokens:0 Unknown:false} Accounts:[be526d3cf5a135f49648158dac5c9831]} accountUnknown=false sessionUnknown=false
+=== RUN   TestUnitAdversarialInactiveStopSettlesOrphanRequest/cancel
+    unit_adversarial_test.go:286: inactive cancel published boundary without classifying orphan model exposure: run=cancelled/cancelled request=in_flight settled=false reservation={RequestID:5bc581a0084a75fd4a45cd8eaa045d33 RunID:91a4b540cf09eca16c438ab909437e2b Amount:772 Remaining:772 Settled:false Unknown:false Usage:{InputTokens:0 OutputTokens:0 Unknown:false} Accounts:[91a4b540cf09eca16c438ab909437e2b]} accountUnknown=false sessionUnknown=false
+--- FAIL: TestUnitAdversarialInactiveStopSettlesOrphanRequest (0.02s)
+    --- FAIL: TestUnitAdversarialInactiveStopSettlesOrphanRequest/pause (0.01s)
+    --- FAIL: TestUnitAdversarialInactiveStopSettlesOrphanRequest/cancel (0.01s)
+=== RUN   TestUnitAdversarialInactivePauseCannotCompleteUnsettledEffect
+    unit_adversarial_test.go:336: inactive pause allowed unresolved write past finish: initial=suspended/human_pause final=completed/ opState=in_flight observed=true writes=1
+--- FAIL: TestUnitAdversarialInactivePauseCannotCompleteUnsettledEffect (0.03s)
+=== RUN   TestUnitAdversarialReconcileRejectsCrossScopeArtifact
+    unit_adversarial_test.go:359: cross-scope resolution accepted into run/session history: final=completed artifactsInLedger=false messages=[{ID:msg-d23840097504da2e4a9743d36ec0c7bad2b2ebb4c90c75ae0edc3bbde277e20d Origin:host_input Pinned:true Role:user Text:keep reconciled artifacts within the authenticated scope JSON:null ToolCalls:[] ToolCallID: OperationID: Artifacts:[]} {ID:msg-e016ecba9393bf601e623b335150c732b889a71449e5b1de4eebe48f35a3f56c Origin: Pinned:false Role:assistant Text: JSON:null ToolCalls:[{ID:call Name:write Arguments:{}}] ToolCallID: OperationID: Artifacts:[]} {ID:msg-59fa58b23b7a924ecb03df90b93ff9746fe353f4d8aaca79ff77ea1977b0f968 Origin: Pinned:false Role:tool Text:host observed status JSON:null ToolCalls:[] ToolCallID:call OperationID:678b1b4ce3b30c4fe98bc2d1709c65bf Artifacts:[{ID:foreign-evidence Scope:{Namespace:another-tenant Subject:bob} ContentType:text/plain Size:1 SHA256:digest Retention: Durable:false}]} {ID: Origin: Pinned:false Role:assistant Text:done JSON:null ToolCalls:[] ToolCallID: OperationID: Artifacts:[]}]
+--- FAIL: TestUnitAdversarialReconcileRejectsCrossScopeArtifact (0.03s)
+FAIL
+FAIL	github.com/crawford/agent-runtime	0.270s
+FAIL

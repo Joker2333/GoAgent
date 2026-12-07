@@ -1,0 +1,2 @@
+$ GOTOOLCHAIN=go1.23.12 GOOS=windows GOARCH=amd64 go build ./skills
+exit=0

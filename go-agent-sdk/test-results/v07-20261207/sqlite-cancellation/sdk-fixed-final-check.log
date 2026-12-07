@@ -1,0 +1,5 @@
+ok  	github.com/crawford/agent-runtime/adapters/sqlite	9.646s
+final_race_exit=0
+ok  	github.com/crawford/agent-runtime/adapters/sqlite	1.214s
+final_go123_exit=0
+vet_exit=0

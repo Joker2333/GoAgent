@@ -1,0 +1,7 @@
+go version go1.27.3 linux/arm64
+2026-12-07T10:58:23,690291506+00:00
+ok  	github.com/crawford/agent-runtime/adapters/sqlite	12.842s
+full_race_exit=0
+ok  	github.com/crawford/agent-runtime/adapters/sqlite	43.281s
+focused_race_exit=0
+2026-12-07T10:59:21,438250863+00:00

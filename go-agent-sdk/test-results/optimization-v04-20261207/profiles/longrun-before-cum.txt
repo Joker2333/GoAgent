@@ -1,0 +1,127 @@
+File: context-stress
+Build ID: ccb10ef0eaf8257fb3231c7c4c4c5f5221b3c4a2
+Type: cpu
+Time: 2026-12-07 03:07:38 UTC
+Duration: 604.85s, Total samples = 513.63s (84.92%)
+Showing nodes accounting for 442.18s, 86.09% of 513.63s total
+Dropped 857 nodes (cum <= 2.57s)
+      flat  flat%   sum%        cum   cum%
+     0.02s 0.0039% 0.0039%    389.60s 75.85%  main.(*observedStore).Update
+     0.03s 0.0058% 0.0097%    389.53s 75.84%  github.com/crawford/agent-runtime.(*MemoryStore).Update
+         0     0% 0.0097%    361.95s 70.47%  encoding/json.Marshal (inline)
+     0.01s 0.0019% 0.012%    361.95s 70.47%  encoding/json/v2.Marshal
+     0.01s 0.0019% 0.014%       361s 70.28%  main.(*observedStore).Update.func1
+         0     0% 0.014%    356.94s 69.49%  github.com/crawford/agent-runtime.checkStateBytes
+         0     0% 0.014%    343.26s 66.83%  encoding/json/v2.marshalEncode
+    32.04s  6.24%  6.25%    343.20s 66.82%  encoding/json/v2.makeStructArshaler.func2
+         0     0%  6.25%    340.64s 66.32%  github.com/crawford/agent-runtime.(*Engine).schedulerLoop
+     0.01s 0.0019%  6.25%    340.63s 66.32%  github.com/crawford/agent-runtime.(*Engine).schedule
+     0.47s 0.092%  6.35%    330.10s 64.27%  encoding/json/v2.makeMapArshaler.func2
+         0     0%  6.35%    304.92s 59.37%  github.com/crawford/agent-runtime.(*Engine).schedule.func1
+     1.93s  0.38%  6.72%    303.14s 59.02%  encoding/json/v2.makeSliceArshaler.func2
+     9.42s  1.83%  8.55%    243.80s 47.47%  encoding/json/v2.makeStringArshaler.func1
+   162.52s 31.64% 40.20%       228s 44.39%  encoding/json/internal/jsonwire.AppendQuote
+     0.06s 0.012% 40.21%    101.14s 19.69%  runtime.systemstack
+         0     0% 40.21%     87.77s 17.09%  runtime.gcBgMarkWorker
+         0     0% 40.21%     86.27s 16.80%  runtime.gcBgMarkWorker.func2
+     0.49s 0.095% 40.30%     86.18s 16.78%  runtime.gcDrain
+    82.87s 16.13% 56.44%     82.87s 16.13%  runtime.memmove
+         0     0% 56.44%     64.18s 12.50%  github.com/crawford/agent-runtime.(*controller).loop
+     0.02s 0.0039% 56.44%     60.32s 11.74%  runtime.growslice
+         0     0% 56.44%     58.55s 11.40%  github.com/crawford/agent-runtime.(*controller).commit
+     0.49s 0.095% 56.54%     54.61s 10.63%  slices.Grow[go.shape.[]uint8,go.shape.uint8] (inline)
+     0.01s 0.0019% 56.54%     53.66s 10.45%  github.com/crawford/agent-runtime.(*controller).commit.func1
+         0     0% 56.54%     48.17s  9.38%  runtime.gcDrainMarkWorkerIdle (inline)
+    10.70s  2.08% 58.62%     46.29s  9.01%  runtime.scanObject
+         0     0% 58.62%     43.10s  8.39%  github.com/crawford/agent-runtime.(*controller).observe
+     0.02s 0.0039% 58.63%     42.58s  8.29%  github.com/crawford/agent-runtime.cloneState
+         0     0% 58.63%     42.58s  8.29%  github.com/crawford/agent-runtime.clone[go.shape.92861ca2458679727f79e14248b488b6139ea43d96bff8ab4bcb5b326028a7b4]
+    21.38s  4.16% 62.79%     32.49s  6.33%  runtime.tryDeferToSpanScan
+    10.25s  2.00% 64.78%     27.82s  5.42%  github.com/crawford/agent-runtime.stateCloneSlice[go.shape.[]github.com/crawford/agent-runtime.Message,go.shape.de8307294afdee81e0315c7a36dd7a932d7174801c2446b1f0d03228e4959ea1] (inline)
+     0.01s 0.0019% 64.79%     24.86s  4.84%  runtime.gcDrainMarkWorkerDedicated (inline)
+     0.20s 0.039% 64.82%     24.74s  4.82%  github.com/crawford/agent-runtime.stateCloneMap[go.shape.string,go.shape.720714ffc90d9a774367730c80d830c49de12f3f041ef80e3ebb515763dfcb1d] (inline)
+     0.11s 0.021% 64.85%     24.22s  4.72%  github.com/crawford/agent-runtime.cloneCompactionRecord
+     0.06s 0.012% 64.86%     23.95s  4.66%  github.com/crawford/agent-runtime.cloneCompactionInput
+     0.04s 0.0078% 64.87%     23.42s  4.56%  runtime.markroot
+     0.06s 0.012% 64.88%     22.31s  4.34%  github.com/crawford/agent-runtime.cloneContextSnapshot
+         0     0% 64.88%     22.17s  4.32%  runtime.markroot.func1
+         0     0% 64.88%     21.08s  4.10%  github.com/crawford/agent-runtime.(*controller).next
+     3.42s  0.67% 65.54%     20.63s  4.02%  runtime.suspendG
+     0.57s  0.11% 65.65%     19.32s  3.76%  encoding/json/v2.makeMethodArshaler.func3
+         0     0% 65.65%     19.07s  3.71%  github.com/crawford/agent-runtime.(*controller).observeModel
+         0     0% 65.65%     18.60s  3.62%  bytes.Clone (inline)
+     0.70s  0.14% 65.79%     17.83s  3.47%  runtime.mallocgc
+     0.06s 0.012% 65.80%     17.04s  3.32%  github.com/crawford/agent-runtime.cloneModelRequest
+     0.13s 0.025% 65.83%     15.51s  3.02%  encoding/json/jsontext.(*Encoder).WriteValue (inline)
+     0.73s  0.14% 65.97%     15.38s  2.99%  encoding/json/jsontext.(*encoderState).WriteValue
+     0.10s 0.019% 65.99%     14.47s  2.82%  encoding/json/v2.makePointerArshaler.func2
+         0     0% 65.99%     14.21s  2.77%  main.(*observedStore).Load
+     0.01s 0.0019% 65.99%     14.20s  2.76%  github.com/crawford/agent-runtime.(*MemoryStore).Load
+     2.41s  0.47% 66.46%     13.46s  2.62%  github.com/crawford/agent-runtime.cloneMessage
+     0.11s 0.021% 66.48%     13.46s  2.62%  runtime.scanSpan
+         0     0% 66.48%     13.16s  2.56%  runtime.gcDrainMarkWorkerFractional (inline)
+     1.07s  0.21% 66.69%     12.88s  2.51%  runtime.makeslice
+     1.38s  0.27% 66.96%     12.54s  2.44%  encoding/json/jsontext.(*encoderState).reformatValue
+    12.35s  2.40% 69.36%     12.35s  2.40%  runtime.memclrNoHeapPointers
+     3.01s  0.59% 69.95%     12.14s  2.36%  runtime.scanObjectsSmall
+     2.68s  0.52% 70.47%     11.96s  2.33%  encoding/json/jsontext.(*encoderState).reformatObject
+         0     0% 70.47%     11.78s  2.29%  github.com/crawford/agent-runtime.(*controller).buildRequest
+         0     0% 70.47%     11.78s  2.29%  github.com/crawford/agent-runtime.(*controller).request (inline)
+    11.02s  2.15% 72.62%     11.02s  2.15%  runtime.nanotime (inline)
+     0.54s  0.11% 72.72%      9.80s  1.91%  github.com/crawford/agent-runtime.stateCloneMap[go.shape.string,go.shape.struct { Request github.com/crawford/agent-runtime.ModelRequest "json:\"request\""; SnapshotDigest string "json:\"snapshot_digest\""; Status string "json:\"status\""; Response github.com/crawford/agent-runtime.ModelResponse "json:\"response\""; Error *github.com/crawford/agent-runtime.RuntimeError "json:\"error,omitempty\""; EstimatedInputTokens int64 "json:\"estimated_input_tokens\""; UsageSettled bool "json:\"usage_settled\"" }] (inline)
+     0.41s  0.08% 72.80%      9.22s  1.80%  encoding/json/jsontext.(*Encoder).WriteToken (partial-inline)
+         0     0% 72.80%      9.20s  1.79%  github.com/crawford/agent-runtime.(*controller).launchModelRequest
+     3.31s  0.64% 73.45%      8.81s  1.72%  encoding/json/jsontext.(*encoderState).WriteToken
+     2.08s   0.4% 73.85%      8.68s  1.69%  github.com/crawford/agent-runtime.stateCloneSlice[go.shape.[]github.com/crawford/agent-runtime.ToolCall,go.shape.struct { ID string "json:\"id\""; Name string "json:\"name\""; Arguments encoding/json/jsontext.Value "json:\"arguments\"" }] (inline)
+     0.16s 0.031% 73.88%      8.49s  1.65%  github.com/crawford/agent-runtime.cloneState.func2 (inline)
+         0     0% 73.88%      8.03s  1.56%  github.com/crawford/agent-runtime.(*controller).observeTool
+     7.90s  1.54% 75.42%         8s  1.56%  reflect.Value.Field
+         0     0% 75.42%      7.45s  1.45%  github.com/crawford/agent-runtime.(*controller).observeAuthorized
+         0     0% 75.42%      7.42s  1.44%  github.com/crawford/agent-runtime.(*controller).consume
+         0     0% 75.42%      7.24s  1.41%  github.com/crawford/agent-runtime.(*controller).observePrepared
+     0.37s 0.072% 75.49%      7.19s  1.40%  github.com/crawford/agent-runtime.stateCloneSlice[go.shape.[]uint8,go.shape.uint8] (inline)
+     0.01s 0.0019% 75.49%      7.18s  1.40%  runtime.bgsweep
+     1.01s   0.2% 75.69%      7.15s  1.39%  runtime.sweepone
+         0     0% 75.69%      6.56s  1.28%  runtime.(*scavengerState).init.func2
+         0     0% 75.69%      6.56s  1.28%  runtime.(*scavengerState).run
+         0     0% 75.69%      6.56s  1.28%  runtime.bgscavenge
+         0     0% 75.69%      6.55s  1.28%  runtime.(*pageAlloc).scavenge
+     0.01s 0.0019% 75.69%      6.53s  1.27%  runtime.(*pageAlloc).scavenge.func1
+     0.01s 0.0019% 75.69%      6.52s  1.27%  runtime.(*pageAlloc).scavengeOne
+         0     0% 75.69%      6.14s  1.20%  runtime.sysUnused (inline)
+     0.01s 0.0019% 75.70%      6.12s  1.19%  runtime.sysUnusedOS
+     6.11s  1.19% 76.89%      6.11s  1.19%  runtime.madvise
+     2.38s  0.46% 77.35%      5.69s  1.11%  encoding/json/v2.isLegacyEmpty
+     5.27s  1.03% 78.38%      5.27s  1.03%  runtime.spanClass.sizeclass (inline)
+     0.34s 0.066% 78.44%      5.11s  0.99%  runtime.mallocgcSmallScanHeader
+     0.02s 0.0039% 78.45%      4.94s  0.96%  runtime.schedule
+     4.63s   0.9% 79.35%      4.74s  0.92%  reflect.Value.String
+     3.33s  0.65% 80.00%      4.73s  0.92%  runtime.findObject
+         0     0% 80.00%      4.53s  0.88%  github.com/crawford/agent-runtime.(*controller).state (inline)
+     0.16s 0.031% 80.03%      4.52s  0.88%  runtime.(*mcache).nextFree
+     0.21s 0.041% 80.07%      4.44s  0.86%  runtime.procyield (inline)
+     0.82s  0.16% 80.23%      4.24s  0.83%  runtime.(*sweepLocked).sweep
+     4.23s  0.82% 81.05%      4.23s  0.82%  encoding/json/internal/jsonwire.ConsumeWhitespace (inline)
+     4.23s  0.82% 81.87%      4.23s  0.82%  runtime.procyieldAsm
+         0     0% 81.87%      4.20s  0.82%  runtime.mcall
+     4.19s  0.82% 82.69%      4.19s  0.82%  runtime.futex
+     0.01s 0.0019% 82.69%      4.18s  0.81%  runtime.park_m
+     0.08s 0.016% 82.71%      4.17s  0.81%  runtime.(*mcache).refill
+     3.06s   0.6% 83.30%      4.12s   0.8%  runtime.typePointers.next
+     1.21s  0.24% 83.54%      3.76s  0.73%  runtime.greyobject
+     0.11s 0.021% 83.56%      3.62s   0.7%  runtime.findRunnable
+     3.36s  0.65% 84.21%      3.60s   0.7%  runtime.heapArenaOf (inline)
+         0     0% 84.21%      3.48s  0.68%  github.com/crawford/agent-runtime.(*controller).prepareMainContext
+     0.14s 0.027% 84.24%      3.36s  0.65%  github.com/crawford/agent-runtime.cloneToolCall (inline)
+     0.15s 0.029% 84.27%      3.30s  0.64%  reflect.Value.MapIndex
+     1.49s  0.29% 84.56%      3.09s   0.6%  runtime.mallocgcSmallNoScanSC3
+     0.03s 0.0058% 84.57%      2.98s  0.58%  runtime.mallocgcLarge
+     0.29s 0.056% 84.62%      2.95s  0.57%  reflect.Value.Len (inline)
+     0.21s 0.041% 84.66%      2.93s  0.57%  runtime.(*mcentral).cacheSpan
+         0     0% 84.66%      2.80s  0.55%  runtime.futexwakeup
+     2.73s  0.53% 85.20%      2.75s  0.54%  encoding/json/internal/jsonwire.ConsumeSimpleString (inline)
+     0.06s 0.012% 85.21%      2.71s  0.53%  runtime.notewakeup
+     1.24s  0.24% 85.45%      2.64s  0.51%  runtime.mallocgcSmallScanNoHeaderSC6
+         0     0% 85.45%      2.62s  0.51%  main.raw
+     0.73s  0.14% 85.59%      2.61s  0.51%  github.com/crawford/agent-runtime.stateCloneMap[go.shape.string,go.shape.228c7aa3ddb81f83823953be2cc779ae20040319a67cae5ca6e210e6c8c7662a] (inline)
+     2.56s   0.5% 86.09%      2.58s   0.5%  reflect.Value.lenNonSlice

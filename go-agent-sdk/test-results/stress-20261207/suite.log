@@ -1,0 +1,143 @@
+[2026-12-07T02:47:56.667390+00:00] START memory-c001: /home/ubuntu/go-agent-sdk/stress/concurrency/concurrency -store memory -concurrency 1 -tasks 64 -turns 4 -tool-bytes 1024 -io-delay 0s -timeout 4m -cpuprofile /home/ubuntu/go-agent-sdk/test-results/stress-20261207/memory-c001/cpu.pprof -out /home/ubuntu/go-agent-sdk/test-results/stress-20261207/memory-c001/result.json
+[2026-12-07T02:48:11.674509+00:00] RUN memory-c001 elapsed=15.0s rss=42.3MiB cpu=25.2s
+[2026-12-07T02:48:26.680988+00:00] RUN memory-c001 elapsed=30.0s rss=57.4MiB cpu=49.5s
+[2026-12-07T02:48:41.687776+00:00] RUN memory-c001 elapsed=45.0s rss=64.8MiB cpu=73.5s
+[2026-12-07T02:48:49.691449+00:00] END memory-c001 rc=0 reason=exited wall=53.0s peakRSS=83.3MiB
+[2026-12-07T02:48:49.692162+00:00] START memory-c008: /home/ubuntu/go-agent-sdk/stress/concurrency/concurrency -store memory -concurrency 8 -tasks 64 -turns 4 -tool-bytes 1024 -io-delay 0s -timeout 4m -cpuprofile /home/ubuntu/go-agent-sdk/test-results/stress-20261207/memory-c008/cpu.pprof -out /home/ubuntu/go-agent-sdk/test-results/stress-20261207/memory-c008/result.json
+[2026-12-07T02:49:04.699367+00:00] RUN memory-c008 elapsed=15.0s rss=47.3MiB cpu=24.9s
+[2026-12-07T02:49:19.706065+00:00] RUN memory-c008 elapsed=30.0s rss=46.3MiB cpu=49.0s
+[2026-12-07T02:49:34.712412+00:00] RUN memory-c008 elapsed=45.0s rss=71.6MiB cpu=72.5s
+[2026-12-07T02:49:35.713212+00:00] END memory-c008 rc=0 reason=exited wall=46.0s peakRSS=85.7MiB
+[2026-12-07T02:49:35.714280+00:00] START memory-c032: /home/ubuntu/go-agent-sdk/stress/concurrency/concurrency -store memory -concurrency 32 -tasks 64 -turns 4 -tool-bytes 1024 -io-delay 0s -timeout 4m -cpuprofile /home/ubuntu/go-agent-sdk/test-results/stress-20261207/memory-c032/cpu.pprof -out /home/ubuntu/go-agent-sdk/test-results/stress-20261207/memory-c032/result.json
+[2026-12-07T02:49:50.721486+00:00] RUN memory-c032 elapsed=15.0s rss=51.8MiB cpu=24.9s
+[2026-12-07T02:50:05.727971+00:00] RUN memory-c032 elapsed=30.0s rss=45.2MiB cpu=49.2s
+[2026-12-07T02:50:16.733383+00:00] END memory-c032 rc=0 reason=exited wall=41.0s peakRSS=85.5MiB
+[2026-12-07T02:50:16.733628+00:00] START memory-c064: /home/ubuntu/go-agent-sdk/stress/concurrency/concurrency -store memory -concurrency 64 -tasks 64 -turns 4 -tool-bytes 1024 -io-delay 0s -timeout 4m -cpuprofile /home/ubuntu/go-agent-sdk/test-results/stress-20261207/memory-c064/cpu.pprof -out /home/ubuntu/go-agent-sdk/test-results/stress-20261207/memory-c064/result.json
+[2026-12-07T02:50:31.740720+00:00] RUN memory-c064 elapsed=15.0s rss=53.4MiB cpu=24.7s
+[2026-12-07T02:50:46.747469+00:00] RUN memory-c064 elapsed=30.0s rss=42.0MiB cpu=48.7s
+[2026-12-07T02:50:53.750966+00:00] END memory-c064 rc=0 reason=exited wall=37.0s peakRSS=84.3MiB
+[2026-12-07T02:50:53.751753+00:00] START sqlite-c001: /home/ubuntu/go-agent-sdk/stress/concurrency/concurrency -store sqlite -concurrency 1 -tasks 16 -turns 4 -tool-bytes 1024 -io-delay 0s -timeout 5m -cpuprofile /home/ubuntu/go-agent-sdk/test-results/stress-20261207/sqlite-c001/cpu.pprof -out /home/ubuntu/go-agent-sdk/test-results/stress-20261207/sqlite-c001/result.json
+[2026-12-07T02:51:08.758733+00:00] RUN sqlite-c001 elapsed=15.0s rss=39.7MiB cpu=19.0s
+[2026-12-07T02:51:23.765302+00:00] RUN sqlite-c001 elapsed=30.0s rss=43.9MiB cpu=37.5s
+[2026-12-07T02:51:37.771958+00:00] END sqlite-c001 rc=0 reason=exited wall=44.0s peakRSS=50.0MiB
+[2026-12-07T02:51:37.773209+00:00] START sqlite-c008: /home/ubuntu/go-agent-sdk/stress/concurrency/concurrency -store sqlite -concurrency 8 -tasks 16 -turns 4 -tool-bytes 1024 -io-delay 0s -timeout 5m -cpuprofile /home/ubuntu/go-agent-sdk/test-results/stress-20261207/sqlite-c008/cpu.pprof -out /home/ubuntu/go-agent-sdk/test-results/stress-20261207/sqlite-c008/result.json
+[2026-12-07T02:51:52.780101+00:00] RUN sqlite-c008 elapsed=15.0s rss=39.8MiB cpu=18.8s
+[2026-12-07T02:52:07.786513+00:00] RUN sqlite-c008 elapsed=30.0s rss=44.6MiB cpu=37.1s
+[2026-12-07T02:52:09.787711+00:00] END sqlite-c008 rc=0 reason=exited wall=32.0s peakRSS=47.9MiB
+[2026-12-07T02:52:09.788503+00:00] START sqlite-c016: /home/ubuntu/go-agent-sdk/stress/concurrency/concurrency -store sqlite -concurrency 16 -tasks 16 -turns 4 -tool-bytes 1024 -io-delay 0s -timeout 5m -cpuprofile /home/ubuntu/go-agent-sdk/test-results/stress-20261207/sqlite-c016/cpu.pprof -out /home/ubuntu/go-agent-sdk/test-results/stress-20261207/sqlite-c016/result.json
+[2026-12-07T02:52:24.795697+00:00] RUN sqlite-c016 elapsed=15.0s rss=36.0MiB cpu=18.6s
+[2026-12-07T02:52:37.801793+00:00] END sqlite-c016 rc=0 reason=exited wall=28.0s peakRSS=47.8MiB
+[2026-12-07T02:52:37.802855+00:00] START memory-io-c032: /home/ubuntu/go-agent-sdk/stress/concurrency/concurrency -store memory -concurrency 32 -tasks 32 -turns 4 -tool-bytes 1024 -io-delay 20ms -timeout 4m -cpuprofile /home/ubuntu/go-agent-sdk/test-results/stress-20261207/memory-io-c032/cpu.pprof -out /home/ubuntu/go-agent-sdk/test-results/stress-20261207/memory-io-c032/result.json
+[2026-12-07T02:52:46.808153+00:00] END memory-io-c032 rc=0 reason=exited wall=9.0s peakRSS=45.8MiB
+[2026-12-07T02:52:46.809347+00:00] START memory-tree-c008: /home/ubuntu/go-agent-sdk/stress/concurrency/concurrency -store memory -concurrency 8 -tasks 8 -children 4 -turns 4 -tool-bytes 1024 -io-delay 10ms -timeout 5m -cpuprofile /home/ubuntu/go-agent-sdk/test-results/stress-20261207/memory-tree-c008/cpu.pprof -out /home/ubuntu/go-agent-sdk/test-results/stress-20261207/memory-tree-c008/result.json
+[2026-12-07T02:53:01.818483+00:00] RUN memory-tree-c008 elapsed=15.0s rss=43.8MiB cpu=25.8s
+[2026-12-07T02:53:02.819400+00:00] END memory-tree-c008 rc=0 reason=exited wall=16.0s peakRSS=59.1MiB
+[2026-12-07T02:53:02.820581+00:00] START context-memory-semantic-64: /home/ubuntu/go-agent-sdk/stress/context/context-stress -store memory -mode semantic -turns 64 -timeout 6m -duration 0 -step-delay 0 -payload-bytes 4096 -window 7000 -keep-recent 1 -siblings 2 -state-limit-bytes 268435456 -cpuprofile /home/ubuntu/go-agent-sdk/test-results/stress-20261207/context-memory-semantic-64/cpu.pprof -out /home/ubuntu/go-agent-sdk/test-results/stress-20261207/context-memory-semantic-64/result.json
+[2026-12-07T02:53:17.828196+00:00] RUN context-memory-semantic-64 elapsed=15.0s rss=77.0MiB cpu=22.6s
+[2026-12-07T02:53:32.834817+00:00] RUN context-memory-semantic-64 elapsed=30.0s rss=80.6MiB cpu=43.4s
+[2026-12-07T02:53:47.841302+00:00] RUN context-memory-semantic-64 elapsed=45.0s rss=129.1MiB cpu=63.9s
+[2026-12-07T02:54:02.847764+00:00] RUN context-memory-semantic-64 elapsed=60.0s rss=140.1MiB cpu=84.2s
+[2026-12-07T02:54:17.854375+00:00] RUN context-memory-semantic-64 elapsed=75.0s rss=215.6MiB cpu=104.1s
+[2026-12-07T02:54:32.860822+00:00] RUN context-memory-semantic-64 elapsed=90.0s rss=216.3MiB cpu=123.9s
+[2026-12-07T02:54:47.867570+00:00] RUN context-memory-semantic-64 elapsed=105.0s rss=238.1MiB cpu=143.6s
+[2026-12-07T02:55:02.874967+00:00] RUN context-memory-semantic-64 elapsed=120.1s rss=236.0MiB cpu=163.4s
+[2026-12-07T02:55:17.881589+00:00] RUN context-memory-semantic-64 elapsed=135.1s rss=204.8MiB cpu=183.0s
+[2026-12-07T02:55:25.885973+00:00] END context-memory-semantic-64 rc=0 reason=exited wall=143.1s peakRSS=332.3MiB
+[2026-12-07T02:55:25.887844+00:00] START context-memory-micro-64: /home/ubuntu/go-agent-sdk/stress/context/context-stress -store memory -mode micro -turns 64 -timeout 6m -duration 0 -step-delay 0 -payload-bytes 4096 -window 7000 -keep-recent 1 -siblings 2 -state-limit-bytes 268435456 -cpuprofile /home/ubuntu/go-agent-sdk/test-results/stress-20261207/context-memory-micro-64/cpu.pprof -out /home/ubuntu/go-agent-sdk/test-results/stress-20261207/context-memory-micro-64/result.json
+[2026-12-07T02:55:40.895147+00:00] RUN context-memory-micro-64 elapsed=15.0s rss=65.2MiB cpu=22.6s
+[2026-12-07T02:55:55.902096+00:00] RUN context-memory-micro-64 elapsed=30.0s rss=77.0MiB cpu=44.0s
+[2026-12-07T02:56:10.908553+00:00] RUN context-memory-micro-64 elapsed=45.0s rss=115.1MiB cpu=65.1s
+[2026-12-07T02:56:25.915535+00:00] RUN context-memory-micro-64 elapsed=60.0s rss=125.6MiB cpu=86.2s
+[2026-12-07T02:56:40.922090+00:00] RUN context-memory-micro-64 elapsed=75.0s rss=148.1MiB cpu=106.8s
+[2026-12-07T02:56:55.929007+00:00] RUN context-memory-micro-64 elapsed=90.0s rss=173.7MiB cpu=127.4s
+[2026-12-07T02:57:10.936443+00:00] RUN context-memory-micro-64 elapsed=105.0s rss=213.1MiB cpu=148.1s
+[2026-12-07T02:57:25.942892+00:00] RUN context-memory-micro-64 elapsed=120.1s rss=189.5MiB cpu=168.7s
+[2026-12-07T02:57:40.949669+00:00] RUN context-memory-micro-64 elapsed=135.1s rss=157.5MiB cpu=189.5s
+[2026-12-07T02:57:55.956515+00:00] RUN context-memory-micro-64 elapsed=150.1s rss=214.8MiB cpu=210.2s
+[2026-12-07T02:58:10.962797+00:00] RUN context-memory-micro-64 elapsed=165.1s rss=212.9MiB cpu=230.6s
+[2026-12-07T02:58:25.969376+00:00] RUN context-memory-micro-64 elapsed=180.1s rss=224.9MiB cpu=251.6s
+[2026-12-07T02:58:39.977233+00:00] END context-memory-micro-64 rc=0 reason=exited wall=194.1s peakRSS=321.2MiB
+[2026-12-07T02:58:39.978771+00:00] START context-memory-disabled-64: /home/ubuntu/go-agent-sdk/stress/context/context-stress -store memory -mode disabled -turns 64 -timeout 6m -duration 0 -step-delay 0 -payload-bytes 4096 -window 7000 -keep-recent 1 -siblings 2 -state-limit-bytes 268435456 -cpuprofile /home/ubuntu/go-agent-sdk/test-results/stress-20261207/context-memory-disabled-64/cpu.pprof -out /home/ubuntu/go-agent-sdk/test-results/stress-20261207/context-memory-disabled-64/result.json
+[2026-12-07T02:58:54.985896+00:00] RUN context-memory-disabled-64 elapsed=15.0s rss=58.8MiB cpu=22.5s
+[2026-12-07T02:59:09.992824+00:00] RUN context-memory-disabled-64 elapsed=30.0s rss=105.6MiB cpu=43.1s
+[2026-12-07T02:59:24.999222+00:00] RUN context-memory-disabled-64 elapsed=45.0s rss=100.1MiB cpu=63.3s
+[2026-12-07T02:59:28.001117+00:00] END context-memory-disabled-64 rc=0 reason=exited wall=48.0s peakRSS=149.5MiB
+[2026-12-07T02:59:28.001904+00:00] START context-sqlite-semantic-40: /home/ubuntu/go-agent-sdk/stress/context/context-stress -store sqlite -mode semantic -turns 40 -timeout 8m -duration 0 -step-delay 0 -payload-bytes 4096 -window 7000 -keep-recent 1 -siblings 2 -state-limit-bytes 268435456 -cpuprofile /home/ubuntu/go-agent-sdk/test-results/stress-20261207/context-sqlite-semantic-40/cpu.pprof -out /home/ubuntu/go-agent-sdk/test-results/stress-20261207/context-sqlite-semantic-40/result.json
+[2026-12-07T02:59:43.008935+00:00] RUN context-sqlite-semantic-40 elapsed=15.0s rss=38.2MiB cpu=18.8s
+[2026-12-07T02:59:58.015342+00:00] RUN context-sqlite-semantic-40 elapsed=30.0s rss=46.3MiB cpu=36.6s
+[2026-12-07T03:00:13.022209+00:00] RUN context-sqlite-semantic-40 elapsed=45.0s rss=53.7MiB cpu=54.2s
+[2026-12-07T03:00:28.028527+00:00] RUN context-sqlite-semantic-40 elapsed=60.0s rss=75.8MiB cpu=71.6s
+[2026-12-07T03:00:43.034988+00:00] RUN context-sqlite-semantic-40 elapsed=75.0s rss=65.9MiB cpu=88.9s
+[2026-12-07T03:00:58.041432+00:00] RUN context-sqlite-semantic-40 elapsed=90.0s rss=79.9MiB cpu=106.0s
+[2026-12-07T03:01:13.048002+00:00] RUN context-sqlite-semantic-40 elapsed=105.0s rss=60.2MiB cpu=123.1s
+[2026-12-07T03:01:28.054578+00:00] RUN context-sqlite-semantic-40 elapsed=120.1s rss=88.0MiB cpu=140.1s
+[2026-12-07T03:01:43.061114+00:00] RUN context-sqlite-semantic-40 elapsed=135.1s rss=75.2MiB cpu=157.1s
+[2026-12-07T03:01:58.067686+00:00] RUN context-sqlite-semantic-40 elapsed=150.1s rss=77.4MiB cpu=174.1s
+[2026-12-07T03:02:13.074199+00:00] RUN context-sqlite-semantic-40 elapsed=165.1s rss=98.7MiB cpu=191.0s
+[2026-12-07T03:02:28.080710+00:00] RUN context-sqlite-semantic-40 elapsed=180.1s rss=106.9MiB cpu=207.9s
+[2026-12-07T03:02:43.087436+00:00] RUN context-sqlite-semantic-40 elapsed=195.1s rss=75.9MiB cpu=224.8s
+[2026-12-07T03:02:58.099334+00:00] RUN context-sqlite-semantic-40 elapsed=210.1s rss=109.3MiB cpu=241.7s
+[2026-12-07T03:03:13.106145+00:00] RUN context-sqlite-semantic-40 elapsed=225.1s rss=108.1MiB cpu=258.5s
+[2026-12-07T03:03:28.112761+00:00] RUN context-sqlite-semantic-40 elapsed=240.1s rss=116.3MiB cpu=275.4s
+[2026-12-07T03:03:43.121345+00:00] RUN context-sqlite-semantic-40 elapsed=255.1s rss=86.9MiB cpu=292.1s
+[2026-12-07T03:03:58.128351+00:00] RUN context-sqlite-semantic-40 elapsed=270.1s rss=112.2MiB cpu=308.9s
+[2026-12-07T03:04:13.135048+00:00] RUN context-sqlite-semantic-40 elapsed=285.1s rss=131.6MiB cpu=325.7s
+[2026-12-07T03:04:28.141893+00:00] RUN context-sqlite-semantic-40 elapsed=300.1s rss=132.9MiB cpu=342.4s
+[2026-12-07T03:04:43.148486+00:00] RUN context-sqlite-semantic-40 elapsed=315.1s rss=156.9MiB cpu=359.2s
+[2026-12-07T03:04:58.155039+00:00] RUN context-sqlite-semantic-40 elapsed=330.2s rss=133.2MiB cpu=375.9s
+[2026-12-07T03:05:13.161710+00:00] RUN context-sqlite-semantic-40 elapsed=345.2s rss=145.3MiB cpu=392.6s
+[2026-12-07T03:05:28.168480+00:00] RUN context-sqlite-semantic-40 elapsed=360.2s rss=148.5MiB cpu=409.4s
+[2026-12-07T03:05:43.175480+00:00] RUN context-sqlite-semantic-40 elapsed=375.2s rss=149.2MiB cpu=425.9s
+[2026-12-07T03:05:58.186788+00:00] RUN context-sqlite-semantic-40 elapsed=390.2s rss=110.1MiB cpu=442.6s
+[2026-12-07T03:06:13.193761+00:00] RUN context-sqlite-semantic-40 elapsed=405.2s rss=156.2MiB cpu=459.3s
+[2026-12-07T03:06:28.200848+00:00] RUN context-sqlite-semantic-40 elapsed=420.2s rss=122.3MiB cpu=475.9s
+[2026-12-07T03:06:43.207668+00:00] RUN context-sqlite-semantic-40 elapsed=435.2s rss=224.3MiB cpu=492.7s
+[2026-12-07T03:06:58.214437+00:00] RUN context-sqlite-semantic-40 elapsed=450.2s rss=162.5MiB cpu=509.3s
+[2026-12-07T03:07:13.221229+00:00] RUN context-sqlite-semantic-40 elapsed=465.2s rss=113.5MiB cpu=526.0s
+[2026-12-07T03:07:28.230592+00:00] RUN context-sqlite-semantic-40 elapsed=480.2s rss=154.2MiB cpu=542.6s
+[2026-12-07T03:07:36.234825+00:00] END context-sqlite-semantic-40 rc=1 reason=exited wall=488.2s peakRSS=249.5MiB
+[2026-12-07T03:07:36.235951+00:00] START context-default-limit8: /home/ubuntu/go-agent-sdk/stress/context/context-stress -store memory -mode semantic -turns 30 -compact-limit 8 -timeout 45s -duration 0 -step-delay 0 -payload-bytes 4096 -window 7000 -keep-recent 1 -siblings 2 -state-limit-bytes 268435456 -cpuprofile /home/ubuntu/go-agent-sdk/test-results/stress-20261207/context-default-limit8/cpu.pprof -out /home/ubuntu/go-agent-sdk/test-results/stress-20261207/context-default-limit8/result.json
+[2026-12-07T03:07:38.238274+00:00] END context-default-limit8 rc=1 reason=exited wall=2.0s peakRSS=32.1MiB
+[2026-12-07T03:07:38.239509+00:00] START context-memory-10min: /home/ubuntu/go-agent-sdk/stress/context/context-stress -store memory -mode semantic -turns 100 -duration 10m -timeout 13m -step-delay 2s -siblings 1 -payload-bytes 2048 -window 12000 -keep-recent 2 -state-limit-bytes 268435456 -cpuprofile /home/ubuntu/go-agent-sdk/test-results/stress-20261207/context-memory-10min/cpu.pprof -out /home/ubuntu/go-agent-sdk/test-results/stress-20261207/context-memory-10min/result.json
+[2026-12-07T03:07:53.247286+00:00] RUN context-memory-10min elapsed=15.0s rss=19.8MiB cpu=0.6s
+[2026-12-07T03:08:08.254062+00:00] RUN context-memory-10min elapsed=30.0s rss=22.0MiB cpu=2.0s
+[2026-12-07T03:08:23.260553+00:00] RUN context-memory-10min elapsed=45.0s rss=26.0MiB cpu=4.3s
+[2026-12-07T03:08:38.267088+00:00] RUN context-memory-10min elapsed=60.0s rss=24.3MiB cpu=7.5s
+[2026-12-07T03:08:53.273692+00:00] RUN context-memory-10min elapsed=75.0s rss=30.5MiB cpu=11.8s
+[2026-12-07T03:09:08.280364+00:00] RUN context-memory-10min elapsed=90.0s rss=33.7MiB cpu=17.1s
+[2026-12-07T03:09:23.287198+00:00] RUN context-memory-10min elapsed=105.0s rss=36.0MiB cpu=23.9s
+[2026-12-07T03:09:38.293979+00:00] RUN context-memory-10min elapsed=120.1s rss=37.7MiB cpu=31.8s
+[2026-12-07T03:09:53.300719+00:00] RUN context-memory-10min elapsed=135.1s rss=35.3MiB cpu=40.3s
+[2026-12-07T03:10:08.307243+00:00] RUN context-memory-10min elapsed=150.1s rss=47.7MiB cpu=50.1s
+[2026-12-07T03:10:23.314101+00:00] RUN context-memory-10min elapsed=165.1s rss=49.0MiB cpu=61.0s
+[2026-12-07T03:10:38.320627+00:00] RUN context-memory-10min elapsed=180.1s rss=59.2MiB cpu=72.1s
+[2026-12-07T03:10:53.327723+00:00] RUN context-memory-10min elapsed=195.1s rss=61.9MiB cpu=84.5s
+[2026-12-07T03:11:08.336491+00:00] RUN context-memory-10min elapsed=210.1s rss=61.4MiB cpu=97.9s
+[2026-12-07T03:11:23.343574+00:00] RUN context-memory-10min elapsed=225.1s rss=61.8MiB cpu=111.9s
+[2026-12-07T03:11:38.350476+00:00] RUN context-memory-10min elapsed=240.1s rss=67.7MiB cpu=127.4s
+[2026-12-07T03:11:53.357251+00:00] RUN context-memory-10min elapsed=255.1s rss=73.1MiB cpu=143.3s
+[2026-12-07T03:12:08.363861+00:00] RUN context-memory-10min elapsed=270.1s rss=83.1MiB cpu=160.2s
+[2026-12-07T03:12:23.370889+00:00] RUN context-memory-10min elapsed=285.1s rss=93.9MiB cpu=178.0s
+[2026-12-07T03:12:38.377477+00:00] RUN context-memory-10min elapsed=300.1s rss=85.3MiB cpu=195.8s
+[2026-12-07T03:12:53.384456+00:00] RUN context-memory-10min elapsed=315.1s rss=92.5MiB cpu=214.7s
+[2026-12-07T03:13:08.391072+00:00] RUN context-memory-10min elapsed=330.2s rss=97.2MiB cpu=234.3s
+[2026-12-07T03:13:23.397989+00:00] RUN context-memory-10min elapsed=345.2s rss=72.7MiB cpu=254.4s
+[2026-12-07T03:13:38.404781+00:00] RUN context-memory-10min elapsed=360.2s rss=107.5MiB cpu=273.9s
+[2026-12-07T03:13:53.411336+00:00] RUN context-memory-10min elapsed=375.2s rss=98.7MiB cpu=294.1s
+[2026-12-07T03:14:08.417958+00:00] RUN context-memory-10min elapsed=390.2s rss=128.1MiB cpu=314.4s
+[2026-12-07T03:14:23.424425+00:00] RUN context-memory-10min elapsed=405.2s rss=126.1MiB cpu=334.8s
+[2026-12-07T03:14:38.431276+00:00] RUN context-memory-10min elapsed=420.2s rss=130.5MiB cpu=354.8s
+[2026-12-07T03:14:53.438433+00:00] RUN context-memory-10min elapsed=435.2s rss=150.1MiB cpu=374.6s
+[2026-12-07T03:15:08.445289+00:00] RUN context-memory-10min elapsed=450.2s rss=102.5MiB cpu=395.0s
+[2026-12-07T03:15:23.451916+00:00] RUN context-memory-10min elapsed=465.2s rss=115.4MiB cpu=415.5s
+[2026-12-07T03:15:38.459377+00:00] RUN context-memory-10min elapsed=480.2s rss=146.9MiB cpu=435.5s
+[2026-12-07T03:15:53.465932+00:00] RUN context-memory-10min elapsed=495.2s rss=152.4MiB cpu=455.7s
+[2026-12-07T03:16:08.472704+00:00] RUN context-memory-10min elapsed=510.2s rss=142.2MiB cpu=475.3s
+[2026-12-07T03:16:23.481014+00:00] RUN context-memory-10min elapsed=525.2s rss=137.8MiB cpu=495.8s
+[2026-12-07T03:16:38.487600+00:00] RUN context-memory-10min elapsed=540.2s rss=112.9MiB cpu=516.2s
+[2026-12-07T03:16:53.494177+00:00] RUN context-memory-10min elapsed=555.3s rss=159.6MiB cpu=536.7s
+[2026-12-07T03:17:08.500860+00:00] RUN context-memory-10min elapsed=570.3s rss=151.9MiB cpu=556.9s
+[2026-12-07T03:17:23.507326+00:00] RUN context-memory-10min elapsed=585.3s rss=147.5MiB cpu=576.9s
+[2026-12-07T03:17:38.513879+00:00] RUN context-memory-10min elapsed=600.3s rss=148.9MiB cpu=596.6s
+[2026-12-07T03:17:43.518198+00:00] END context-memory-10min rc=0 reason=exited wall=605.3s peakRSS=227.9MiB
+{"cases": 15, "nonzero_exit_cases": 2, "output": "test-results/stress-20261207"}

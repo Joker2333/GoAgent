@@ -1,0 +1,68 @@
+package sqlite
+
+import (
+    "context"
+    "database/sql"
+    "errors"
+    "strings"
+    "testing"
+
+    agent "github.com/crawford/agent-runtime"
+)
+
+// Only compiled with the diagnostic stdlib overlay. No sleeps or retries.
+// The gate stops automatic rollback immediately after Tx.done CAS, before it
+// acquires the driver connection lock. This is a legal scheduler preemption.
+func TestDiagnosisRollbackOrdering(t *testing.T) {
+    store, _ := openTest(t)
+    gate := &sql.DiagnosisRollbackGate{Entered: make(chan struct{}), Release: make(chan struct{})}
+    sql.DiagnosisSetRollbackGate(gate)
+    var beginCancelable bool
+    observe := func(ctx context.Context) { beginCancelable = ctx.Done() != nil }
+    sql.DiagnosisSetBeginHook(&observe)
+    released := false
+    defer func() {
+        if !released { close(gate.Release) }
+        sql.DiagnosisSetRollbackGate(nil)
+        sql.DiagnosisSetBeginHook(nil)
+    }()
+    ctx, cancel := context.WithCancel(context.Background())
+    defer cancel()
+    calls := 0
+    err := store.Update(ctx, func(state *agent.State) error {
+        calls++
+        addState(state, "must-not-persist")
+        cancel()
+        if beginCancelable {
+            <-gate.Entered // automatic rollback owns done, but SQLite is still in tx
+        }
+        return nil
+    })
+    if !errors.Is(err, context.Canceled) || calls != 1 {
+        t.Fatalf("Update error=%v callback calls=%d", err, calls)
+    }
+    t.Logf("Update returned; BeginTx cancellable=%v; rollback completion not implied by ErrTxDone", beginCancelable)
+    // Before rollback is released, current code exposes its old read snapshot
+    // and the next BEGIN errors. Ping SELECT 1 is not a transaction-state check.
+    updateCancelable := beginCancelable
+    _, loadErr := store.Load(context.Background())
+    t.Logf("immediate Load: %v", loadErr)
+    close(gate.Release)
+    released = true
+    sql.DiagnosisSetRollbackGate(nil)
+    if updateCancelable {
+        if loadErr == nil || !strings.Contains(loadErr.Error(), "cannot start a transaction within a transaction") {
+            t.Fatalf("expected deterministic nested transaction evidence, got %v", loadErr)
+        }
+        t.Fatalf("confirmed regression: Store returned before SQLite ROLLBACK; immediate Load failed: %v", loadErr)
+    }
+    if loadErr != nil { t.Fatal(loadErr) }
+    if err := store.Update(context.Background(), func(state *agent.State) error { state.NextCursor = 77; return nil }); err != nil {
+        t.Fatalf("immediate next Update: %v", err)
+    }
+    state, err := store.Load(context.Background())
+    if err != nil || len(state.Sessions) != 0 || state.NextCursor != 77 {
+        t.Fatalf("rollback/next commit state: %+v %v", state, err)
+    }
+    assertProjection(t, store, state)
+}

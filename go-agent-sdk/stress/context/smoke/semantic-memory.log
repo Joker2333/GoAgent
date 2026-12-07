@@ -1,0 +1,2 @@
+context-stress pass=false elapsed=3762.5ms turns=16 compact=15/15 failed=0 report=stress/context/smoke/semantic-memory.json data=stress/context/smoke/context-data-3346677396
+child_completed_parent_joined: root=completed/ child=completed/ link_closed=false

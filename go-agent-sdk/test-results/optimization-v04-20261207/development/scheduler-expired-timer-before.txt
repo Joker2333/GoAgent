@@ -1,0 +1,5 @@
+--- FAIL: TestSchedulerV04LoadErrorRetiresExpiredTimer (0.00s)
+    scheduler_error_v04_test.go:30: failed schedule retained stale timer 2026-12-07 04:25:37.616770719 +0000 UTC m=-0.994567531
+FAIL
+FAIL	github.com/crawford/agent-runtime	0.007s
+FAIL

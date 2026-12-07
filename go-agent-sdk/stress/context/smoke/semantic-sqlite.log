@@ -1,0 +1,4 @@
+progress elapsed=10.0s dispatched=18 requests=18 operations=18 compactions=7 history=73203B state_sample=0B heap=4179664B rss=31629312B gc=1768 goroutines=6
+progress elapsed=20.0s dispatched=24 requests=23 operations=24 compactions=10 history=99675B state_sample=0B heap=7352520B rss=48185344B gc=2877 goroutines=6
+context-stress pass=false elapsed=26706.2ms turns=12 compact=11/11 failed=0 report=stress/context/smoke/semantic-sqlite.json data=stress/context/smoke/context-data-4101296435
+child_completed_parent_joined: root=completed/ child=completed/ link_closed=false

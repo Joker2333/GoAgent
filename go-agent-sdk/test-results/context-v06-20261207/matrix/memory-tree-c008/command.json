@@ -1,0 +1,30 @@
+{
+  "name": "memory-tree-c008",
+  "command": [
+    "/home/ubuntu/sdk-v06/bin/concurrency",
+    "-store",
+    "memory",
+    "-concurrency",
+    "8",
+    "-tasks",
+    "8",
+    "-children",
+    "4",
+    "-turns",
+    "4",
+    "-tool-bytes",
+    "1024",
+    "-io-delay",
+    "10ms",
+    "-timeout",
+    "5m",
+    "-cpuprofile",
+    "/home/ubuntu/go-agent-sdk/test-results/context-v06-20261207/matrix/memory-tree-c008/cpu.pprof",
+    "-out",
+    "/home/ubuntu/go-agent-sdk/test-results/context-v06-20261207/matrix/memory-tree-c008/result.json"
+  ],
+  "started_at": "2026-12-07T06:37:18.768280+00:00",
+  "timeout_seconds": 360,
+  "rss_limit_mib": 8192,
+  "termination_reason": "exited"
+}

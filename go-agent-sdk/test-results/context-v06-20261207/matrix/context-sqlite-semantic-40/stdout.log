@@ -1,0 +1,12 @@
+progress elapsed=10.0s dispatched=32 requests=32 operations=34 compactions=14 history=144266B state_sample=0B heap=21469888B rss=68608000B gc=606 goroutines=7
+progress elapsed=20.0s dispatched=44 requests=42 operations=44 compactions=20 history=188856B state_sample=0B heap=35243528B rss=91934720B gc=890 goroutines=7
+progress elapsed=30.0s dispatched=50 requests=50 operations=52 compactions=23 history=220209B state_sample=0B heap=67060408B rss=124469248B gc=1087 goroutines=7
+progress elapsed=40.0s dispatched=56 requests=56 operations=58 compactions=26 history=246963B state_sample=0B heap=38051720B rss=108326912B gc=1255 goroutines=7
+progress elapsed=50.0s dispatched=62 requests=61 operations=62 compactions=29 history=269118B state_sample=0B heap=54271872B rss=140914688B gc=1392 goroutines=7
+progress elapsed=60.0s dispatched=66 requests=66 operations=66 compactions=31 history=286954B state_sample=0B heap=106593312B rss=199368704B gc=1517 goroutines=7
+progress elapsed=70.0s dispatched=70 requests=69 operations=70 compactions=33 history=304790B state_sample=0B heap=86354808B rss=168710144B gc=1628 goroutines=7
+progress elapsed=80.0s dispatched=73 requests=73 operations=74 compactions=35 history=322626B state_sample=0B heap=82202840B rss=176717824B gc=1736 goroutines=7
+progress elapsed=90.0s dispatched=76 requests=76 operations=77 compactions=36 history=336143B state_sample=0B heap=64297112B rss=176373760B gc=1827 goroutines=7
+progress elapsed=100.0s dispatched=79 requests=78 operations=80 compactions=38 history=349380B state_sample=20811638B heap=111556232B rss=191709184B gc=1915 goroutines=6
+progress elapsed=110.0s dispatched=82 requests=82 operations=82 compactions=39 history=358298B state_sample=0B heap=89267880B rss=207048704B gc=1997 goroutines=7
+context-stress pass=true elapsed=114278.9ms turns=40 compact=39/39 failed=0 report=/home/ubuntu/go-agent-sdk/test-results/context-v06-20261207/matrix/context-sqlite-semantic-40/result.json data=/home/ubuntu/go-agent-sdk/test-results/context-v06-20261207/matrix/context-sqlite-semantic-40/context-data-1358893926

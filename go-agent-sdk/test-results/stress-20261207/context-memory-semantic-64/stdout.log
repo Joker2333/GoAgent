@@ -1,0 +1,15 @@
+progress elapsed=10.0s dispatched=50 requests=49 operations=50 compactions=23 history=215610B state_sample=0B heap=21256944B rss=49827840B gc=1439 goroutines=5
+progress elapsed=20.0s dispatched=65 requests=64 operations=66 compactions=30 history=282635B state_sample=0B heap=71937552B rss=98320384B gc=2219 goroutines=5
+progress elapsed=30.0s dispatched=76 requests=75 operations=76 compactions=36 history=331544B state_sample=0B heap=27011600B rss=98856960B gc=2643 goroutines=5
+progress elapsed=40.0s dispatched=83 requests=83 operations=84 compactions=40 history=367216B state_sample=0B heap=68015368B rss=122871808B gc=3031 goroutines=5
+progress elapsed=50.0s dispatched=90 requests=90 operations=90 compactions=43 history=394250B state_sample=0B heap=85583640B rss=116502528B gc=3393 goroutines=5
+progress elapsed=60.0s dispatched=96 requests=96 operations=97 compactions=46 history=421004B state_sample=0B heap=93249568B rss=144171008B gc=3713 goroutines=5
+progress elapsed=70.0s dispatched=102 requests=101 operations=102 compactions=49 history=447478B state_sample=0B heap=137949632B rss=193802240B gc=3953 goroutines=5
+progress elapsed=80.0s dispatched=106 requests=106 operations=108 compactions=51 history=469913B state_sample=0B heap=111150072B rss=191508480B gc=4215 goroutines=5
+progress elapsed=90.0s dispatched=111 requests=110 operations=112 compactions=54 history=492068B state_sample=0B heap=145258448B rss=195903488B gc=4408 goroutines=5
+progress elapsed=100.0s dispatched=116 requests=116 operations=116 compactions=56 history=509904B state_sample=0B heap=115502968B rss=243019776B gc=4619 goroutines=5
+progress elapsed=110.0s dispatched=119 requests=119 operations=120 compactions=58 history=527740B state_sample=0B heap=105995024B rss=218632192B gc=4825 goroutines=5
+progress elapsed=120.0s dispatched=123 requests=122 operations=124 compactions=59 history=545576B state_sample=0B heap=168455456B rss=225808384B gc=5004 goroutines=5
+progress elapsed=130.0s dispatched=126 requests=126 operations=127 compactions=61 history=559093B state_sample=0B heap=136224864B rss=275816448B gc=5178 goroutines=5
+progress elapsed=140.0s dispatched=130 requests=130 operations=130 compactions=63 history=572505B state_sample=0B heap=122559032B rss=225886208B gc=5356 goroutines=5
+context-stress pass=true elapsed=142273.7ms turns=64 compact=63/63 failed=0 report=/home/ubuntu/go-agent-sdk/test-results/stress-20261207/context-memory-semantic-64/result.json data=/home/ubuntu/go-agent-sdk/test-results/stress-20261207/context-memory-semantic-64/context-data-3104392325

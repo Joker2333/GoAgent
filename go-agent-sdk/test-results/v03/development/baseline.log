@@ -1,0 +1,7 @@
+ok  	github.com/crawford/agent-runtime	(cached)
+ok  	github.com/crawford/agent-runtime/adapters/artifact	(cached)
+ok  	github.com/crawford/agent-runtime/adapters/openai	(cached)
+ok  	github.com/crawford/agent-runtime/adapters/sqlite	(cached)
+?   	github.com/crawford/agent-runtime/examples/demo	[no test files]
+?   	github.com/crawford/agent-runtime/examples/v02	[no test files]
+ok  	github.com/crawford/agent-runtime/integration	(cached)

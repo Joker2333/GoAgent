@@ -1,0 +1,27 @@
+flowchart TB
+    Host["宿主：身份、Agent 角色、能力上限"] --> Main["主 Run controller"]
+    Main --> Context["ContextManager：只构造请求视图"]
+    Context --> Requests["RequestDispatcher：main / compact / supervisor"]
+    Requests --> Models["已注册的模型客户端"]
+    Models --> Main
+    Main --> Gateway["唯一 ToolGateway：校验、授权、审批、记账"]
+    Gateway --> External["外部业务工具"]
+    Gateway --> Orch["Orchestrator：spawn / send / wait / close"]
+    Orch --> Child["子 Run controller：独立历史与上下文视图"]
+    Child --> Context
+    Child --> Gateway
+    Requests --> Budget["RootBudget：全树原子准入与结算"]
+    Gateway --> Budget
+    Orch --> State["SQLite：Run 树、等待记录、持久调度意图"]
+    Gateway --> State
+    Budget --> State
+    State -. "规范历史与操作事实" .-> Context
+    Context --> Views["ContextView / CompactionRecord"]
+    Views --> State
+    External --> Gateway
+    classDef trusted fill:#e8f1ff,stroke:#3066a6,color:#163553
+    classDef data fill:#eef7ed,stroke:#51844e,color:#234c26
+    classDef external fill:#fff3e6,stroke:#b87933,color:#69451b
+    class Main,Child,Gateway,Orch,Requests,Budget,Context trusted
+    class State,Views data
+    class Models,External external

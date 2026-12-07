@@ -1,0 +1,62 @@
+{
+  "cwd": "/home/ubuntu/go-agent-sdk",
+  "notes": [
+    "Supplementary compatibility/performance checks, sequential after the main matrix. Same optimized runtime; optional BoundaryStore capability hidden by wrapper. Single run, not an isolated-causality estimate."
+  ],
+  "cases": [
+    {
+      "name": "memory-c064-legacy-observer",
+      "command": [
+        "/home/ubuntu/go-agent-sdk/stress/concurrency/concurrency",
+        "-legacy-observer",
+        "-store",
+        "memory",
+        "-concurrency",
+        "64",
+        "-tasks",
+        "64",
+        "-turns",
+        "4",
+        "-tool-bytes",
+        "1024",
+        "-io-delay",
+        "0s",
+        "-timeout",
+        "4m",
+        "-cpuprofile",
+        "/home/ubuntu/go-agent-sdk/test-results/optimization-v04-20261207/supplementary/memory-c064-legacy-observer/cpu.pprof",
+        "-out",
+        "/home/ubuntu/go-agent-sdk/test-results/optimization-v04-20261207/supplementary/memory-c064-legacy-observer/result.json"
+      ],
+      "timeout_seconds": 300,
+      "rss_limit_mib": 8192
+    },
+    {
+      "name": "sqlite-c016-legacy-observer",
+      "command": [
+        "/home/ubuntu/go-agent-sdk/stress/concurrency/concurrency",
+        "-legacy-observer",
+        "-store",
+        "sqlite",
+        "-concurrency",
+        "16",
+        "-tasks",
+        "16",
+        "-turns",
+        "4",
+        "-tool-bytes",
+        "1024",
+        "-io-delay",
+        "0s",
+        "-timeout",
+        "5m",
+        "-cpuprofile",
+        "/home/ubuntu/go-agent-sdk/test-results/optimization-v04-20261207/supplementary/sqlite-c016-legacy-observer/cpu.pprof",
+        "-out",
+        "/home/ubuntu/go-agent-sdk/test-results/optimization-v04-20261207/supplementary/sqlite-c016-legacy-observer/result.json"
+      ],
+      "timeout_seconds": 360,
+      "rss_limit_mib": 8192
+    }
+  ]
+}

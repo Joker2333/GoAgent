@@ -1,0 +1,5 @@
+go version go1.27.3 linux/arm64
+2026-12-07T10:53:47,865856653+00:00
+ok  	github.com/crawford/agent-runtime/adapters/sqlite	4.367s	coverage: 3.4% of statements in ./...
+2026-12-07T10:53:52,858209152+00:00
+exit=0

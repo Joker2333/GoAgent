@@ -1,0 +1,29 @@
+Toolkit public API FINAL (implemented and go test ./toolkit compiles)
+import "github.com/crawford/agent-runtime/toolkit"
+func New(Config) (*Toolkit, error)
+func (*Toolkit) Tools() []agent.Tool
+func (*Toolkit) Close() error
+Config{Root string, AllowWrites bool, AllowShell bool,
+ MaxReadBytes int64, MaxWriteBytes int64, MaxOutputBytes int,
+ MaxEntries int, MaxDepth int, ShellTimeout time.Duration, ShellEnv []string}
+Root required clean absolute existing directory, no symlink components. Linux supported; other OS New fails closed.
+Default tools toolkit_read, toolkit_list, toolkit_glob, toolkit_grep (agent.ReadOnly).
+AllowWrites adds toolkit_write, toolkit_edit (agent.NonIdempotent).
+AllowShell separately adds toolkit_shell (agent.NonIdempotent).
+All tool Version = "v1" (exported toolkit.Version).
+No Authorizer installed, no auto-approval; original Engine Gateway used. CLI RequireApproval for NonIdempotent is appropriate.
+Tools() returns []agent.Tool, iterate .Definition() for ToolRef/agent declarations.
+Params:
+ read {path:string}
+ list {path?:string default "."}
+ glob {pattern:string, path?:string default "."} Go path.Match on full root-relative path, no ** extension
+ grep {query:string(nonempty literal), path?:string default "."}
+ write {path:string, content:string, exactly one of expected_sha256:lowercase64hex OR create_only:true}
+ edit {path:string, old:nonemptystring, new:string, expected_sha256:lowercase64hex}; exactly one occurrence including overlaps
+ shell {command:absolute executable path, args?:[]string max256, cwd?:string default "."}; no implicit /bin/sh expansion.
+All object schemas additionalProperties:false. Read results JSON content,sha256,bytes,complete:true; search JSON complete/reasons and entries or matches; write JSON committed/durable/sha256/bytes; shell JSON output/exit_code/truncated/complete.
+ShellEnv is EXACT explicit environment default empty; shell is NOT sandbox, Root only cwd; may use host/network. Shell timeout default30s, cancellation kills process group.
+Detailed API: /home/ubuntu/sdk-v05/results/toolkit-api.md
+Tests in progress; final /home/ubuntu/sdk-v05/results/toolkit-agent.md.
+
+UPDATE FINAL: Config now additionally has Version string. Empty -> toolkit.Version ("v1"). Nonempty is used exactly as Definition().Version; max128 bytes, trimmed, no NUL/CR/LF. CLI -toolkit-version should set this. Same Version MUST preserve all host config semantics (Root including actual target, AllowWrites/AllowShell, ShellEnv values, limits, timeout). Reopen a durable Store after config change => rotate Version and Agent definition version/refs. No Root/env secret plaintext is emitted in Definition. Tools do not authorize themselves. No auto-fingerprint is claimed; host owns config immutability.

@@ -1,0 +1,80 @@
+=== RUN   TestStdioFixture
+--- PASS: TestStdioFixture (0.00s)
+=== RUN   TestInitializationPaginationFrozenAndStderr
+--- PASS: TestInitializationPaginationFrozenAndStderr (0.01s)
+=== RUN   TestInitializationRejectionAndTimeout
+=== RUN   TestInitializationRejectionAndTimeout/version
+=== RUN   TestInitializationRejectionAndTimeout/capability
+=== RUN   TestInitializationRejectionAndTimeout/capability_bad
+=== RUN   TestInitializationRejectionAndTimeout/init_hang
+--- PASS: TestInitializationRejectionAndTimeout (0.07s)
+    --- PASS: TestInitializationRejectionAndTimeout/version (0.01s)
+    --- PASS: TestInitializationRejectionAndTimeout/capability (0.01s)
+    --- PASS: TestInitializationRejectionAndTimeout/capability_bad (0.01s)
+    --- PASS: TestInitializationRejectionAndTimeout/init_hang (0.05s)
+=== RUN   TestDiscoveryRejectsAmbiguityAndBounds
+=== RUN   TestDiscoveryRejectsAmbiguityAndBounds/duplicate
+=== RUN   TestDiscoveryRejectsAmbiguityAndBounds/unsafe
+=== RUN   TestDiscoveryRejectsAmbiguityAndBounds/collision
+=== RUN   TestDiscoveryRejectsAmbiguityAndBounds/loop
+=== RUN   TestDiscoveryRejectsAmbiguityAndBounds/endless
+=== RUN   TestDiscoveryRejectsAmbiguityAndBounds/tools
+=== RUN   TestDiscoveryRejectsAmbiguityAndBounds/bytes
+--- PASS: TestDiscoveryRejectsAmbiguityAndBounds (0.06s)
+    --- PASS: TestDiscoveryRejectsAmbiguityAndBounds/duplicate (0.01s)
+    --- PASS: TestDiscoveryRejectsAmbiguityAndBounds/unsafe (0.01s)
+    --- PASS: TestDiscoveryRejectsAmbiguityAndBounds/collision (0.01s)
+    --- PASS: TestDiscoveryRejectsAmbiguityAndBounds/loop (0.01s)
+    --- PASS: TestDiscoveryRejectsAmbiguityAndBounds/endless (0.01s)
+    --- PASS: TestDiscoveryRejectsAmbiguityAndBounds/tools (0.01s)
+    --- PASS: TestDiscoveryRejectsAmbiguityAndBounds/bytes (0.01s)
+=== RUN   TestBusinessErrorsAndProtocolErrorsDiffer
+--- PASS: TestBusinessErrorsAndProtocolErrorsDiffer (0.01s)
+=== RUN   TestInvalidResultsAreUnknown
+=== RUN   TestInvalidResultsAreUnknown/structured_bad
+=== RUN   TestInvalidResultsAreUnknown/result_big
+=== RUN   TestInvalidResultsAreUnknown/missing_content
+=== RUN   TestInvalidResultsAreUnknown/null_result
+--- PASS: TestInvalidResultsAreUnknown (0.03s)
+    --- PASS: TestInvalidResultsAreUnknown/structured_bad (0.01s)
+    --- PASS: TestInvalidResultsAreUnknown/result_big (0.01s)
+    --- PASS: TestInvalidResultsAreUnknown/missing_content (0.01s)
+    --- PASS: TestInvalidResultsAreUnknown/null_result (0.01s)
+=== RUN   TestTransportDeathAndBadFramesAreUnknownNoRetry
+=== RUN   TestTransportDeathAndBadFramesAreUnknownNoRetry/death
+=== RUN   TestTransportDeathAndBadFramesAreUnknownNoRetry/bad
+=== RUN   TestTransportDeathAndBadFramesAreUnknownNoRetry/oversize
+=== RUN   TestTransportDeathAndBadFramesAreUnknownNoRetry/truncated
+=== RUN   TestTransportDeathAndBadFramesAreUnknownNoRetry/batch
+=== RUN   TestTransportDeathAndBadFramesAreUnknownNoRetry/duplicate_key
+=== RUN   TestTransportDeathAndBadFramesAreUnknownNoRetry/both
+=== RUN   TestTransportDeathAndBadFramesAreUnknownNoRetry/bad_id
+--- PASS: TestTransportDeathAndBadFramesAreUnknownNoRetry (0.12s)
+    --- PASS: TestTransportDeathAndBadFramesAreUnknownNoRetry/death (0.01s)
+    --- PASS: TestTransportDeathAndBadFramesAreUnknownNoRetry/bad (0.01s)
+    --- PASS: TestTransportDeathAndBadFramesAreUnknownNoRetry/oversize (0.06s)
+    --- PASS: TestTransportDeathAndBadFramesAreUnknownNoRetry/truncated (0.01s)
+    --- PASS: TestTransportDeathAndBadFramesAreUnknownNoRetry/batch (0.01s)
+    --- PASS: TestTransportDeathAndBadFramesAreUnknownNoRetry/duplicate_key (0.01s)
+    --- PASS: TestTransportDeathAndBadFramesAreUnknownNoRetry/both (0.01s)
+    --- PASS: TestTransportDeathAndBadFramesAreUnknownNoRetry/bad_id (0.01s)
+=== RUN   TestCancellationNotificationLateResponseAndNoRetry
+--- PASS: TestCancellationNotificationLateResponseAndNoRetry (0.19s)
+=== RUN   TestConcurrentIDRouting
+--- PASS: TestConcurrentIDRouting (0.15s)
+=== RUN   TestServerRequestMethodErrorAndNoImplicitAuthority
+--- PASS: TestServerRequestMethodErrorAndNoImplicitAuthority (0.01s)
+=== RUN   TestListChangedInvalidatesFrozenTools
+--- PASS: TestListChangedInvalidatesFrozenTools (0.01s)
+=== RUN   TestCloseConcurrentAndLifetimeContext
+=== RUN   TestCloseConcurrentAndLifetimeContext/false
+=== RUN   TestCloseConcurrentAndLifetimeContext/true
+--- PASS: TestCloseConcurrentAndLifetimeContext (0.02s)
+    --- PASS: TestCloseConcurrentAndLifetimeContext/false (0.01s)
+    --- PASS: TestCloseConcurrentAndLifetimeContext/true (0.01s)
+=== RUN   TestLocalBoundsAndValidationNoDispatch
+--- PASS: TestLocalBoundsAndValidationNoDispatch (0.01s)
+=== RUN   TestStrictJSONGuards
+--- PASS: TestStrictJSONGuards (0.00s)
+PASS
+ok  	github.com/crawford/agent-runtime/adapters/mcp	0.685s

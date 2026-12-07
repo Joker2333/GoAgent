@@ -1,0 +1,140 @@
+SQLite adapter conservative optimization — final scoped validation
+Scope: /home/ubuntu/go-agent-sdk/adapters/sqlite/ only. No root Go files modified by this agent; no services, dependencies, real LLMs, quota changes or main workload matrix.
+
+Implementation:
+- Schema 2, WAL/FULL, lifetime cross-process ownership locks, serialized arbitrary callbacks, full snapshots and decodeState validation remain in place. UpgradeState migration path is retained; reads do not repair legacy waits or reconstruct missing persisted maps.
+- A pinned SQLite connection keeps PRAGMA data_version meaningful; total_changes catches writes on that same connection. Canceled/discarded/replaced connections invalidate cached revisions. External changes/corruption force fresh validated reads; failed reads never return an older cache value.
+- Committed decoded cache is detached from callback-owned graphs and published only after SQL Commit. Load returns State.Clone; LoadBoundary returns Boundary.Clone. Warm reads use one SQL version query, not a full snapshot fetch/decode. A miss is anchored to a read transaction before version/snapshot decoding.
+- operation_journal upserts/deletes only changed operations; audit_events replaces only changed/removed ordinals. Arbitrary historical event edits, cursor swaps, append, truncation and deletion remain supported. Fresh/external revisions conservatively rebuild projections on the next Update.
+- Active boundary subscriptions are compared via Hub.Keys and concrete detached boundary values after successful Commit. No rollback/error notification; Close wakes all watchers; cancel releases registrations. Watch is an in-process hint, not monitoring of unsupported writers bypassing Open's lock.
+- Deferred SQL COMMIT failure is explicitly rolled back because database/sql considers Tx done even when SQLite leaves a transaction open. Failed/uncertain commit invalidates the cache and never publishes notifications.
+
+Limitations:
+- This remains a full snapshot Store, NOT a completed record-level Store. Each successful Update still marshals and validates/decodes the entire snapshot, and dirty projection detection scans old/new collections. Load still clones all persisted State data; cache memory retains one committed decoded State per Store. The first read after open/external change decodes the full snapshot.
+- Benchmarks below are same-binary deterministic local synthetic controls, not a real-model or end-to-end throughput claim. Before paths preserve the old snapshot read/full projection rewrite algorithms with the same pinned connection, SQLite driver, WAL/FULL and fixtures; After paths use the production implementation. Snapshot sizes are explicitly reported. Short repeated measurements are descriptive, not a statistical confidence interval.
+
+Final commands and raw output follow. Earlier sqlite-benchmark.txt was an exploratory run (partially overlapped race) and is superseded by the final benchmark below.
+
+Mon Dec  7 04:20:57 UTC 2026
+go version go1.27.3 linux/arm64
+
+COMMAND: go test -race ./adapters/sqlite -count=5 -timeout=180s
+ok  	github.com/crawford/agent-runtime/adapters/sqlite	20.756s
+
+COMMAND: go vet ./adapters/sqlite
+
+COMMAND: go test ./adapters/sqlite -run ^$ -bench BenchmarkSQLiteConservative -benchmem -benchtime=500ms -count=3
+goos: linux
+goarch: arm64
+pkg: github.com/crawford/agent-runtime/adapters/sqlite
+BenchmarkSQLiteConservative/Small/FullLoad/Before-6         	     894	    643518 ns/op	     33170 snapshot_bytes	  210481 B/op	     287 allocs/op
+BenchmarkSQLiteConservative/Small/FullLoad/Before-6         	     903	    667780 ns/op	     33170 snapshot_bytes	  210571 B/op	     288 allocs/op
+BenchmarkSQLiteConservative/Small/FullLoad/Before-6         	     895	    644791 ns/op	     33170 snapshot_bytes	  210600 B/op	     288 allocs/op
+BenchmarkSQLiteConservative/Small/FullLoad/After-6          	   11622	     51781 ns/op	     33170 snapshot_bytes	   31632 B/op	     122 allocs/op
+BenchmarkSQLiteConservative/Small/FullLoad/After-6          	   11335	     50727 ns/op	     33170 snapshot_bytes	   31632 B/op	     122 allocs/op
+BenchmarkSQLiteConservative/Small/FullLoad/After-6          	   11895	     50742 ns/op	     33170 snapshot_bytes	   31632 B/op	     122 allocs/op
+BenchmarkSQLiteConservative/Small/BoundaryRead/Before-6     	     897	    986565 ns/op	     33170 snapshot_bytes	  210692 B/op	     288 allocs/op
+BenchmarkSQLiteConservative/Small/BoundaryRead/Before-6     	     368	   1522842 ns/op	     33170 snapshot_bytes	  210588 B/op	     288 allocs/op
+BenchmarkSQLiteConservative/Small/BoundaryRead/Before-6     	     787	    788648 ns/op	     33170 snapshot_bytes	  210757 B/op	     289 allocs/op
+BenchmarkSQLiteConservative/Small/BoundaryRead/After-6      	   22570	     30453 ns/op	     33170 snapshot_bytes	    2210 B/op	      25 allocs/op
+BenchmarkSQLiteConservative/Small/BoundaryRead/After-6      	   20268	     26923 ns/op	     33170 snapshot_bytes	    2210 B/op	      25 allocs/op
+BenchmarkSQLiteConservative/Small/BoundaryRead/After-6      	   21926	     26874 ns/op	     33170 snapshot_bytes	    2210 B/op	      25 allocs/op
+BenchmarkSQLiteConservative/Small/UpdateMetadata/Before-6   	     124	   4105212 ns/op	     33170 snapshot_bytes	  640235 B/op	    1989 allocs/op
+BenchmarkSQLiteConservative/Small/UpdateMetadata/Before-6   	     163	   3729361 ns/op	     33170 snapshot_bytes	  641916 B/op	    1990 allocs/op
+BenchmarkSQLiteConservative/Small/UpdateMetadata/Before-6   	     160	   4186466 ns/op	     33170 snapshot_bytes	  641740 B/op	    1990 allocs/op
+BenchmarkSQLiteConservative/Small/UpdateMetadata/After-6    	     382	   1863403 ns/op	     33170 snapshot_bytes	  257982 B/op	     529 allocs/op
+BenchmarkSQLiteConservative/Small/UpdateMetadata/After-6    	     369	   1561004 ns/op	     33170 snapshot_bytes	  256747 B/op	     530 allocs/op
+BenchmarkSQLiteConservative/Small/UpdateMetadata/After-6    	     386	   1668174 ns/op	     33170 snapshot_bytes	  257453 B/op	     529 allocs/op
+BenchmarkSQLiteConservative/Small/UpdateOperationAudit/Before-6         	     162	   3728807 ns/op	     33170 snapshot_bytes	  642619 B/op	    1991 allocs/op
+BenchmarkSQLiteConservative/Small/UpdateOperationAudit/Before-6         	     147	   3657422 ns/op	     33170 snapshot_bytes	  641175 B/op	    1988 allocs/op
+BenchmarkSQLiteConservative/Small/UpdateOperationAudit/Before-6         	     159	   4041729 ns/op	     33170 snapshot_bytes	  641710 B/op	    1991 allocs/op
+BenchmarkSQLiteConservative/Small/UpdateOperationAudit/After-6          	     362	   1647107 ns/op	     33170 snapshot_bytes	  263314 B/op	     572 allocs/op
+BenchmarkSQLiteConservative/Small/UpdateOperationAudit/After-6          	     345	   1579584 ns/op	     33170 snapshot_bytes	  262036 B/op	     572 allocs/op
+BenchmarkSQLiteConservative/Small/UpdateOperationAudit/After-6          	     387	   1510923 ns/op	     33170 snapshot_bytes	  259888 B/op	     571 allocs/op
+BenchmarkSQLiteConservative/Medium/FullLoad/Before-6                    	      73	   8187281 ns/op	    599328 snapshot_bytes	 3394371 B/op	    3201 allocs/op
+BenchmarkSQLiteConservative/Medium/FullLoad/Before-6                    	      68	   7990138 ns/op	    599328 snapshot_bytes	 3393975 B/op	    3199 allocs/op
+BenchmarkSQLiteConservative/Medium/FullLoad/Before-6                    	      57	   9448987 ns/op	    599328 snapshot_bytes	 3393844 B/op	    3199 allocs/op
+BenchmarkSQLiteConservative/Medium/FullLoad/After-6                     	    1718	    331137 ns/op	    599328 snapshot_bytes	  351877 B/op	    1259 allocs/op
+BenchmarkSQLiteConservative/Medium/FullLoad/After-6                     	    1650	    338855 ns/op	    599328 snapshot_bytes	  351878 B/op	    1259 allocs/op
+BenchmarkSQLiteConservative/Medium/FullLoad/After-6                     	    1588	    339071 ns/op	    599328 snapshot_bytes	  351877 B/op	    1259 allocs/op
+BenchmarkSQLiteConservative/Medium/BoundaryRead/Before-6                	      73	   8028504 ns/op	    599328 snapshot_bytes	 3393119 B/op	    3195 allocs/op
+BenchmarkSQLiteConservative/Medium/BoundaryRead/Before-6                	      75	   7978980 ns/op	    599328 snapshot_bytes	 3393882 B/op	    3199 allocs/op
+BenchmarkSQLiteConservative/Medium/BoundaryRead/Before-6                	      74	   7979069 ns/op	    599328 snapshot_bytes	 3394232 B/op	    3201 allocs/op
+BenchmarkSQLiteConservative/Medium/BoundaryRead/After-6                 	   19990	     31030 ns/op	    599328 snapshot_bytes	    7400 B/op	      50 allocs/op
+BenchmarkSQLiteConservative/Medium/BoundaryRead/After-6                 	   20056	     30718 ns/op	    599328 snapshot_bytes	    7400 B/op	      50 allocs/op
+BenchmarkSQLiteConservative/Medium/BoundaryRead/After-6                 	   19650	     29814 ns/op	    599328 snapshot_bytes	    7400 B/op	      50 allocs/op
+BenchmarkSQLiteConservative/Medium/UpdateMetadata/Before-6              	      16	  31582323 ns/op	    599328 snapshot_bytes	10090580 B/op	   18324 allocs/op
+BenchmarkSQLiteConservative/Medium/UpdateMetadata/Before-6              	      16	  31920436 ns/op	    599328 snapshot_bytes	10292183 B/op	   18320 allocs/op
+BenchmarkSQLiteConservative/Medium/UpdateMetadata/Before-6              	      16	  32111162 ns/op	    599328 snapshot_bytes	10089561 B/op	   18319 allocs/op
+BenchmarkSQLiteConservative/Medium/UpdateMetadata/After-6               	      45	  12963797 ns/op	    599328 snapshot_bytes	 5441584 B/op	    4975 allocs/op
+BenchmarkSQLiteConservative/Medium/UpdateMetadata/After-6               	      45	  13280274 ns/op	    599328 snapshot_bytes	 5873624 B/op	    4978 allocs/op
+BenchmarkSQLiteConservative/Medium/UpdateMetadata/After-6               	      44	  13277269 ns/op	    599328 snapshot_bytes	 5929507 B/op	    4980 allocs/op
+BenchmarkSQLiteConservative/Medium/UpdateOperationAudit/Before-6        	      15	  34352204 ns/op	    599328 snapshot_bytes	10292151 B/op	   18321 allocs/op
+BenchmarkSQLiteConservative/Medium/UpdateOperationAudit/Before-6        	      15	  33685960 ns/op	    599328 snapshot_bytes	10077009 B/op	   18322 allocs/op
+BenchmarkSQLiteConservative/Medium/UpdateOperationAudit/Before-6        	      15	  33517835 ns/op	    599328 snapshot_bytes	10293126 B/op	   18327 allocs/op
+BenchmarkSQLiteConservative/Medium/UpdateOperationAudit/After-6         	      38	  15206222 ns/op	    599328 snapshot_bytes	 5901731 B/op	    5018 allocs/op
+BenchmarkSQLiteConservative/Medium/UpdateOperationAudit/After-6         	      39	  15242721 ns/op	    599328 snapshot_bytes	 5671769 B/op	    5015 allocs/op
+BenchmarkSQLiteConservative/Medium/UpdateOperationAudit/After-6         	      39	  14739638 ns/op	    599328 snapshot_bytes	 5255532 B/op	    5009 allocs/op
+BenchmarkSQLiteConservative/History/FullLoad/Before-6                   	      12	  44790624 ns/op	   4188666 snapshot_bytes	23570379 B/op	   21690 allocs/op
+BenchmarkSQLiteConservative/History/FullLoad/Before-6                   	      12	  45078343 ns/op	   4188666 snapshot_bytes	23571316 B/op	   21694 allocs/op
+BenchmarkSQLiteConservative/History/FullLoad/Before-6                   	      12	  44827396 ns/op	   4188666 snapshot_bytes	23571311 B/op	   21694 allocs/op
+BenchmarkSQLiteConservative/History/FullLoad/After-6                    	     462	   1273002 ns/op	   4188666 snapshot_bytes	 2070730 B/op	    7985 allocs/op
+BenchmarkSQLiteConservative/History/FullLoad/After-6                    	     457	   1243463 ns/op	   4188666 snapshot_bytes	 2070730 B/op	    7985 allocs/op
+BenchmarkSQLiteConservative/History/FullLoad/After-6                    	     471	   1244159 ns/op	   4188666 snapshot_bytes	 2070731 B/op	    7985 allocs/op
+BenchmarkSQLiteConservative/History/BoundaryRead/Before-6               	      12	  45529427 ns/op	   4188666 snapshot_bytes	23571776 B/op	   21696 allocs/op
+BenchmarkSQLiteConservative/History/BoundaryRead/Before-6               	      12	  44826175 ns/op	   4188666 snapshot_bytes	23571319 B/op	   21695 allocs/op
+BenchmarkSQLiteConservative/History/BoundaryRead/Before-6               	      12	  44998487 ns/op	   4188666 snapshot_bytes	23571775 B/op	   21696 allocs/op
+BenchmarkSQLiteConservative/History/BoundaryRead/After-6                	   18068	     32074 ns/op	   4188666 snapshot_bytes	   14312 B/op	      82 allocs/op
+BenchmarkSQLiteConservative/History/BoundaryRead/After-6                	   18504	     32013 ns/op	   4188666 snapshot_bytes	   14312 B/op	      82 allocs/op
+BenchmarkSQLiteConservative/History/BoundaryRead/After-6                	   18676	     32527 ns/op	   4188666 snapshot_bytes	   14312 B/op	      82 allocs/op
+BenchmarkSQLiteConservative/History/UpdateMetadata/Before-6             	       4	 162397022 ns/op	   4188666 snapshot_bytes	67514028 B/op	   92632 allocs/op
+BenchmarkSQLiteConservative/History/UpdateMetadata/Before-6             	       4	 165668214 ns/op	   4188666 snapshot_bytes	67513536 B/op	   92632 allocs/op
+BenchmarkSQLiteConservative/History/UpdateMetadata/Before-6             	       4	 166880329 ns/op	   4188666 snapshot_bytes	67508668 B/op	   92621 allocs/op
+BenchmarkSQLiteConservative/History/UpdateMetadata/After-6              	       7	  74336853 ns/op	   4188666 snapshot_bytes	43660373 B/op	   31428 allocs/op
+BenchmarkSQLiteConservative/History/UpdateMetadata/After-6              	       7	  74106772 ns/op	   4188666 snapshot_bytes	37628794 B/op	   31425 allocs/op
+BenchmarkSQLiteConservative/History/UpdateMetadata/After-6              	       7	  74270669 ns/op	   4188666 snapshot_bytes	43664649 B/op	   31437 allocs/op
+BenchmarkSQLiteConservative/History/UpdateOperationAudit/Before-6       	       3	 181632686 ns/op	   4188666 snapshot_bytes	67513768 B/op	   92633 allocs/op
+BenchmarkSQLiteConservative/History/UpdateOperationAudit/Before-6       	       3	 182230042 ns/op	   4188666 snapshot_bytes	67515586 B/op	   92633 allocs/op
+BenchmarkSQLiteConservative/History/UpdateOperationAudit/Before-6       	       3	 182194209 ns/op	   4188666 snapshot_bytes	67511360 B/op	   92623 allocs/op
+BenchmarkSQLiteConservative/History/UpdateOperationAudit/After-6        	       6	  89593549 ns/op	   4188666 snapshot_bytes	36628029 B/op	   31457 allocs/op
+BenchmarkSQLiteConservative/History/UpdateOperationAudit/After-6        	       6	 105699463 ns/op	   4188666 snapshot_bytes	43669042 B/op	   31485 allocs/op
+BenchmarkSQLiteConservative/History/UpdateOperationAudit/After-6        	       6	 101990220 ns/op	   4188666 snapshot_bytes	40147330 B/op	   31471 allocs/op
+PASS
+ok  	github.com/crawford/agent-runtime/adapters/sqlite	75.049s
+
+
+MEDIAN SUMMARY (3 runs; durations in milliseconds; allocation counts/bytes are medians)
+
+| Fixture | Operation | Before ms/op | After ms/op | Before/After | Before B/op | After B/op | B/op reduction | Before allocs/op | After allocs/op |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Small | FullLoad | 0.6448 | 0.0507 | 12.71x | 210,571 | 31,632 | 85.0% | 288 | 122 |
+| Small | BoundaryRead | 0.9866 | 0.0269 | 36.64x | 210,692 | 2,210 | 99.0% | 288 | 25 |
+| Small | UpdateMetadata | 4.1052 | 1.6682 | 2.46x | 641,740 | 257,453 | 59.9% | 1,990 | 529 |
+| Small | UpdateOperationAudit | 3.7288 | 1.5796 | 2.36x | 641,710 | 262,036 | 59.2% | 1,991 | 572 |
+| Medium | FullLoad | 8.1873 | 0.3389 | 24.16x | 3,393,975 | 351,877 | 89.6% | 3,199 | 1,259 |
+| Medium | BoundaryRead | 7.9791 | 0.0307 | 259.75x | 3,393,882 | 7,400 | 99.8% | 3,199 | 50 |
+| Medium | UpdateMetadata | 31.9204 | 13.2773 | 2.40x | 10,090,580 | 5,873,624 | 41.8% | 18,320 | 4,978 |
+| Medium | UpdateOperationAudit | 33.6860 | 15.2062 | 2.22x | 10,292,151 | 5,671,769 | 44.9% | 18,322 | 5,015 |
+| History | FullLoad | 44.8274 | 1.2442 | 36.03x | 23,571,311 | 2,070,730 | 91.2% | 21,694 | 7,985 |
+| History | BoundaryRead | 44.9985 | 0.0321 | 1402.96x | 23,571,775 | 14,312 | 99.9% | 21,696 | 82 |
+| History | UpdateMetadata | 165.6682 | 74.2707 | 2.23x | 67,513,536 | 43,660,373 | 35.3% | 92,632 | 31,428 |
+| History | UpdateOperationAudit | 182.1942 | 101.9902 | 1.79x | 67,513,768 | 40,147,330 | 40.5% | 92,633 | 31,471 |
+
+Fixture snapshot bytes: Small=33,170; Medium=599,328; History=4,188,666.
+
+Files modified: adapters/sqlite/sqlite.go; adapters/sqlite/backup.go.
+Files added: adapters/sqlite/cache.go; adapters/sqlite/projections.go; adapters/sqlite/cache_test.go; adapters/sqlite/sqlite_benchmark_test.go.
+
+Verification includes the unmodified existing SQLite tests (migration, bad snapshots, missing maps, advisory process locks, backups, rollback, cancellation, copies and reopening) plus nine new test groups for boundary subscriptions, detached warm reads, historical event edits/reordering, external/same-connection mutation, connection replacement, external writer conflicts with exactly one callback invocation, deferred COMMIT failure, register/read races and immediate close after cancel.
+
+No SQLite blockers remain. Dependency on parent-provided State.Clone, Boundary.Clone, agent.BoundaryStore and internal/notify.Hub is intentional; no speculative public cloning API was used.
+
+ADDITIONAL SNAPSHOT-REVISION RACE REGRESSION
+COMMAND: go test -race ./adapters/sqlite -run TestDataVersionTracksAnchoredWALSnapshot -count=50
+ok  	github.com/crawford/agent-runtime/adapters/sqlite	2.352s
+
+FINAL RECHECK after adding the tenth regression group (WAL snapshot/data_version binding)
+COMMAND: go test -race ./adapters/sqlite -count=1 -timeout=120s
+ok  	github.com/crawford/agent-runtime/adapters/sqlite	4.824s
+
+COMMAND: go vet ./adapters/sqlite

@@ -1,0 +1,8 @@
+progress elapsed=10.0s dispatched=59 requests=57 operations=60 compactions=26 history=260200B state_sample=0B heap=32458504B rss=84516864B gc=1198 goroutines=5
+progress elapsed=20.0s dispatched=77 requests=77 operations=79 compactions=36 history=345061B state_sample=0B heap=26723576B rss=110776320B gc=1738 goroutines=5
+progress elapsed=30.0s dispatched=91 requests=89 operations=92 compactions=42 history=402888B state_sample=0B heap=79994008B rss=136765440B gc=2096 goroutines=5
+progress elapsed=40.0s dispatched=101 requests=101 operations=102 compactions=48 history=447758B state_sample=0B heap=88322488B rss=174366720B gc=2412 goroutines=5
+progress elapsed=50.0s dispatched=109 requests=109 operations=111 compactions=52 history=487749B state_sample=0B heap=68108168B rss=163491840B gc=2688 goroutines=5
+progress elapsed=60.0s dispatched=117 requests=117 operations=118 compactions=56 history=518822B state_sample=0B heap=134139520B rss=209473536B gc=2939 goroutines=5
+progress elapsed=70.0s dispatched=123 requests=123 operations=126 compactions=59 history=550175B state_sample=0B heap=160974936B rss=256655360B gc=3151 goroutines=5
+context-stress pass=true elapsed=80974.9ms turns=64 compact=62/62 failed=0 report=/home/ubuntu/go-agent-sdk/test-results/optimization-v04-20261207/context-memory-micro-64/result.json data=/home/ubuntu/go-agent-sdk/test-results/optimization-v04-20261207/context-memory-micro-64/context-data-3925672620

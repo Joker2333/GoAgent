@@ -1,0 +1,20 @@
+package skills // import "github.com/crawford/agent-runtime/skills"
+
+Package skills loads optional, lower-trust Agent Skills for explicit host
+review. Loading never grants authority or changes an agent. A host may
+promote reviewed bodies to standing instructions with Activate or Apply BEFORE
+registering a new agent definition. There is no tool, model call, script runner
+or live mutation.
+
+var ErrInvalid = errors.New("skills: invalid input") ...
+type Entry struct{ ... }
+type Limits struct{ ... }
+    func DefaultLimits() Limits
+type Option func(*Limits) error
+    func WithLimits(l Limits) Option
+type Registry struct{ ... }
+    func LoadDir(root string, opts ...Option) (*Registry, error)
+    func LoadFS(fsys fs.FS, root string, opts ...Option) (*Registry, error)
+    func LoadRegistry(sources []Source, opts ...Option) (*Registry, error)
+type Skill struct{ ... }
+type Source struct{ ... }

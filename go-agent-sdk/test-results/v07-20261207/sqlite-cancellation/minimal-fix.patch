@@ -1,0 +1,46 @@
+--- a/adapters/sqlite/sqlite.go
++++ b/adapters/sqlite/sqlite.go
+@@ -324,7 +324,10 @@
+ 	if err := s.ensureConnection(ctx); err != nil {
+ 		return err
+ 	}
+-	tx, err := s.db.BeginTx(ctx, nil)
++	// The Store owns transaction completion. A cancelable BeginTx lets
++	// database/sql race this defer: ErrTxDone does not await driver rollback.
++	// Keep individual SQL calls cancelable using the original ctx.
++	tx, err := s.db.BeginTx(context.WithoutCancel(ctx), nil)
+ 	if err != nil {
+ 		return err
+ 	}
+@@ -351,6 +354,10 @@
+ 	// Capture this transaction's revision before releasing its writer lock. An
+ 	// external commit after our Commit must invalidate, not bless, this cache.
+ 	if revision, err = readRevision(ctx, tx); err != nil {
++		return err
++	}
++	// BeginTx no longer checks caller cancellation implicitly at Commit.
++	if err = ctx.Err(); err != nil {
+ 		return err
+ 	}
+ 	if err = s.commit(tx); err != nil {
+--- a/adapters/sqlite/cache.go
++++ b/adapters/sqlite/cache.go
+@@ -121,13 +121,17 @@
+ 	if s.cacheValid && revision == s.revision {
+ 		return s.cache, nil
+ 	}
+-	tx, err := s.db.BeginTx(ctx, &sql.TxOptions{ReadOnly: true})
++	// Own rollback synchronously, including cancellation on a cache miss.
++	tx, err := s.db.BeginTx(context.WithoutCancel(ctx), &sql.TxOptions{ReadOnly: true})
+ 	if err != nil {
+ 		return agent.State{}, err
+ 	}
+ 	defer tx.Rollback()
+ 	state, revision, cached, err := s.transactionState(ctx, tx)
+ 	if err != nil {
++		return agent.State{}, err
++	}
++	if err := ctx.Err(); err != nil {
+ 		return agent.State{}, err
+ 	}
+ 	if err := s.commit(tx); err != nil {

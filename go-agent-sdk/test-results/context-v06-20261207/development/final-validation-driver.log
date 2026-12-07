@@ -1,0 +1,919 @@
+[final] build tested binaries
+recorded 167 source/script files and 0 binaries: /home/ubuntu/go-agent-sdk/test-results/context-v06-20261207/source-provenance.json
+[final] full verification before measured pressure
+[verify] modules and uncached unit tests
+all modules verified
+[verify] race, two full rounds
+ok  	github.com/crawford/agent-runtime	47.499s
+ok  	github.com/crawford/agent-runtime/adapters/anthropic	6.945s
+ok  	github.com/crawford/agent-runtime/adapters/artifact	1.399s
+ok  	github.com/crawford/agent-runtime/adapters/mcp	8.060s
+ok  	github.com/crawford/agent-runtime/adapters/openai	2.841s
+ok  	github.com/crawford/agent-runtime/adapters/sqlite	9.713s
+ok  	github.com/crawford/agent-runtime/cmd/agent	2.516s
+?   	github.com/crawford/agent-runtime/examples/demo	[no test files]
+?   	github.com/crawford/agent-runtime/examples/quickstart	[no test files]
+ok  	github.com/crawford/agent-runtime/examples/unit	1.482s
+?   	github.com/crawford/agent-runtime/examples/v02	[no test files]
+ok  	github.com/crawford/agent-runtime/integration	34.836s
+ok  	github.com/crawford/agent-runtime/internal/notify	1.031s
+ok  	github.com/crawford/agent-runtime/kit	1.446s
+ok  	github.com/crawford/agent-runtime/skills	1.756s
+?   	github.com/crawford/agent-runtime/stress/concurrency	[no test files]
+?   	github.com/crawford/agent-runtime/stress/context	[no test files]
+?   	github.com/crawford/agent-runtime/stress/inspect	[no test files]
+ok  	github.com/crawford/agent-runtime/stress/qualityeval	2.597s
+?   	github.com/crawford/agent-runtime/stress/rootcontext	[no test files]
+ok  	github.com/crawford/agent-runtime/toolkit	2.195s
+[verify] vet and coverage
+ok  	github.com/crawford/agent-runtime	3.454s	coverage: 40.2% of statements in ./...
+ok  	github.com/crawford/agent-runtime/adapters/anthropic	0.345s	coverage: 17.1% of statements in ./...
+ok  	github.com/crawford/agent-runtime/adapters/artifact	0.698s	coverage: 1.2% of statements in ./...
+ok  	github.com/crawford/agent-runtime/adapters/mcp	1.526s	coverage: 17.9% of statements in ./...
+ok  	github.com/crawford/agent-runtime/adapters/openai	0.221s	coverage: 3.4% of statements in ./...
+ok  	github.com/crawford/agent-runtime/adapters/sqlite	2.423s	coverage: 6.6% of statements in ./...
+ok  	github.com/crawford/agent-runtime/cmd/agent	0.493s	coverage: 26.1% of statements in ./...
+	github.com/crawford/agent-runtime/examples/demo		coverage: 0.0% of statements
+	github.com/crawford/agent-runtime/examples/quickstart		coverage: 0.0% of statements
+ok  	github.com/crawford/agent-runtime/examples/unit	0.056s	coverage: 17.9% of statements in ./...
+	github.com/crawford/agent-runtime/examples/v02		coverage: 0.0% of statements
+ok  	github.com/crawford/agent-runtime/integration	3.119s	coverage: 30.3% of statements in ./...
+ok  	github.com/crawford/agent-runtime/internal/notify	0.019s	coverage: 0.4% of statements in ./...
+ok  	github.com/crawford/agent-runtime/kit	0.100s	coverage: 15.5% of statements in ./...
+ok  	github.com/crawford/agent-runtime/skills	0.100s	coverage: 20.1% of statements in ./...
+	github.com/crawford/agent-runtime/stress/concurrency		coverage: 0.0% of statements
+	github.com/crawford/agent-runtime/stress/context		coverage: 0.0% of statements
+	github.com/crawford/agent-runtime/stress/inspect		coverage: 0.0% of statements
+ok  	github.com/crawford/agent-runtime/stress/qualityeval	0.186s	coverage: 4.5% of statements in ./...
+	github.com/crawford/agent-runtime/stress/rootcontext		coverage: 0.0% of statements
+ok  	github.com/crawford/agent-runtime/toolkit	0.624s	coverage: 18.0% of statements in ./...
+[verify] minimum Go version and CGO disabled
+?   	github.com/crawford/agent-runtime/examples/demo	[no test files]
+?   	github.com/crawford/agent-runtime/examples/quickstart	[no test files]
+?   	github.com/crawford/agent-runtime/examples/v02	[no test files]
+?   	github.com/crawford/agent-runtime/stress/concurrency	[no test files]
+?   	github.com/crawford/agent-runtime/stress/context	[no test files]
+?   	github.com/crawford/agent-runtime/stress/inspect	[no test files]
+?   	github.com/crawford/agent-runtime/stress/rootcontext	[no test files]
+ok  	github.com/crawford/agent-runtime	3.676s
+ok  	github.com/crawford/agent-runtime/adapters/anthropic	0.458s
+ok  	github.com/crawford/agent-runtime/adapters/artifact	0.076s
+ok  	github.com/crawford/agent-runtime/adapters/mcp	1.232s
+ok  	github.com/crawford/agent-runtime/adapters/openai	0.159s
+ok  	github.com/crawford/agent-runtime/adapters/sqlite	0.907s
+ok  	github.com/crawford/agent-runtime/cmd/agent	0.445s
+ok  	github.com/crawford/agent-runtime/examples/unit	0.036s
+ok  	github.com/crawford/agent-runtime/integration	2.703s
+ok  	github.com/crawford/agent-runtime/internal/notify	0.011s
+ok  	github.com/crawford/agent-runtime/kit	0.073s
+ok  	github.com/crawford/agent-runtime/skills	0.074s
+ok  	github.com/crawford/agent-runtime/stress/qualityeval	0.131s
+ok  	github.com/crawford/agent-runtime/toolkit	0.463s
+ok  	github.com/crawford/agent-runtime	4.327s
+ok  	github.com/crawford/agent-runtime/adapters/anthropic	0.374s
+ok  	github.com/crawford/agent-runtime/adapters/artifact	0.129s
+ok  	github.com/crawford/agent-runtime/adapters/mcp	1.501s
+ok  	github.com/crawford/agent-runtime/adapters/openai	0.205s
+ok  	github.com/crawford/agent-runtime/adapters/sqlite	1.049s
+ok  	github.com/crawford/agent-runtime/cmd/agent	0.366s
+?   	github.com/crawford/agent-runtime/examples/demo	[no test files]
+?   	github.com/crawford/agent-runtime/examples/quickstart	[no test files]
+ok  	github.com/crawford/agent-runtime/examples/unit	0.045s
+?   	github.com/crawford/agent-runtime/examples/v02	[no test files]
+ok  	github.com/crawford/agent-runtime/integration	2.149s
+ok  	github.com/crawford/agent-runtime/internal/notify	0.004s
+ok  	github.com/crawford/agent-runtime/kit	0.082s
+ok  	github.com/crawford/agent-runtime/skills	0.086s
+?   	github.com/crawford/agent-runtime/stress/concurrency	[no test files]
+?   	github.com/crawford/agent-runtime/stress/context	[no test files]
+?   	github.com/crawford/agent-runtime/stress/inspect	[no test files]
+ok  	github.com/crawford/agent-runtime/stress/qualityeval	0.112s
+?   	github.com/crawford/agent-runtime/stress/rootcontext	[no test files]
+ok  	github.com/crawford/agent-runtime/toolkit	0.318s
+[verify] runnable examples
+Local deterministic demo; no API keys and no external network.
+Workspace retained at /tmp/agent-runtime-demo-573089440
+1. Read verified; run c4518eef1b165d14b9573fd82e9c3ae3 suspended for approval.
+   Frozen operation: 0f137be10167770ded169a53dcad2f5d; checkpoint: 15
+2. Closed SQLite and Engine; reopening with the same versioned capabilities.
+3. Same run resumed in new segment e15d20bacc161a74eb9323a72b834530; remote mutation count: 1.
+4. Gateway-backed verifier: verified; two fresh status checks. Result: {"status":"approved","revision":2}
+5. Durable receipt artifact 02bdf99efd54280947cda7a5f0ec71b9455338bcbe7c8c1e2390a8fe8eb5a927 (204 bytes, sha256 6ad1dcf9e996f3d0d69a8f87d25be7d276cf44f5b12d3eb90d11a9b53ea741d4):
+# Approval receipt
+
+Operation: 0f137be10167770ded169a53dcad2f5d
+
+Idempotency key: op-62304c1cea8e8ddf7d1ad5ada5210103dae20dd497c761d6820196a2af0c4c20
+
+Remote response: {"status":"approved","revision":2}
+
+Audit events: 35. SQLite: /tmp/agent-runtime-demo-573089440/runtime.sqlite
+This example proves one dispatch in this fixture, not a universal exactly-once guarantee.
+Deterministic v0.2 demo: no API keys or external network.
+Workspace retained (0700): /tmp/go-agent-v02-3963253423
+Context policy: SDK DefaultContextManager; KeepRecentTurns=1 complete settled tool exchanges when no non-delegation user turn exists.
+1. worker-b child=19758734771239fa70258774f359928d suspended=awaiting_approval operation=473b54473178c0371853874fa9f84012 grant=769c277686a1d7153d08e81777fb7a1f
+1. worker-a child=440aa6bb833851bab911907d616a0d24 suspended=awaiting_approval operation=5e81417c4d43dd89653cec45942793bf grant=e6f8f95c0e5ef7952932fc56f4dddc37
+2. Paused entire tree, preserving both approvals; Engine and SQLite closed.
+3. Reopened same SQLite; RecoveryHold removed at version 7; root explicitly continued.
+4. Approved worker-a only: one effect; worker-b remains awaiting_approval (independent boundary).
+   worker-a compaction committed: 2311 -> 1884 estimated tokens; markers=Observed historical markers: part_1
+   worker-a compaction committed: 2605 -> 1886 estimated tokens; markers=Observed historical markers: part_1 part_2
+   worker-a compaction committed: 2608 -> 1889 estimated tokens; markers=Observed historical markers: part_1 part_2 part_3
+   worker-a same child=440aa6bb833851bab911907d616a0d24 same operation=5e81417c4d43dd89653cec45942793bf effects=1 attempts=1
+   worker-b compaction committed: 2608 -> 1889 estimated tokens; markers=Observed historical markers: part_1 part_2 part_3
+   worker-b compaction committed: 2605 -> 1886 estimated tokens; markers=Observed historical markers: part_1 part_2
+   worker-b compaction committed: 2311 -> 1884 estimated tokens; markers=Observed historical markers: part_1
+   worker-b same child=19758734771239fa70258774f359928d same operation=473b54473178c0371853874fa9f84012 effects=1 attempts=1
+   Budget verified: 21 persisted requests include 6 summary requests; local sum == root tree account.
+5. Root completed: Both workers joined with durable business receipts.
+Root LOCAL counters: model_requests=3 tool_operations=3 known_usage=7473+384=7857
+TREE shared budget: model_requests=21/64 tool_operations=13/32 known_usage=37659+1446=39105/1000000 reserved=0 unknown=false
+Audit events=136; SQLite=/tmp/go-agent-v02-3963253423/runtime.sqlite; business ledger=/tmp/go-agent-v02-3963253423/business-ledger
+PASS: same children/commit operations; one durable effect each; committed automatic compactions; all requests and summaries charged once to root.
+Limits: offline synthetic usage; cooperative close/reopen at settled approvals, not process-kill/crash testing or a universal exactly-once guarantee. No microcompaction claimed.
+Deterministic host functions, not a real LLM; no network or external effects.
+child prompt: Which label should the offline child use?
+before host input: agent=unit@1 state=suspended reason=need_input active_requests=0 unknown=0 queue=0 host_actions=[provide_input] budget_accounts=2
+completed child: agent=unit@1 state=completed reason= active_requests=0 unknown=0 queue=0 host_actions=[] budget_accounts=2
+completed root: agent=unit@1 state=completed reason= active_requests=0 unknown=0 queue=0 host_actions=[] budget_accounts=1
+root joined same-unit child: offline child received label: blue
+Observed (offline fixture): {"path":"evidence.txt","content":"observed-local-evidence","sha256":"ce2147845ec6408b8921f1f7befd19ac03a0548dfb45fcfdac34bb3a2aff9bd9","bytes":23,"complete":true}
+Gateway operations: 1; skill catalog: 1; verification: unverified
+No API key or network. Usage is synthetic; MemoryStore is non-durable; no shell permission was granted.
+{
+  "environment": [
+    "UTC 2026-12-07T06:32:46Z",
+    "go version go1.27.3 linux/arm64",
+    "linux",
+    "arm64"
+  ],
+  "top_level_passed": 426,
+  "passed_including_subtests": 1281,
+  "skipped": [
+    {
+      "package": "github.com/crawford/agent-runtime/integration",
+      "test": "TestCrashHelper"
+    },
+    {
+      "package": "github.com/crawford/agent-runtime/integration",
+      "test": "TestTreeV02CrashHelper"
+    }
+  ],
+  "failed": 0,
+  "passed_by_package": {
+    "github.com/crawford/agent-runtime": 617,
+    "github.com/crawford/agent-runtime/adapters/anthropic": 158,
+    "github.com/crawford/agent-runtime/adapters/artifact": 23,
+    "github.com/crawford/agent-runtime/adapters/mcp": 58,
+    "github.com/crawford/agent-runtime/adapters/openai": 160,
+    "github.com/crawford/agent-runtime/adapters/sqlite": 73,
+    "github.com/crawford/agent-runtime/cmd/agent": 8,
+    "github.com/crawford/agent-runtime/examples/unit": 1,
+    "github.com/crawford/agent-runtime/internal/notify": 2,
+    "github.com/crawford/agent-runtime/kit": 9,
+    "github.com/crawford/agent-runtime/integration": 28,
+    "github.com/crawford/agent-runtime/skills": 80,
+    "github.com/crawford/agent-runtime/toolkit": 53,
+    "github.com/crawford/agent-runtime/stress/qualityeval": 11
+  },
+  "coverage_percent_all_including_demo": 68.6,
+  "coverage_percent_sdk_excluding_demo": 87.5,
+  "coverage_percent_sdk_excluding_examples_and_stress": 87.5,
+  "coverage_percent_sdk_excluding_examples_stress_and_cmd": 87.5,
+  "coverage_note": "SDK coverage excludes examples, stress harnesses and cmd hosts; older excluding_demo and excluding_examples_and_stress keys are retained as aliases. Optional kit/skills/toolkit packages are not merged into the core runtime.",
+  "coverage_percent_by_package": {
+    "adapters/anthropic": 94.7,
+    "adapters/artifact": 77.7,
+    "adapters/mcp": 88.1,
+    "adapters/openai": 97.5,
+    "adapters/sqlite": 86.2,
+    "cmd/agent": 81.6,
+    "examples/demo": 0.0,
+    "examples/quickstart": 0.0,
+    "examples/unit": 74.8,
+    "examples/v02": 0.0,
+    "internal/notify": 100.0,
+    "kit": 96.1,
+    "skills": 92.4,
+    "stress/concurrency": 0.0,
+    "stress/context": 0.0,
+    "stress/inspect": 0.0,
+    "stress/qualityeval": 74.0,
+    "stress/rootcontext": 0.0,
+    "toolkit": 85.2,
+    "核心运行时": 86.2
+  }
+}
+[final] prepare unchanged 15-case matrix
+/home/ubuntu/go-agent-sdk/test-results/context-v06-20261207/matrix/manifest.json
+[2026-12-07T06:34:10.665577+00:00] START memory-c001: /home/ubuntu/sdk-v06/bin/concurrency -store memory -concurrency 1 -tasks 64 -turns 4 -tool-bytes 1024 -io-delay 0s -timeout 4m -cpuprofile /home/ubuntu/go-agent-sdk/test-results/context-v06-20261207/matrix/memory-c001/cpu.pprof -out /home/ubuntu/go-agent-sdk/test-results/context-v06-20261207/matrix/memory-c001/result.json
+[2026-12-07T06:34:25.672668+00:00] RUN memory-c001 elapsed=15.0s rss=50.4MiB cpu=26.0s
+[2026-12-07T06:34:40.684197+00:00] RUN memory-c001 elapsed=30.0s rss=44.7MiB cpu=50.5s
+[2026-12-07T06:34:55.691280+00:00] END memory-c001 rc=0 reason=exited wall=45.0s peakRSS=82.9MiB
+[2026-12-07T06:34:55.691800+00:00] START memory-c008: /home/ubuntu/sdk-v06/bin/concurrency -store memory -concurrency 8 -tasks 64 -turns 4 -tool-bytes 1024 -io-delay 0s -timeout 4m -cpuprofile /home/ubuntu/go-agent-sdk/test-results/context-v06-20261207/matrix/memory-c008/cpu.pprof -out /home/ubuntu/go-agent-sdk/test-results/context-v06-20261207/matrix/memory-c008/result.json
+[2026-12-07T06:35:10.701253+00:00] RUN memory-c008 elapsed=15.0s rss=53.2MiB cpu=28.2s
+[2026-12-07T06:35:25.707872+00:00] RUN memory-c008 elapsed=30.0s rss=70.8MiB cpu=55.6s
+[2026-12-07T06:35:33.711900+00:00] END memory-c008 rc=0 reason=exited wall=38.0s peakRSS=98.2MiB
+[2026-12-07T06:35:33.712145+00:00] START memory-c032: /home/ubuntu/sdk-v06/bin/concurrency -store memory -concurrency 32 -tasks 64 -turns 4 -tool-bytes 1024 -io-delay 0s -timeout 4m -cpuprofile /home/ubuntu/go-agent-sdk/test-results/context-v06-20261207/matrix/memory-c032/cpu.pprof -out /home/ubuntu/go-agent-sdk/test-results/context-v06-20261207/matrix/memory-c032/result.json
+[2026-12-07T06:35:48.719892+00:00] RUN memory-c032 elapsed=15.0s rss=55.1MiB cpu=28.0s
+[2026-12-07T06:36:03.726699+00:00] RUN memory-c032 elapsed=30.0s rss=51.5MiB cpu=55.2s
+[2026-12-07T06:36:08.729516+00:00] END memory-c032 rc=0 reason=exited wall=35.0s peakRSS=94.4MiB
+[2026-12-07T06:36:08.729773+00:00] START memory-c064: /home/ubuntu/sdk-v06/bin/concurrency -store memory -concurrency 64 -tasks 64 -turns 4 -tool-bytes 1024 -io-delay 0s -timeout 4m -cpuprofile /home/ubuntu/go-agent-sdk/test-results/context-v06-20261207/matrix/memory-c064/cpu.pprof -out /home/ubuntu/go-agent-sdk/test-results/context-v06-20261207/matrix/memory-c064/result.json
+[2026-12-07T06:36:23.738580+00:00] RUN memory-c064 elapsed=15.0s rss=59.7MiB cpu=28.2s
+[2026-12-07T06:36:38.745143+00:00] RUN memory-c064 elapsed=30.0s rss=66.4MiB cpu=55.0s
+[2026-12-07T06:36:40.746379+00:00] END memory-c064 rc=0 reason=exited wall=32.0s peakRSS=87.1MiB
+[2026-12-07T06:36:40.746636+00:00] START sqlite-c001: /home/ubuntu/sdk-v06/bin/concurrency -store sqlite -concurrency 1 -tasks 16 -turns 4 -tool-bytes 1024 -io-delay 0s -timeout 5m -cpuprofile /home/ubuntu/go-agent-sdk/test-results/context-v06-20261207/matrix/sqlite-c001/cpu.pprof -out /home/ubuntu/go-agent-sdk/test-results/context-v06-20261207/matrix/sqlite-c001/result.json
+[2026-12-07T06:36:51.752337+00:00] END sqlite-c001 rc=0 reason=exited wall=11.0s peakRSS=46.4MiB
+[2026-12-07T06:36:51.752585+00:00] START sqlite-c008: /home/ubuntu/sdk-v06/bin/concurrency -store sqlite -concurrency 8 -tasks 16 -turns 4 -tool-bytes 1024 -io-delay 0s -timeout 5m -cpuprofile /home/ubuntu/go-agent-sdk/test-results/context-v06-20261207/matrix/sqlite-c008/cpu.pprof -out /home/ubuntu/go-agent-sdk/test-results/context-v06-20261207/matrix/sqlite-c008/result.json
+[2026-12-07T06:37:01.758069+00:00] END sqlite-c008 rc=0 reason=exited wall=10.0s peakRSS=45.4MiB
+[2026-12-07T06:37:01.758322+00:00] START sqlite-c016: /home/ubuntu/sdk-v06/bin/concurrency -store sqlite -concurrency 16 -tasks 16 -turns 4 -tool-bytes 1024 -io-delay 0s -timeout 5m -cpuprofile /home/ubuntu/go-agent-sdk/test-results/context-v06-20261207/matrix/sqlite-c016/cpu.pprof -out /home/ubuntu/go-agent-sdk/test-results/context-v06-20261207/matrix/sqlite-c016/result.json
+[2026-12-07T06:37:10.763290+00:00] END sqlite-c016 rc=0 reason=exited wall=9.0s peakRSS=46.0MiB
+[2026-12-07T06:37:10.763534+00:00] START memory-io-c032: /home/ubuntu/sdk-v06/bin/concurrency -store memory -concurrency 32 -tasks 32 -turns 4 -tool-bytes 1024 -io-delay 20ms -timeout 4m -cpuprofile /home/ubuntu/go-agent-sdk/test-results/context-v06-20261207/matrix/memory-io-c032/cpu.pprof -out /home/ubuntu/go-agent-sdk/test-results/context-v06-20261207/matrix/memory-io-c032/result.json
+[2026-12-07T06:37:18.768084+00:00] END memory-io-c032 rc=0 reason=exited wall=8.0s peakRSS=57.8MiB
+[2026-12-07T06:37:18.768405+00:00] START memory-tree-c008: /home/ubuntu/sdk-v06/bin/concurrency -store memory -concurrency 8 -tasks 8 -children 4 -turns 4 -tool-bytes 1024 -io-delay 10ms -timeout 5m -cpuprofile /home/ubuntu/go-agent-sdk/test-results/context-v06-20261207/matrix/memory-tree-c008/cpu.pprof -out /home/ubuntu/go-agent-sdk/test-results/context-v06-20261207/matrix/memory-tree-c008/result.json
+[2026-12-07T06:37:32.775900+00:00] END memory-tree-c008 rc=0 reason=exited wall=14.0s peakRSS=63.3MiB
+[2026-12-07T06:37:32.776197+00:00] START context-memory-semantic-64: /home/ubuntu/sdk-v06/bin/context-stress -store memory -mode semantic -turns 64 -timeout 6m -duration 0 -step-delay 0 -payload-bytes 4096 -window 7000 -keep-recent 1 -siblings 2 -state-limit-bytes 268435456 -cpuprofile /home/ubuntu/go-agent-sdk/test-results/context-v06-20261207/matrix/context-memory-semantic-64/cpu.pprof -out /home/ubuntu/go-agent-sdk/test-results/context-v06-20261207/matrix/context-memory-semantic-64/result.json
+[2026-12-07T06:37:47.784677+00:00] RUN context-memory-semantic-64 elapsed=15.0s rss=125.4MiB cpu=23.1s
+[2026-12-07T06:38:02.791398+00:00] RUN context-memory-semantic-64 elapsed=30.0s rss=152.0MiB cpu=44.4s
+[2026-12-07T06:38:17.797889+00:00] RUN context-memory-semantic-64 elapsed=45.0s rss=238.6MiB cpu=65.2s
+[2026-12-07T06:38:32.804268+00:00] RUN context-memory-semantic-64 elapsed=60.0s rss=232.5MiB cpu=86.0s
+[2026-12-07T06:38:41.808836+00:00] END context-memory-semantic-64 rc=0 reason=exited wall=69.0s peakRSS=383.2MiB
+[2026-12-07T06:38:41.809096+00:00] START context-memory-micro-64: /home/ubuntu/sdk-v06/bin/context-stress -store memory -mode micro -turns 64 -timeout 6m -duration 0 -step-delay 0 -payload-bytes 4096 -window 7000 -keep-recent 1 -siblings 2 -state-limit-bytes 268435456 -cpuprofile /home/ubuntu/go-agent-sdk/test-results/context-v06-20261207/matrix/context-memory-micro-64/cpu.pprof -out /home/ubuntu/go-agent-sdk/test-results/context-v06-20261207/matrix/context-memory-micro-64/result.json
+[2026-12-07T06:38:56.816221+00:00] RUN context-memory-micro-64 elapsed=15.0s rss=100.8MiB cpu=23.9s
+[2026-12-07T06:39:11.822980+00:00] RUN context-memory-micro-64 elapsed=30.0s rss=156.0MiB cpu=47.0s
+[2026-12-07T06:39:26.829412+00:00] RUN context-memory-micro-64 elapsed=45.0s rss=193.3MiB cpu=69.6s
+[2026-12-07T06:39:41.837219+00:00] RUN context-memory-micro-64 elapsed=60.0s rss=226.4MiB cpu=91.9s
+[2026-12-07T06:39:56.846295+00:00] RUN context-memory-micro-64 elapsed=75.0s rss=267.4MiB cpu=114.2s
+[2026-12-07T06:40:11.853341+00:00] RUN context-memory-micro-64 elapsed=90.0s rss=291.5MiB cpu=136.5s
+[2026-12-07T06:40:26.860082+00:00] RUN context-memory-micro-64 elapsed=105.1s rss=312.0MiB cpu=158.6s
+[2026-12-07T06:40:34.865644+00:00] END context-memory-micro-64 rc=0 reason=exited wall=113.1s peakRSS=429.6MiB
+[2026-12-07T06:40:34.865972+00:00] START context-memory-disabled-64: /home/ubuntu/sdk-v06/bin/context-stress -store memory -mode disabled -turns 64 -timeout 6m -duration 0 -step-delay 0 -payload-bytes 4096 -window 7000 -keep-recent 1 -siblings 2 -state-limit-bytes 268435456 -cpuprofile /home/ubuntu/go-agent-sdk/test-results/context-v06-20261207/matrix/context-memory-disabled-64/cpu.pprof -out /home/ubuntu/go-agent-sdk/test-results/context-v06-20261207/matrix/context-memory-disabled-64/result.json
+[2026-12-07T06:40:49.873570+00:00] RUN context-memory-disabled-64 elapsed=15.0s rss=114.6MiB cpu=22.7s
+[2026-12-07T06:40:55.876804+00:00] END context-memory-disabled-64 rc=0 reason=exited wall=21.0s peakRSS=154.0MiB
+[2026-12-07T06:40:55.877062+00:00] START context-sqlite-semantic-40: /home/ubuntu/sdk-v06/bin/context-stress -store sqlite -mode semantic -turns 40 -timeout 8m -duration 0 -step-delay 0 -payload-bytes 4096 -window 7000 -keep-recent 1 -siblings 2 -state-limit-bytes 268435456 -cpuprofile /home/ubuntu/go-agent-sdk/test-results/context-v06-20261207/matrix/context-sqlite-semantic-40/cpu.pprof -out /home/ubuntu/go-agent-sdk/test-results/context-v06-20261207/matrix/context-sqlite-semantic-40/result.json
+[2026-12-07T06:41:10.908817+00:00] RUN context-sqlite-semantic-40 elapsed=15.0s rss=65.3MiB cpu=16.5s
+[2026-12-07T06:41:25.915530+00:00] RUN context-sqlite-semantic-40 elapsed=30.0s rss=101.6MiB cpu=33.1s
+[2026-12-07T06:41:40.922174+00:00] RUN context-sqlite-semantic-40 elapsed=45.0s rss=124.2MiB cpu=49.7s
+[2026-12-07T06:41:55.928862+00:00] RUN context-sqlite-semantic-40 elapsed=60.1s rss=162.8MiB cpu=66.2s
+[2026-12-07T06:42:10.935873+00:00] RUN context-sqlite-semantic-40 elapsed=75.1s rss=190.4MiB cpu=82.8s
+[2026-12-07T06:42:25.942348+00:00] RUN context-sqlite-semantic-40 elapsed=90.1s rss=180.0MiB cpu=99.2s
+[2026-12-07T06:42:40.949247+00:00] RUN context-sqlite-semantic-40 elapsed=105.1s rss=178.4MiB cpu=115.8s
+[2026-12-07T06:42:50.954313+00:00] END context-sqlite-semantic-40 rc=0 reason=exited wall=115.1s peakRSS=290.4MiB
+[2026-12-07T06:42:50.954936+00:00] START context-default-limit8: /home/ubuntu/sdk-v06/bin/context-stress -store memory -mode semantic -turns 30 -compact-limit 8 -timeout 45s -duration 0 -step-delay 0 -payload-bytes 4096 -window 7000 -keep-recent 1 -siblings 2 -state-limit-bytes 268435456 -cpuprofile /home/ubuntu/go-agent-sdk/test-results/context-v06-20261207/matrix/context-default-limit8/cpu.pprof -out /home/ubuntu/go-agent-sdk/test-results/context-v06-20261207/matrix/context-default-limit8/result.json
+[2026-12-07T06:42:51.956722+00:00] END context-default-limit8 rc=1 reason=exited wall=1.0s peakRSS=0.4MiB
+[2026-12-07T06:42:51.957445+00:00] START context-memory-10min: /home/ubuntu/sdk-v06/bin/context-stress -store memory -mode semantic -turns 100 -duration 10m -timeout 13m -step-delay 2s -siblings 1 -payload-bytes 2048 -window 12000 -keep-recent 2 -state-limit-bytes 268435456 -cpuprofile /home/ubuntu/go-agent-sdk/test-results/context-v06-20261207/matrix/context-memory-10min/cpu.pprof -out /home/ubuntu/go-agent-sdk/test-results/context-v06-20261207/matrix/context-memory-10min/result.json
+[2026-12-07T06:43:06.965048+00:00] RUN context-memory-10min elapsed=15.0s rss=20.0MiB cpu=0.1s
+[2026-12-07T06:43:21.971719+00:00] RUN context-memory-10min elapsed=30.0s rss=21.7MiB cpu=0.5s
+[2026-12-07T06:43:36.978402+00:00] RUN context-memory-10min elapsed=45.0s rss=25.0MiB cpu=1.0s
+[2026-12-07T06:43:51.985597+00:00] RUN context-memory-10min elapsed=60.0s rss=24.7MiB cpu=1.9s
+[2026-12-07T06:44:06.992554+00:00] RUN context-memory-10min elapsed=75.0s rss=30.9MiB cpu=3.0s
+[2026-12-07T06:44:22.000025+00:00] RUN context-memory-10min elapsed=90.0s rss=30.7MiB cpu=4.2s
+[2026-12-07T06:44:37.007107+00:00] RUN context-memory-10min elapsed=105.0s rss=42.2MiB cpu=5.9s
+[2026-12-07T06:44:52.014157+00:00] RUN context-memory-10min elapsed=120.1s rss=33.6MiB cpu=7.9s
+[2026-12-07T06:45:07.021062+00:00] RUN context-memory-10min elapsed=135.1s rss=40.8MiB cpu=10.3s
+[2026-12-07T06:45:22.027959+00:00] RUN context-memory-10min elapsed=150.1s rss=47.7MiB cpu=12.9s
+[2026-12-07T06:45:37.035150+00:00] RUN context-memory-10min elapsed=165.1s rss=47.3MiB cpu=15.4s
+[2026-12-07T06:45:52.042288+00:00] RUN context-memory-10min elapsed=180.1s rss=68.8MiB cpu=19.1s
+[2026-12-07T06:46:07.049023+00:00] RUN context-memory-10min elapsed=195.1s rss=65.1MiB cpu=22.4s
+[2026-12-07T06:46:22.055846+00:00] RUN context-memory-10min elapsed=210.1s rss=78.7MiB cpu=26.4s
+[2026-12-07T06:46:37.062719+00:00] RUN context-memory-10min elapsed=225.1s rss=76.2MiB cpu=30.1s
+[2026-12-07T06:46:52.069650+00:00] RUN context-memory-10min elapsed=240.1s rss=83.7MiB cpu=34.9s
+[2026-12-07T06:47:07.076662+00:00] RUN context-memory-10min elapsed=255.1s rss=88.3MiB cpu=39.3s
+[2026-12-07T06:47:22.084042+00:00] RUN context-memory-10min elapsed=270.1s rss=98.6MiB cpu=44.5s
+[2026-12-07T06:47:37.091173+00:00] RUN context-memory-10min elapsed=285.1s rss=97.1MiB cpu=49.8s
+[2026-12-07T06:47:52.098261+00:00] RUN context-memory-10min elapsed=300.1s rss=75.3MiB cpu=54.7s
+[2026-12-07T06:48:07.105336+00:00] RUN context-memory-10min elapsed=315.1s rss=124.6MiB cpu=61.0s
+[2026-12-07T06:48:22.120015+00:00] RUN context-memory-10min elapsed=330.2s rss=93.7MiB cpu=67.0s
+[2026-12-07T06:48:37.128218+00:00] RUN context-memory-10min elapsed=345.2s rss=146.8MiB cpu=74.2s
+[2026-12-07T06:48:52.135188+00:00] RUN context-memory-10min elapsed=360.2s rss=142.0MiB cpu=80.6s
+[2026-12-07T06:49:07.142646+00:00] RUN context-memory-10min elapsed=375.2s rss=128.6MiB cpu=87.2s
+[2026-12-07T06:49:22.149966+00:00] RUN context-memory-10min elapsed=390.2s rss=123.8MiB cpu=94.4s
+[2026-12-07T06:49:37.157477+00:00] RUN context-memory-10min elapsed=405.2s rss=133.2MiB cpu=101.9s
+[2026-12-07T06:49:52.164662+00:00] RUN context-memory-10min elapsed=420.2s rss=182.0MiB cpu=109.4s
+[2026-12-07T06:50:07.171686+00:00] RUN context-memory-10min elapsed=435.2s rss=130.3MiB cpu=116.9s
+[2026-12-07T06:50:22.180324+00:00] RUN context-memory-10min elapsed=450.2s rss=195.8MiB cpu=124.7s
+[2026-12-07T06:50:37.187866+00:00] RUN context-memory-10min elapsed=465.2s rss=226.4MiB cpu=133.2s
+[2026-12-07T06:50:52.195019+00:00] RUN context-memory-10min elapsed=480.2s rss=231.5MiB cpu=142.1s
+[2026-12-07T06:51:07.202888+00:00] RUN context-memory-10min elapsed=495.2s rss=201.2MiB cpu=149.9s
+[2026-12-07T06:51:22.210195+00:00] RUN context-memory-10min elapsed=510.3s rss=197.2MiB cpu=158.5s
+[2026-12-07T06:51:37.218363+00:00] RUN context-memory-10min elapsed=525.3s rss=224.4MiB cpu=167.6s
+[2026-12-07T06:51:52.225039+00:00] RUN context-memory-10min elapsed=540.3s rss=199.3MiB cpu=176.7s
+[2026-12-07T06:52:07.231865+00:00] RUN context-memory-10min elapsed=555.3s rss=255.0MiB cpu=185.4s
+[2026-12-07T06:52:22.240600+00:00] RUN context-memory-10min elapsed=570.3s rss=245.0MiB cpu=195.3s
+[2026-12-07T06:52:37.249235+00:00] RUN context-memory-10min elapsed=585.3s rss=225.1MiB cpu=205.3s
+[2026-12-07T06:52:52.257826+00:00] RUN context-memory-10min elapsed=600.3s rss=260.3MiB cpu=214.9s
+[2026-12-07T06:52:58.262214+00:00] END context-memory-10min rc=0 reason=exited wall=606.3s peakRSS=356.5MiB
+{"cases": 15, "nonzero_exit_cases": 1, "output": "/home/ubuntu/go-agent-sdk/test-results/context-v06-20261207/matrix"}
+[
+  {
+    "case": "context-default-limit8",
+    "returncode": 1,
+    "termination": "exited",
+    "process_wall_s": 1.0009269600013795,
+    "external_peak_rss_mib": 0.4296875,
+    "external_cpu_s": 0,
+    "kind": "context",
+    "store": "memory",
+    "mode": "semantic",
+    "turns": 10,
+    "siblings": 2,
+    "observed_complete_payload_turns": 10,
+    "turns_note": "turns is final-result counter; observed_complete_payload_turns is from receipts, not a completed Run claim",
+    "payload_bytes": 4096,
+    "pass": false,
+    "observed_stop": "run=7231d3dfe1f8c0e5288fc3ea1cb8a2cf role=child state=suspended reason=context_blocked pending=\"summary request limit reached (cycle/run)\" error=<nil>",
+    "workload_s": 0.620677929,
+    "completed": 0,
+    "model_calls": 20,
+    "tool_calls": 20,
+    "compact_committed": 8,
+    "compact_failed": 0,
+    "artifacts": 0,
+    "state_mib": 1.562546730041504,
+    "canonical_history_mib": 0.08655261993408203,
+    "state_history_ratio": 18.053141906409422,
+    "main_input_tokens_max": 4201,
+    "main_window": 7000,
+    "step_p50_s": 0.050960092,
+    "step_p95_s": 0.115879193,
+    "step_first_quarter_s": 0.018350086,
+    "step_last_quarter_s": 0.09918302400000001,
+    "step_last_first_ratio": 5.4050440962511015,
+    "compact_p50_s": 0.018006149,
+    "compact_p95_s": 0.023840077,
+    "unknown_operations": 0,
+    "unsettled_requests": 0,
+    "sqlite_reopen_equal": null,
+    "resource_heap_peak_mib": 8.077995300292969,
+    "resource_rss_peak_mib": 27.68359375,
+    "total_alloc_gib": 0.7148025929927826,
+    "gc_cycles": 240,
+    "errors": "[\"child_completed_parent_joined: root=waiting/ child=suspended/context_blocked\", \"child_completed_parent_joined: real wait_all/join missing (wait observed=true receipt=false result=)\", \"duration_and_turn_minima: completed_turns=0 minimum=30 child_elapsed=0s minimum=0s\", \"complete_tool_groups: canonical run=9be655728344f9bcd45898ddb026f78c: incomplete exchange decision=msg-a482efa049c132c0c1315e0339c6ed109f5ef9eabd84ef54f4cd533d7eb610d4 missing=map[join-child:true]\", \"request_dispatch_and_usage_settlement: operation=063b063ca6ff9d738bf4d9748c21ede5 state=in_flight observed=false attempts=1 unknown=false result_error=<nil>\", \"run=7231d3dfe1f8c0e5288fc3ea1cb8a2cf role=child state=suspended reason=context_blocked pending=\\\"summary request limit reached (cycle/run)\\\" error=<nil>\"]",
+    "expected_safety_boundary_observed": true
+  },
+  {
+    "case": "context-memory-10min",
+    "returncode": 0,
+    "termination": "exited",
+    "process_wall_s": 606.3038624920009,
+    "external_peak_rss_mib": 356.50390625,
+    "external_cpu_s": 220.46,
+    "kind": "context",
+    "store": "memory",
+    "mode": "semantic",
+    "turns": 230,
+    "siblings": 1,
+    "observed_complete_payload_turns": 230,
+    "turns_note": "turns is final-result counter; observed_complete_payload_turns is from receipts, not a completed Run claim",
+    "payload_bytes": 2048,
+    "pass": true,
+    "observed_stop": "completed",
+    "workload_s": 604.825154122,
+    "completed": 2,
+    "model_calls": 279,
+    "tool_calls": 230,
+    "compact_committed": 45,
+    "compact_failed": 0,
+    "artifacts": 0,
+    "state_mib": 44.776018142700195,
+    "canonical_history_mib": 0.5436477661132812,
+    "state_history_ratio": 82.36218546949773,
+    "main_input_tokens_max": 7816,
+    "main_window": 12000,
+    "step_p50_s": 2.50181399,
+    "step_p95_s": 3.425756747,
+    "step_first_quarter_s": 2.0800964772758617,
+    "step_last_quarter_s": 3.2967492493275867,
+    "step_last_first_ratio": 1.5849020876402231,
+    "compact_p50_s": 0.215195868,
+    "compact_p95_s": 0.552177172,
+    "unknown_operations": 0,
+    "unsettled_requests": 0,
+    "sqlite_reopen_equal": null,
+    "resource_heap_peak_mib": 231.47074127197266,
+    "resource_rss_peak_mib": 300.40625,
+    "total_alloc_gib": 206.02680747956038,
+    "gc_cycles": 6085,
+    "errors": "[]"
+  },
+  {
+    "case": "context-memory-disabled-64",
+    "returncode": 0,
+    "termination": "exited",
+    "process_wall_s": 21.010062859000755,
+    "external_peak_rss_mib": 153.9609375,
+    "external_cpu_s": 29.81,
+    "kind": "context",
+    "store": "memory",
+    "mode": "disabled",
+    "turns": 64,
+    "siblings": 2,
+    "observed_complete_payload_turns": 64,
+    "turns_note": "turns is final-result counter; observed_complete_payload_turns is from receipts, not a completed Run claim",
+    "payload_bytes": 4096,
+    "pass": true,
+    "observed_stop": "completed",
+    "workload_s": 20.027114389,
+    "completed": 2,
+    "model_calls": 68,
+    "tool_calls": 128,
+    "compact_committed": 0,
+    "compact_failed": 0,
+    "artifacts": 0,
+    "state_mib": 20.328641891479492,
+    "canonical_history_mib": 0.5465641021728516,
+    "state_history_ratio": 37.19351821801596,
+    "main_input_tokens_max": 190763,
+    "main_window": 7000,
+    "step_p50_s": 0.260125272,
+    "step_p95_s": 0.716101733,
+    "step_first_quarter_s": 0.0400849615,
+    "step_last_quarter_s": 0.6323692609374999,
+    "step_last_first_ratio": 15.775723295568088,
+    "compact_p50_s": 0.0,
+    "compact_p95_s": 0.0,
+    "unknown_operations": 0,
+    "unsettled_requests": 0,
+    "sqlite_reopen_equal": null,
+    "resource_heap_peak_mib": 86.16685485839844,
+    "resource_rss_peak_mib": 128.125,
+    "total_alloc_gib": 31.836539939045906,
+    "gc_cycles": 1986,
+    "errors": "[]"
+  },
+  {
+    "case": "context-memory-micro-64",
+    "returncode": 0,
+    "termination": "exited",
+    "process_wall_s": 113.05575962900184,
+    "external_peak_rss_mib": 429.57421875,
+    "external_cpu_s": 168.55,
+    "kind": "context",
+    "store": "memory",
+    "mode": "micro",
+    "turns": 64,
+    "siblings": 2,
+    "observed_complete_payload_turns": 64,
+    "turns_note": "turns is final-result counter; observed_complete_payload_turns is from receipts, not a completed Run claim",
+    "payload_bytes": 4096,
+    "pass": true,
+    "observed_stop": "completed",
+    "workload_s": 110.496108464,
+    "completed": 2,
+    "model_calls": 131,
+    "tool_calls": 128,
+    "compact_committed": 63,
+    "compact_failed": 0,
+    "artifacts": 126,
+    "state_mib": 52.53267765045166,
+    "canonical_history_mib": 0.5465660095214844,
+    "state_history_ratio": 96.114058933968,
+    "main_input_tokens_max": 4810,
+    "main_window": 7000,
+    "step_p50_s": 1.3007139429999999,
+    "step_p95_s": 4.230124158,
+    "step_first_quarter_s": 0.180934537625,
+    "step_last_quarter_s": 3.7149695021249998,
+    "step_last_first_ratio": 20.532119245384454,
+    "compact_p50_s": 0.248731355,
+    "compact_p95_s": 0.727259048,
+    "unknown_operations": 0,
+    "unsettled_requests": 0,
+    "sqlite_reopen_equal": null,
+    "resource_heap_peak_mib": 274.11231231689453,
+    "resource_rss_peak_mib": 407.67578125,
+    "total_alloc_gib": 147.51859649270773,
+    "gc_cycles": 3601,
+    "errors": "[]"
+  },
+  {
+    "case": "context-memory-semantic-64",
+    "returncode": 0,
+    "termination": "exited",
+    "process_wall_s": 69.03180738800074,
+    "external_peak_rss_mib": 383.25,
+    "external_cpu_s": 96.63,
+    "kind": "context",
+    "store": "memory",
+    "mode": "semantic",
+    "turns": 64,
+    "siblings": 2,
+    "observed_complete_payload_turns": 64,
+    "turns_note": "turns is final-result counter; observed_complete_payload_turns is from receipts, not a completed Run claim",
+    "payload_bytes": 4096,
+    "pass": true,
+    "observed_stop": "completed",
+    "workload_s": 67.346971954,
+    "completed": 2,
+    "model_calls": 131,
+    "tool_calls": 128,
+    "compact_committed": 63,
+    "compact_failed": 0,
+    "artifacts": 0,
+    "state_mib": 51.66289138793945,
+    "canonical_history_mib": 0.5465641021728516,
+    "state_history_ratio": 94.52302334265084,
+    "main_input_tokens_max": 4204,
+    "main_window": 7000,
+    "step_p50_s": 0.855556744,
+    "step_p95_s": 2.478907308,
+    "step_first_quarter_s": 0.11743271518750001,
+    "step_last_quarter_s": 2.20172932475,
+    "step_last_first_ratio": 18.7488581970926,
+    "compact_p50_s": 0.183119431,
+    "compact_p95_s": 0.509884394,
+    "unknown_operations": 0,
+    "unsettled_requests": 0,
+    "sqlite_reopen_equal": null,
+    "resource_heap_peak_mib": 229.29352569580078,
+    "resource_rss_peak_mib": 364.25,
+    "total_alloc_gib": 113.40578985214233,
+    "gc_cycles": 2937,
+    "errors": "[]"
+  },
+  {
+    "case": "context-sqlite-semantic-40",
+    "returncode": 0,
+    "termination": "exited",
+    "process_wall_s": 115.07644548700046,
+    "external_peak_rss_mib": 290.44140625,
+    "external_cpu_s": 125.55,
+    "kind": "context",
+    "store": "sqlite",
+    "mode": "semantic",
+    "turns": 40,
+    "siblings": 2,
+    "observed_complete_payload_turns": 40,
+    "turns_note": "turns is final-result counter; observed_complete_payload_turns is from receipts, not a completed Run claim",
+    "payload_bytes": 4096,
+    "pass": true,
+    "observed_stop": "completed",
+    "workload_s": 112.924309147,
+    "completed": 2,
+    "model_calls": 83,
+    "tool_calls": 80,
+    "compact_committed": 39,
+    "compact_failed": 0,
+    "artifacts": 0,
+    "state_mib": 21.406184196472168,
+    "canonical_history_mib": 0.3424491882324219,
+    "state_history_ratio": 62.5090814405543,
+    "main_input_tokens_max": 4204,
+    "main_window": 7000,
+    "step_p50_s": 2.038843556,
+    "step_p95_s": 6.610257853,
+    "step_first_quarter_s": 0.2978253064,
+    "step_last_quarter_s": 5.831363121800001,
+    "step_last_first_ratio": 19.579810702748265,
+    "compact_p50_s": 0.449024951,
+    "compact_p95_s": 1.477057645,
+    "unknown_operations": 0,
+    "unsettled_requests": 0,
+    "sqlite_reopen_equal": true,
+    "resource_heap_peak_mib": 210.31256866455078,
+    "resource_rss_peak_mib": 270.86328125,
+    "total_alloc_gib": 57.01000449061394,
+    "gc_cycles": 2032,
+    "errors": "[]"
+  },
+  {
+    "case": "memory-c001",
+    "returncode": 0,
+    "termination": "exited",
+    "process_wall_s": 45.02528306599925,
+    "external_peak_rss_mib": 82.91015625,
+    "external_cpu_s": 73.59,
+    "kind": "concurrency",
+    "store": "memory",
+    "concurrency": 1,
+    "tasks": 64,
+    "children": 0,
+    "turns": 4,
+    "payload_bytes": 1024,
+    "pass": true,
+    "completed": 64,
+    "model_calls": 320,
+    "tool_calls": 256,
+    "workload_s": 44.156177548,
+    "throughput_tasks_s": 1.449400821219834,
+    "p50_s": 0.661689902,
+    "p95_s": 1.27854413,
+    "p99_s": 1.339272342,
+    "model_max_active": 1,
+    "total_alloc_gib": 55.531961157917976,
+    "gc_cycles": 5532,
+    "goroutines_before": 3,
+    "goroutines_after": 3,
+    "load_calls": 6107,
+    "update_calls": 2177,
+    "boundary_load_calls": 128,
+    "legacy_observer": false,
+    "load_mean_ms": 2.514426,
+    "update_mean_ms": 17.304808,
+    "sqlite_reopen_equal": null,
+    "errors": "[]"
+  },
+  {
+    "case": "memory-c008",
+    "returncode": 0,
+    "termination": "exited",
+    "process_wall_s": 38.019518749999406,
+    "external_peak_rss_mib": 98.2109375,
+    "external_cpu_s": 68.36,
+    "kind": "concurrency",
+    "store": "memory",
+    "concurrency": 8,
+    "tasks": 64,
+    "children": 0,
+    "turns": 4,
+    "payload_bytes": 1024,
+    "pass": true,
+    "completed": 64,
+    "model_calls": 320,
+    "tool_calls": 256,
+    "workload_s": 37.80988306,
+    "throughput_tasks_s": 1.6926791309679339,
+    "p50_s": 4.441710166,
+    "p95_s": 8.360166098,
+    "p99_s": 8.985313272,
+    "model_max_active": 2,
+    "total_alloc_gib": 48.74032571166754,
+    "gc_cycles": 4311,
+    "goroutines_before": 3,
+    "goroutines_after": 4,
+    "load_calls": 4630,
+    "update_calls": 2177,
+    "boundary_load_calls": 128,
+    "legacy_observer": false,
+    "load_mean_ms": 42.813808,
+    "update_mean_ms": 58.22418,
+    "sqlite_reopen_equal": null,
+    "errors": "[]"
+  },
+  {
+    "case": "memory-c032",
+    "returncode": 0,
+    "termination": "exited",
+    "process_wall_s": 35.016497152999364,
+    "external_peak_rss_mib": 94.35546875,
+    "external_cpu_s": 62.11,
+    "kind": "concurrency",
+    "store": "memory",
+    "concurrency": 32,
+    "tasks": 64,
+    "children": 0,
+    "turns": 4,
+    "payload_bytes": 1024,
+    "pass": true,
+    "completed": 64,
+    "model_calls": 320,
+    "tool_calls": 256,
+    "workload_s": 34.47060067,
+    "throughput_tasks_s": 1.856654620344334,
+    "p50_s": 9.184723138,
+    "p95_s": 25.780401488,
+    "p99_s": 25.866850397,
+    "model_max_active": 2,
+    "total_alloc_gib": 42.457645393908024,
+    "gc_cycles": 3735,
+    "goroutines_before": 3,
+    "goroutines_after": 3,
+    "load_calls": 4142,
+    "update_calls": 2177,
+    "boundary_load_calls": 128,
+    "legacy_observer": false,
+    "load_mean_ms": 156.437769,
+    "update_mean_ms": 162.733604,
+    "sqlite_reopen_equal": null,
+    "errors": "[]"
+  },
+  {
+    "case": "memory-c064",
+    "returncode": 0,
+    "termination": "exited",
+    "process_wall_s": 32.016047214001446,
+    "external_peak_rss_mib": 87.09765625,
+    "external_cpu_s": 56.74,
+    "kind": "concurrency",
+    "store": "memory",
+    "concurrency": 64,
+    "tasks": 64,
+    "children": 0,
+    "turns": 4,
+    "payload_bytes": 1024,
+    "pass": true,
+    "completed": 64,
+    "model_calls": 320,
+    "tool_calls": 256,
+    "workload_s": 31.043885046,
+    "throughput_tasks_s": 2.061597635256235,
+    "p50_s": 24.777343245,
+    "p95_s": 31.002406152,
+    "p99_s": 31.043641244,
+    "model_max_active": 3,
+    "total_alloc_gib": 36.80545827746391,
+    "gc_cycles": 3256,
+    "goroutines_before": 3,
+    "goroutines_after": 3,
+    "load_calls": 4065,
+    "update_calls": 2177,
+    "boundary_load_calls": 128,
+    "legacy_observer": false,
+    "load_mean_ms": 253.882961,
+    "update_mean_ms": 261.048049,
+    "sqlite_reopen_equal": null,
+    "errors": "[]"
+  },
+  {
+    "case": "memory-io-c032",
+    "returncode": 0,
+    "termination": "exited",
+    "process_wall_s": 8.003877181999997,
+    "external_peak_rss_mib": 57.76953125,
+    "external_cpu_s": 13.42,
+    "kind": "concurrency",
+    "store": "memory",
+    "concurrency": 32,
+    "tasks": 32,
+    "children": 0,
+    "turns": 4,
+    "payload_bytes": 1024,
+    "pass": true,
+    "completed": 32,
+    "model_calls": 160,
+    "tool_calls": 128,
+    "workload_s": 7.711491904,
+    "throughput_tasks_s": 4.149650988209091,
+    "p50_s": 7.150560645,
+    "p95_s": 7.711307219,
+    "p99_s": 7.711381507,
+    "model_max_active": 16,
+    "total_alloc_gib": 8.715361580252647,
+    "gc_cycles": 1359,
+    "goroutines_before": 3,
+    "goroutines_after": 3,
+    "load_calls": 2084,
+    "update_calls": 1089,
+    "boundary_load_calls": 64,
+    "legacy_observer": false,
+    "load_mean_ms": 70.186084,
+    "update_mean_ms": 72.996178,
+    "sqlite_reopen_equal": null,
+    "errors": "[]"
+  },
+  {
+    "case": "memory-tree-c008",
+    "returncode": 0,
+    "termination": "exited",
+    "process_wall_s": 14.006492732998595,
+    "external_peak_rss_mib": 63.2578125,
+    "external_cpu_s": 25.92,
+    "kind": "concurrency",
+    "store": "memory",
+    "concurrency": 8,
+    "tasks": 8,
+    "children": 4,
+    "turns": 4,
+    "payload_bytes": 1024,
+    "pass": true,
+    "completed": 8,
+    "model_calls": 184,
+    "tool_calls": 128,
+    "workload_s": 13.501513037,
+    "throughput_tasks_s": 0.5925261841451792,
+    "p50_s": 13.381949912,
+    "p95_s": 13.501458974,
+    "p99_s": 13.501458974,
+    "model_max_active": 8,
+    "total_alloc_gib": 16.460208021104336,
+    "gc_cycles": 2411,
+    "goroutines_before": 3,
+    "goroutines_after": 4,
+    "load_calls": 2553,
+    "update_calls": 1268,
+    "boundary_load_calls": 24,
+    "legacy_observer": false,
+    "load_mean_ms": 92.092123,
+    "update_mean_ms": 101.021592,
+    "sqlite_reopen_equal": null,
+    "errors": "[]"
+  },
+  {
+    "case": "sqlite-c001",
+    "returncode": 0,
+    "termination": "exited",
+    "process_wall_s": 11.00512146300025,
+    "external_peak_rss_mib": 46.4453125,
+    "external_cpu_s": 12.64,
+    "kind": "concurrency",
+    "store": "sqlite",
+    "concurrency": 1,
+    "tasks": 16,
+    "children": 0,
+    "turns": 4,
+    "payload_bytes": 1024,
+    "pass": true,
+    "completed": 16,
+    "model_calls": 80,
+    "tool_calls": 64,
+    "workload_s": 10.877943418,
+    "throughput_tasks_s": 1.470866264437854,
+    "p50_s": 0.63148312,
+    "p95_s": 1.322523212,
+    "p99_s": 1.322523212,
+    "model_max_active": 1,
+    "total_alloc_gib": 5.109156168997288,
+    "gc_cycles": 1232,
+    "goroutines_before": 4,
+    "goroutines_after": 4,
+    "load_calls": 1537,
+    "update_calls": 545,
+    "boundary_load_calls": 32,
+    "legacy_observer": false,
+    "load_mean_ms": 2.654672,
+    "update_mean_ms": 18.703007,
+    "sqlite_reopen_equal": true,
+    "errors": "[]"
+  },
+  {
+    "case": "sqlite-c008",
+    "returncode": 0,
+    "termination": "exited",
+    "process_wall_s": 10.004804899999726,
+    "external_peak_rss_mib": 45.3984375,
+    "external_cpu_s": 11.54,
+    "kind": "concurrency",
+    "store": "sqlite",
+    "concurrency": 8,
+    "tasks": 16,
+    "children": 0,
+    "turns": 4,
+    "payload_bytes": 1024,
+    "pass": true,
+    "completed": 16,
+    "model_calls": 80,
+    "tool_calls": 64,
+    "workload_s": 9.714404253,
+    "throughput_tasks_s": 1.6470387255151426,
+    "p50_s": 2.462826492,
+    "p95_s": 7.251497296,
+    "p99_s": 7.251497296,
+    "model_max_active": 1,
+    "total_alloc_gib": 4.306075565516949,
+    "gc_cycles": 1034,
+    "goroutines_before": 4,
+    "goroutines_after": 4,
+    "load_calls": 1182,
+    "update_calls": 545,
+    "boundary_load_calls": 32,
+    "legacy_observer": false,
+    "load_mean_ms": 45.018365,
+    "update_mean_ms": 54.351789,
+    "sqlite_reopen_equal": true,
+    "errors": "[]"
+  },
+  {
+    "case": "sqlite-c016",
+    "returncode": 0,
+    "termination": "exited",
+    "process_wall_s": 9.0043229039984,
+    "external_peak_rss_mib": 46.0,
+    "external_cpu_s": 10.19,
+    "kind": "concurrency",
+    "store": "sqlite",
+    "concurrency": 16,
+    "tasks": 16,
+    "children": 0,
+    "turns": 4,
+    "payload_bytes": 1024,
+    "pass": true,
+    "completed": 16,
+    "model_calls": 80,
+    "tool_calls": 64,
+    "workload_s": 8.47221065,
+    "throughput_tasks_s": 1.8885271697062918,
+    "p50_s": 8.062304576,
+    "p95_s": 8.472128478,
+    "p99_s": 8.472128478,
+    "model_max_active": 1,
+    "total_alloc_gib": 3.6459605768322945,
+    "gc_cycles": 904,
+    "goroutines_before": 4,
+    "goroutines_after": 4,
+    "load_calls": 1091,
+    "update_calls": 545,
+    "boundary_load_calls": 32,
+    "legacy_observer": false,
+    "load_mean_ms": 77.517372,
+    "update_mean_ms": 90.366536,
+    "sqlite_reopen_equal": true,
+    "errors": "[]"
+  }
+]
+{
+  "checked_at_utc": "2026-12-07T06:53:02.308538+00:00",
+  "unchanged": true,
+  "changed": []
+}
+[final] finished frozen verification and full matrix

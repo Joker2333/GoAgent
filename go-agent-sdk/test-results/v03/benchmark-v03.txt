@@ -1,0 +1,11 @@
+goos: linux
+goarch: arm64
+pkg: github.com/crawford/agent-runtime
+BenchmarkUnitRoundTrip/Final-6         	     468	   2534450 ns/op	  925348 B/op	    9464 allocs/op
+BenchmarkUnitRoundTrip/Final-6         	     482	   2513224 ns/op	  925213 B/op	    9465 allocs/op
+BenchmarkUnitRoundTrip/Final-6         	     480	   2577714 ns/op	  926746 B/op	    9471 allocs/op
+BenchmarkUnitRoundTrip/Tools4-6        	      86	  13696349 ns/op	 6379414 B/op	   25485 allocs/op
+BenchmarkUnitRoundTrip/Tools4-6        	      91	  13087388 ns/op	 6370584 B/op	   25407 allocs/op
+BenchmarkUnitRoundTrip/Tools4-6        	      93	  13191889 ns/op	 6351780 B/op	   25388 allocs/op
+PASS
+ok  	github.com/crawford/agent-runtime	8.053s

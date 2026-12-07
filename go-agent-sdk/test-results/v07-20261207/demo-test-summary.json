@@ -1,0 +1,6 @@
+{
+  "passed_including_subtests": 105,
+  "top_level_passed": 30,
+  "failed_events": 0,
+  "command": "go test -race ./... -count=1 -json; go vet ./..."
+}

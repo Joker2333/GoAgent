@@ -1,0 +1,14 @@
+{"rss_kib": 436, "rss_high_water_kib": 436, "threads": 1, "cpu_seconds": 0.0, "elapsed_seconds": 0.0003839249984594062, "timestamp": "2026-12-07T06:37:18.768971+00:00"}
+{"rss_kib": 32728, "rss_high_water_kib": 32840, "threads": 11, "cpu_seconds": 2.06, "elapsed_seconds": 1.0006925199995749, "timestamp": "2026-12-07T06:37:19.769391+00:00"}
+{"rss_kib": 34368, "rss_high_water_kib": 39832, "threads": 12, "cpu_seconds": 4.14, "elapsed_seconds": 2.0011602889971982, "timestamp": "2026-12-07T06:37:20.769857+00:00"}
+{"rss_kib": 35304, "rss_high_water_kib": 42300, "threads": 12, "cpu_seconds": 6.22, "elapsed_seconds": 3.001643803996558, "timestamp": "2026-12-07T06:37:21.770321+00:00"}
+{"rss_kib": 39132, "rss_high_water_kib": 42924, "threads": 12, "cpu_seconds": 8.29, "elapsed_seconds": 4.002079142999719, "timestamp": "2026-12-07T06:37:22.770778+00:00"}
+{"rss_kib": 37032, "rss_high_water_kib": 43928, "threads": 12, "cpu_seconds": 10.34, "elapsed_seconds": 5.002508058998501, "timestamp": "2026-12-07T06:37:23.771182+00:00"}
+{"rss_kib": 39368, "rss_high_water_kib": 45176, "threads": 12, "cpu_seconds": 12.36, "elapsed_seconds": 6.002942257997347, "timestamp": "2026-12-07T06:37:24.771667+00:00"}
+{"rss_kib": 38148, "rss_high_water_kib": 49960, "threads": 12, "cpu_seconds": 14.39, "elapsed_seconds": 7.0034064629981, "timestamp": "2026-12-07T06:37:25.772092+00:00"}
+{"rss_kib": 40408, "rss_high_water_kib": 50968, "threads": 12, "cpu_seconds": 16.45, "elapsed_seconds": 8.003826891999779, "timestamp": "2026-12-07T06:37:26.772509+00:00"}
+{"rss_kib": 44220, "rss_high_water_kib": 54204, "threads": 12, "cpu_seconds": 18.37, "elapsed_seconds": 9.004244522999215, "timestamp": "2026-12-07T06:37:27.772919+00:00"}
+{"rss_kib": 44424, "rss_high_water_kib": 58108, "threads": 12, "cpu_seconds": 20.34, "elapsed_seconds": 10.004664123996918, "timestamp": "2026-12-07T06:37:28.773339+00:00"}
+{"rss_kib": 41572, "rss_high_water_kib": 59164, "threads": 12, "cpu_seconds": 22.28, "elapsed_seconds": 11.005090632999782, "timestamp": "2026-12-07T06:37:29.773785+00:00"}
+{"rss_kib": 53424, "rss_high_water_kib": 61640, "threads": 12, "cpu_seconds": 24.05, "elapsed_seconds": 12.005527856999834, "timestamp": "2026-12-07T06:37:30.774208+00:00"}
+{"rss_kib": 59248, "rss_high_water_kib": 64776, "threads": 12, "cpu_seconds": 25.92, "elapsed_seconds": 13.005946382996626, "timestamp": "2026-12-07T06:37:31.774636+00:00"}

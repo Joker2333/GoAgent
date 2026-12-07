@@ -1,0 +1,97 @@
+progress elapsed=10.0s dispatched=18 requests=18 operations=19 compactions=7 history=73204B state_sample=0B heap=5538872B rss=40996864B gc=1412 goroutines=7
+progress elapsed=20.0s dispatched=24 requests=24 operations=25 compactions=10 history=99956B state_sample=0B heap=8757576B rss=41394176B gc=2305 goroutines=6
+progress elapsed=30.0s dispatched=28 requests=28 operations=29 compactions=12 history=117792B state_sample=0B heap=13273280B rss=48558080B gc=2991 goroutines=7
+progress elapsed=40.0s dispatched=32 requests=32 operations=32 compactions=14 history=135348B state_sample=0B heap=15757368B rss=53067776B gc=3545 goroutines=7
+progress elapsed=50.0s dispatched=34 requests=34 operations=35 compactions=15 history=148865B state_sample=0B heap=10948568B rss=56250368B gc=4052 goroutines=7
+progress elapsed=60.0s dispatched=36 requests=36 operations=38 compactions=17 history=162102B state_sample=0B heap=15828728B rss=79495168B gc=4487 goroutines=6
+progress elapsed=70.0s dispatched=39 requests=39 operations=40 compactions=18 history=171020B state_sample=0B heap=18238024B rss=59977728B gc=4893 goroutines=7
+progress elapsed=80.0s dispatched=41 requests=41 operations=42 compactions=19 history=179938B state_sample=0B heap=42759728B rss=82481152B gc=5257 goroutines=6
+progress elapsed=90.0s dispatched=43 requests=43 operations=44 compactions=20 history=188856B state_sample=0B heap=45166952B rss=95252480B gc=5608 goroutines=7
+progress elapsed=100.0s dispatched=44 requests=44 operations=46 compactions=20 history=197774B state_sample=0B heap=57041264B rss=97689600B gc=5932 goroutines=7
+progress elapsed=110.0s dispatched=46 requests=46 operations=48 compactions=21 history=202373B state_sample=0B heap=32148912B rss=99045376B gc=6236 goroutines=7
+progress elapsed=120.0s dispatched=48 requests=48 operations=49 compactions=22 history=206972B state_sample=6761217B heap=34573528B rss=105758720B gc=6526 goroutines=7
+progress elapsed=130.0s dispatched=50 requests=50 operations=50 compactions=23 history=215610B state_sample=7284007B heap=41389048B rss=90021888B gc=6801 goroutines=6
+progress elapsed=140.0s dispatched=50 requests=50 operations=52 compactions=23 history=224528B state_sample=7305988B heap=45071624B rss=99266560B gc=7063 goroutines=7
+progress elapsed=150.0s dispatched=52 requests=52 operations=53 compactions=24 history=229127B state_sample=7840109B heap=20481600B rss=78872576B gc=7313 goroutines=6
+progress elapsed=160.0s dispatched=54 requests=53 operations=54 compactions=25 history=233446B state_sample=0B heap=21569608B rss=80109568B gc=7553 goroutines=6
+progress elapsed=170.0s dispatched=54 requests=54 operations=56 compactions=25 history=238045B state_sample=0B heap=47582864B rss=107585536B gc=7785 goroutines=6
+progress elapsed=180.0s dispatched=56 requests=56 operations=56 compactions=26 history=242644B state_sample=0B heap=49285392B rss=100462592B gc=8006 goroutines=7
+progress elapsed=190.0s dispatched=56 requests=56 operations=58 compactions=26 history=251282B state_sample=0B heap=68681296B rss=109584384B gc=8225 goroutines=6
+progress elapsed=200.0s dispatched=58 requests=58 operations=59 compactions=27 history=251562B state_sample=0B heap=27259624B rss=83251200B gc=8411 goroutines=7
+progress elapsed=210.0s dispatched=58 requests=58 operations=60 compactions=28 history=260200B state_sample=0B heap=47637664B rss=139870208B gc=8633 goroutines=6
+progress elapsed=220.0s dispatched=60 requests=60 operations=61 compactions=28 history=260480B state_sample=0B heap=26136040B rss=108892160B gc=8836 goroutines=6
+progress elapsed=230.0s dispatched=60 requests=60 operations=62 compactions=28 history=269118B state_sample=0B heap=48601216B rss=113815552B gc=9035 goroutines=7
+progress elapsed=240.0s dispatched=62 requests=62 operations=63 compactions=29 history=269398B state_sample=0B heap=62791352B rss=125386752B gc=9224 goroutines=7
+progress elapsed=250.0s dispatched=62 requests=62 operations=64 compactions=29 history=278036B state_sample=0B heap=38276448B rss=121884672B gc=9416 goroutines=6
+progress elapsed=260.0s dispatched=64 requests=64 operations=65 compactions=30 history=278316B state_sample=0B heap=29911920B rss=137568256B gc=9585 goroutines=7
+progress elapsed=270.0s dispatched=64 requests=64 operations=66 compactions=30 history=282635B state_sample=11517164B heap=51860560B rss=101904384B gc=9761 goroutines=7
+progress elapsed=280.0s dispatched=66 requests=66 operations=66 compactions=31 history=286954B state_sample=0B heap=94205064B rss=179613696B gc=9941 goroutines=7
+progress elapsed=290.0s dispatched=66 requests=66 operations=67 compactions=31 history=291553B state_sample=0B heap=30728880B rss=84033536B gc=10116 goroutines=7
+progress elapsed=300.0s dispatched=67 requests=67 operations=68 compactions=32 history=295872B state_sample=0B heap=47139680B rss=123572224B gc=10290 goroutines=7
+progress elapsed=310.0s dispatched=68 requests=68 operations=69 compactions=32 history=296152B state_sample=0B heap=72199248B rss=148766720B gc=10457 goroutines=6
+progress elapsed=320.0s dispatched=68 requests=68 operations=70 compactions=32 history=304790B state_sample=0B heap=54471840B rss=102866944B gc=10623 goroutines=6
+progress elapsed=330.0s dispatched=70 requests=70 operations=70 compactions=33 history=304790B state_sample=0B heap=40900992B rss=96600064B gc=10776 goroutines=7
+progress elapsed=340.0s dispatched=70 requests=70 operations=71 compactions=33 history=309389B state_sample=13606167B heap=27563416B rss=97398784B gc=10926 goroutines=7
+progress elapsed=350.0s dispatched=71 requests=71 operations=72 compactions=34 history=313708B state_sample=14302028B heap=49264144B rss=151379968B gc=11069 goroutines=6
+progress elapsed=360.0s dispatched=72 requests=72 operations=73 compactions=34 history=313988B state_sample=0B heap=49043088B rss=115187712B gc=11219 goroutines=7
+progress elapsed=370.0s dispatched=72 requests=72 operations=74 compactions=34 history=318307B state_sample=0B heap=111715824B rss=207654912B gc=11364 goroutines=7
+progress elapsed=380.0s dispatched=73 requests=73 operations=74 compactions=35 history=322626B state_sample=0B heap=37094024B rss=109047808B gc=11505 goroutines=6
+progress elapsed=390.0s dispatched=74 requests=74 operations=75 compactions=35 history=322906B state_sample=0B heap=112369664B rss=165085184B gc=11644 goroutines=8
+progress elapsed=400.0s dispatched=74 requests=74 operations=76 compactions=35 history=327225B state_sample=0B heap=50317376B rss=178954240B gc=11782 goroutines=6
+progress elapsed=410.0s dispatched=75 requests=75 operations=76 compactions=36 history=331544B state_sample=0B heap=61266080B rss=197951488B gc=11915 goroutines=6
+progress elapsed=420.0s dispatched=76 requests=76 operations=77 compactions=36 history=331824B state_sample=0B heap=39343240B rss=164614144B gc=12050 goroutines=6
+progress elapsed=430.0s dispatched=76 requests=76 operations=78 compactions=36 history=336143B state_sample=15875362B heap=39682568B rss=120606720B gc=12184 goroutines=6
+progress elapsed=440.0s dispatched=77 requests=77 operations=78 compactions=37 history=340462B state_sample=16625717B heap=63093776B rss=118464512B gc=12315 goroutines=7
+progress elapsed=450.0s dispatched=78 requests=78 operations=78 compactions=37 history=340742B state_sample=16657935B heap=44912504B rss=106651648B gc=12440 goroutines=7
+progress elapsed=460.0s dispatched=78 requests=78 operations=80 compactions=37 history=345061B state_sample=0B heap=127838232B rss=184336384B gc=12561 goroutines=6
+progress elapsed=470.0s dispatched=78 requests=78 operations=80 compactions=38 history=349380B state_sample=0B heap=98074664B rss=222187520B gc=12684 goroutines=7
+context-stress pass=false elapsed=487231.7ms turns=0 compact=38/38 failed=0 report=/home/ubuntu/go-agent-sdk/test-results/stress-20261207/context-sqlite-semantic-40/result.json data=/home/ubuntu/go-agent-sdk/test-results/stress-20261207/context-sqlite-semantic-40/context-data-1234875956
+child_completed_parent_joined: root=waiting/ child=running/
+child_completed_parent_joined: real wait_all/join missing (wait observed=true receipt=false result=)
+duration_and_turn_minima: completed_turns=0 minimum=40 child_elapsed=0s minimum=0s
+payload_exact_once_and_immutable: receipt count=78 expected completed turns*siblings=0
+complete_tool_groups: canonical run=1cae6b5ed96e62797196f283b6b07971: incomplete exchange decision=msg-ba6b3518c3c4956f33df7e7131c0b52de13b97a82c027c466d0dd9c3a3fe99f6 missing=map[payload-0000000040-01:true payload-0000000040-02:true]
+complete_tool_groups: canonical run=c19ad7774cd40b09cc5c3c9bbe2654ab: incomplete exchange decision=msg-0489812d83adf25da64a9699ae27f076d2898688a82158f416f17a7195291e3b missing=map[join-child:true]
+request_dispatch_and_usage_settlement: operation=3a469ebf1813b66ec84dfd9a281b8eb2 state=in_flight observed=false attempts=1 unknown=false result_error=<nil>
+local_and_ancestor_budget_consistency: run=1cae6b5ed96e62797196f283b6b07971 local requests=78/78 ops=78/78 usage={InputTokens:341459 OutputTokens:8795 Unknown:false}/{InputTokens:341459 OutputTokens:8795 Unknown:false} account_requests=78/78 ops=78/78 reserved=0 unknown=false overrun=false active=true
+local_and_ancestor_budget_consistency: run=c19ad7774cd40b09cc5c3c9bbe2654ab local requests=2/2 ops=2/2 usage={InputTokens:3287 OutputTokens:261 Unknown:false}/{InputTokens:3287 OutputTokens:261 Unknown:false} account_requests=80/80 ops=80/80 reserved=0 unknown=false overrun=false active=true
+compaction_sources_references_and_reduction: view=4dfefdcfa0b1183e8d5b957842b4a2af ProjectContext: incomplete tool result group
+compaction_sources_references_and_reduction: view=9c951c087498da78515342133d898927 ProjectContext: incomplete tool result group
+compaction_sources_references_and_reduction: view=d5c0df2da27776068f2997a7cf58e003 ProjectContext: incomplete tool result group
+compaction_sources_references_and_reduction: view=d817c542c123e7142703d396f6136cbf ProjectContext: incomplete tool result group
+compaction_sources_references_and_reduction: view=df02e0aa4728627f8ace173bceceaf6f ProjectContext: incomplete tool result group
+compaction_sources_references_and_reduction: view=0d7ffe1bee446345071851f65aa319c9 ProjectContext: incomplete tool result group
+compaction_sources_references_and_reduction: view=1403aef2dd11b077ff4fdd8360d5e988 ProjectContext: incomplete tool result group
+compaction_sources_references_and_reduction: view=610a4c319f303d56509684e352758c3b ProjectContext: incomplete tool result group
+compaction_sources_references_and_reduction: view=d36c0f06c953239436141c821b0936fb ProjectContext: incomplete tool result group
+compaction_sources_references_and_reduction: view=271d66c82f58930ac88451b22e098c48 ProjectContext: incomplete tool result group
+compaction_sources_references_and_reduction: view=2f3d71c298cbbd4ff27c9d5dbc33959a ProjectContext: incomplete tool result group
+compaction_sources_references_and_reduction: view=3426e3fb84c549270edf1289e3e8b35d ProjectContext: incomplete tool result group
+compaction_sources_references_and_reduction: view=11cc72126752bcecd6a327cc2b0a4979 ProjectContext: incomplete tool result group
+compaction_sources_references_and_reduction: view=347984e0d27c27e815e9fcdacd4e90d3 ProjectContext: incomplete tool result group
+compaction_sources_references_and_reduction: view=4cf5a0eef69eb8f8945b58c90d363dd7 ProjectContext: incomplete tool result group
+compaction_sources_references_and_reduction: view=4f83b2074cecd03d83607b2d2b999445 ProjectContext: incomplete tool result group
+compaction_sources_references_and_reduction: view=a12e5c74c67f5f67a4003cf4373da80c ProjectContext: incomplete tool result group
+compaction_sources_references_and_reduction: view=a87e179d227e9b66c2332775eddbc998 ProjectContext: incomplete tool result group
+compaction_sources_references_and_reduction: view=a9b78a7a554a584289b8d1eb21621368 ProjectContext: incomplete tool result group
+compaction_sources_references_and_reduction: view=dc8b97d399c332a3f1e4ca06327271b5 ProjectContext: incomplete tool result group
+compaction_sources_references_and_reduction: view=036e649ba2820ef011dc2b22fc425795 ProjectContext: incomplete tool result group
+compaction_sources_references_and_reduction: view=0b3f73e3d9407e9ff1cda3478e48e9b7 ProjectContext: incomplete tool result group
+compaction_sources_references_and_reduction: view=411b8b44982e52741bb88a4d3ba7b42d ProjectContext: incomplete tool result group
+compaction_sources_references_and_reduction: view=cfde9029eac1689b22096315a33d5c12 ProjectContext: incomplete tool result group
+compaction_sources_references_and_reduction: view=dfb594b1b8e84f1f6cfdf575a3fe17a9 ProjectContext: incomplete tool result group
+compaction_sources_references_and_reduction: view=eed18c387ad4347752d19609f04cb28e ProjectContext: incomplete tool result group
+compaction_sources_references_and_reduction: view=f6aadc2ab4b3d7c5c5d71e5b6f009e9d ProjectContext: incomplete tool result group
+compaction_sources_references_and_reduction: view=6fb2b0d4151846164d025c5c38b679fc ProjectContext: incomplete tool result group
+compaction_sources_references_and_reduction: view=e9976af671203a10b2075060bd82a167 ProjectContext: incomplete tool result group
+compaction_sources_references_and_reduction: view=b78519b72158ad1e4e0f237fb7ebb275 ProjectContext: incomplete tool result group
+compaction_sources_references_and_reduction: view=c48c6f405a2b4a4e9f50e6d945fbceb3 ProjectContext: incomplete tool result group
+compaction_sources_references_and_reduction: view=1417fdfac9fd84a6ecbca8407e0d841c ProjectContext: incomplete tool result group
+compaction_sources_references_and_reduction: view=2fddb4a2b7b9145f8a9574091b350a3b ProjectContext: incomplete tool result group
+compaction_sources_references_and_reduction: view=5c908686ff534f6df2458c12caa361c9 ProjectContext: incomplete tool result group
+compaction_sources_references_and_reduction: view=6d3584f8e476e82c63b0f15451933296 ProjectContext: incomplete tool result group
+compaction_sources_references_and_reduction: view=7e156834d85186dd9b173255647c5f27 ProjectContext: incomplete tool result group
+compaction_sources_references_and_reduction: view=d503e28949fa755fdd3b10fd5ef24487 ProjectContext: incomplete tool result group
+compaction_sources_references_and_reduction: view=6f59de331c494e9ebe85fcc209525ab2 ProjectContext: incomplete tool result group
+SQLite state differs after Engine.Close + store close/reopen
+host timeout: context deadline exceeded

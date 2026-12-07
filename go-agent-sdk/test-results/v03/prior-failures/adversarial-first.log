@@ -1,0 +1,10 @@
+# github.com/crawford/agent-runtime [github.com/crawford/agent-runtime.test]
+./controller_model.go:30:17: undefined: ownsRequest
+./controller_model.go:36:18: undefined: ownsRequest
+./controller_model.go:97:12: undefined: validateDecision
+./controller_verification.go:24:12: undefined: validateVerdict
+./controller_verification.go:74:12: undefined: validateVerdict
+./request.go:151:16: undefined: validateDecision
+./request.go:165:17: undefined: validateVerdict
+FAIL	github.com/crawford/agent-runtime [build failed]
+FAIL

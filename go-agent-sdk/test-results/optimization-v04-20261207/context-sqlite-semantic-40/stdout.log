@@ -1,0 +1,10 @@
+progress elapsed=10.0s dispatched=36 requests=36 operations=36 compactions=16 history=153184B state_sample=0B heap=22584352B rss=63438848B gc=677 goroutines=7
+progress elapsed=20.0s dispatched=46 requests=46 operations=46 compactions=21 history=198054B state_sample=0B heap=47399624B rss=83447808B gc=957 goroutines=7
+progress elapsed=30.0s dispatched=54 requests=54 operations=54 compactions=25 history=233446B state_sample=0B heap=53140568B rss=110985216B gc=1150 goroutines=7
+progress elapsed=40.0s dispatched=60 requests=60 operations=61 compactions=28 history=260480B state_sample=0B heap=34768616B rss=113410048B gc=1318 goroutines=7
+progress elapsed=50.0s dispatched=65 requests=64 operations=66 compactions=30 history=282635B state_sample=0B heap=55793616B rss=127598592B gc=1461 goroutines=7
+progress elapsed=60.0s dispatched=70 requests=69 operations=70 compactions=33 history=304790B state_sample=0B heap=83022440B rss=154611712B gc=1585 goroutines=7
+progress elapsed=70.0s dispatched=74 requests=73 operations=74 compactions=35 history=322626B state_sample=0B heap=129764664B rss=188895232B gc=1696 goroutines=7
+progress elapsed=80.0s dispatched=77 requests=77 operations=78 compactions=37 history=340462B state_sample=0B heap=83361728B rss=167645184B gc=1801 goroutines=7
+progress elapsed=90.0s dispatched=80 requests=80 operations=81 compactions=38 history=353979B state_sample=17545207B heap=91902776B rss=193794048B gc=1902 goroutines=7
+context-stress pass=true elapsed=97844.4ms turns=40 compact=39/39 failed=0 report=/home/ubuntu/go-agent-sdk/test-results/optimization-v04-20261207/context-sqlite-semantic-40/result.json data=/home/ubuntu/go-agent-sdk/test-results/optimization-v04-20261207/context-sqlite-semantic-40/context-data-1234286733

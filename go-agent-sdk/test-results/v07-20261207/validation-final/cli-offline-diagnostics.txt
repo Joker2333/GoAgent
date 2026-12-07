@@ -1,0 +1,7 @@
+离线确定性夹具：不调用真实 LLM，用量不是供应商计费。
+MemoryStore：本次不具备进程崩溃后恢复能力。
+[以下流片段仅供显示，未经核验；最终结果以 Boundary 为准]
+session: 52bbbefab2bba492c2c4f6ef0780eaa2
+[c623403d0a666ad531078950f728edb9/main] 离线接入检查通过；这不是实际 LLM 的任务推理结果。run: 3426086bc473f3523bb4c95338b585d5 state=completed reason= verification=unverified
+
+显示流丢弃片段：0（不是审计流）

@@ -1,0 +1,204 @@
+[verify] modules and uncached unit tests
+all modules verified
+[verify] race, two full rounds
+ok  	github.com/crawford/agent-runtime	47.499s
+ok  	github.com/crawford/agent-runtime/adapters/anthropic	6.945s
+ok  	github.com/crawford/agent-runtime/adapters/artifact	1.399s
+ok  	github.com/crawford/agent-runtime/adapters/mcp	8.060s
+ok  	github.com/crawford/agent-runtime/adapters/openai	2.841s
+ok  	github.com/crawford/agent-runtime/adapters/sqlite	9.713s
+ok  	github.com/crawford/agent-runtime/cmd/agent	2.516s
+?   	github.com/crawford/agent-runtime/examples/demo	[no test files]
+?   	github.com/crawford/agent-runtime/examples/quickstart	[no test files]
+ok  	github.com/crawford/agent-runtime/examples/unit	1.482s
+?   	github.com/crawford/agent-runtime/examples/v02	[no test files]
+ok  	github.com/crawford/agent-runtime/integration	34.836s
+ok  	github.com/crawford/agent-runtime/internal/notify	1.031s
+ok  	github.com/crawford/agent-runtime/kit	1.446s
+ok  	github.com/crawford/agent-runtime/skills	1.756s
+?   	github.com/crawford/agent-runtime/stress/concurrency	[no test files]
+?   	github.com/crawford/agent-runtime/stress/context	[no test files]
+?   	github.com/crawford/agent-runtime/stress/inspect	[no test files]
+ok  	github.com/crawford/agent-runtime/stress/qualityeval	2.597s
+?   	github.com/crawford/agent-runtime/stress/rootcontext	[no test files]
+ok  	github.com/crawford/agent-runtime/toolkit	2.195s
+[verify] vet and coverage
+ok  	github.com/crawford/agent-runtime	3.454s	coverage: 40.2% of statements in ./...
+ok  	github.com/crawford/agent-runtime/adapters/anthropic	0.345s	coverage: 17.1% of statements in ./...
+ok  	github.com/crawford/agent-runtime/adapters/artifact	0.698s	coverage: 1.2% of statements in ./...
+ok  	github.com/crawford/agent-runtime/adapters/mcp	1.526s	coverage: 17.9% of statements in ./...
+ok  	github.com/crawford/agent-runtime/adapters/openai	0.221s	coverage: 3.4% of statements in ./...
+ok  	github.com/crawford/agent-runtime/adapters/sqlite	2.423s	coverage: 6.6% of statements in ./...
+ok  	github.com/crawford/agent-runtime/cmd/agent	0.493s	coverage: 26.1% of statements in ./...
+	github.com/crawford/agent-runtime/examples/demo		coverage: 0.0% of statements
+	github.com/crawford/agent-runtime/examples/quickstart		coverage: 0.0% of statements
+ok  	github.com/crawford/agent-runtime/examples/unit	0.056s	coverage: 17.9% of statements in ./...
+	github.com/crawford/agent-runtime/examples/v02		coverage: 0.0% of statements
+ok  	github.com/crawford/agent-runtime/integration	3.119s	coverage: 30.3% of statements in ./...
+ok  	github.com/crawford/agent-runtime/internal/notify	0.019s	coverage: 0.4% of statements in ./...
+ok  	github.com/crawford/agent-runtime/kit	0.100s	coverage: 15.5% of statements in ./...
+ok  	github.com/crawford/agent-runtime/skills	0.100s	coverage: 20.1% of statements in ./...
+	github.com/crawford/agent-runtime/stress/concurrency		coverage: 0.0% of statements
+	github.com/crawford/agent-runtime/stress/context		coverage: 0.0% of statements
+	github.com/crawford/agent-runtime/stress/inspect		coverage: 0.0% of statements
+ok  	github.com/crawford/agent-runtime/stress/qualityeval	0.186s	coverage: 4.5% of statements in ./...
+	github.com/crawford/agent-runtime/stress/rootcontext		coverage: 0.0% of statements
+ok  	github.com/crawford/agent-runtime/toolkit	0.624s	coverage: 18.0% of statements in ./...
+[verify] minimum Go version and CGO disabled
+?   	github.com/crawford/agent-runtime/examples/demo	[no test files]
+?   	github.com/crawford/agent-runtime/examples/quickstart	[no test files]
+?   	github.com/crawford/agent-runtime/examples/v02	[no test files]
+?   	github.com/crawford/agent-runtime/stress/concurrency	[no test files]
+?   	github.com/crawford/agent-runtime/stress/context	[no test files]
+?   	github.com/crawford/agent-runtime/stress/inspect	[no test files]
+?   	github.com/crawford/agent-runtime/stress/rootcontext	[no test files]
+ok  	github.com/crawford/agent-runtime	3.676s
+ok  	github.com/crawford/agent-runtime/adapters/anthropic	0.458s
+ok  	github.com/crawford/agent-runtime/adapters/artifact	0.076s
+ok  	github.com/crawford/agent-runtime/adapters/mcp	1.232s
+ok  	github.com/crawford/agent-runtime/adapters/openai	0.159s
+ok  	github.com/crawford/agent-runtime/adapters/sqlite	0.907s
+ok  	github.com/crawford/agent-runtime/cmd/agent	0.445s
+ok  	github.com/crawford/agent-runtime/examples/unit	0.036s
+ok  	github.com/crawford/agent-runtime/integration	2.703s
+ok  	github.com/crawford/agent-runtime/internal/notify	0.011s
+ok  	github.com/crawford/agent-runtime/kit	0.073s
+ok  	github.com/crawford/agent-runtime/skills	0.074s
+ok  	github.com/crawford/agent-runtime/stress/qualityeval	0.131s
+ok  	github.com/crawford/agent-runtime/toolkit	0.463s
+ok  	github.com/crawford/agent-runtime	4.327s
+ok  	github.com/crawford/agent-runtime/adapters/anthropic	0.374s
+ok  	github.com/crawford/agent-runtime/adapters/artifact	0.129s
+ok  	github.com/crawford/agent-runtime/adapters/mcp	1.501s
+ok  	github.com/crawford/agent-runtime/adapters/openai	0.205s
+ok  	github.com/crawford/agent-runtime/adapters/sqlite	1.049s
+ok  	github.com/crawford/agent-runtime/cmd/agent	0.366s
+?   	github.com/crawford/agent-runtime/examples/demo	[no test files]
+?   	github.com/crawford/agent-runtime/examples/quickstart	[no test files]
+ok  	github.com/crawford/agent-runtime/examples/unit	0.045s
+?   	github.com/crawford/agent-runtime/examples/v02	[no test files]
+ok  	github.com/crawford/agent-runtime/integration	2.149s
+ok  	github.com/crawford/agent-runtime/internal/notify	0.004s
+ok  	github.com/crawford/agent-runtime/kit	0.082s
+ok  	github.com/crawford/agent-runtime/skills	0.086s
+?   	github.com/crawford/agent-runtime/stress/concurrency	[no test files]
+?   	github.com/crawford/agent-runtime/stress/context	[no test files]
+?   	github.com/crawford/agent-runtime/stress/inspect	[no test files]
+ok  	github.com/crawford/agent-runtime/stress/qualityeval	0.112s
+?   	github.com/crawford/agent-runtime/stress/rootcontext	[no test files]
+ok  	github.com/crawford/agent-runtime/toolkit	0.318s
+[verify] runnable examples
+Local deterministic demo; no API keys and no external network.
+Workspace retained at /tmp/agent-runtime-demo-573089440
+1. Read verified; run c4518eef1b165d14b9573fd82e9c3ae3 suspended for approval.
+   Frozen operation: 0f137be10167770ded169a53dcad2f5d; checkpoint: 15
+2. Closed SQLite and Engine; reopening with the same versioned capabilities.
+3. Same run resumed in new segment e15d20bacc161a74eb9323a72b834530; remote mutation count: 1.
+4. Gateway-backed verifier: verified; two fresh status checks. Result: {"status":"approved","revision":2}
+5. Durable receipt artifact 02bdf99efd54280947cda7a5f0ec71b9455338bcbe7c8c1e2390a8fe8eb5a927 (204 bytes, sha256 6ad1dcf9e996f3d0d69a8f87d25be7d276cf44f5b12d3eb90d11a9b53ea741d4):
+# Approval receipt
+
+Operation: 0f137be10167770ded169a53dcad2f5d
+
+Idempotency key: op-62304c1cea8e8ddf7d1ad5ada5210103dae20dd497c761d6820196a2af0c4c20
+
+Remote response: {"status":"approved","revision":2}
+
+Audit events: 35. SQLite: /tmp/agent-runtime-demo-573089440/runtime.sqlite
+This example proves one dispatch in this fixture, not a universal exactly-once guarantee.
+Deterministic v0.2 demo: no API keys or external network.
+Workspace retained (0700): /tmp/go-agent-v02-3963253423
+Context policy: SDK DefaultContextManager; KeepRecentTurns=1 complete settled tool exchanges when no non-delegation user turn exists.
+1. worker-b child=19758734771239fa70258774f359928d suspended=awaiting_approval operation=473b54473178c0371853874fa9f84012 grant=769c277686a1d7153d08e81777fb7a1f
+1. worker-a child=440aa6bb833851bab911907d616a0d24 suspended=awaiting_approval operation=5e81417c4d43dd89653cec45942793bf grant=e6f8f95c0e5ef7952932fc56f4dddc37
+2. Paused entire tree, preserving both approvals; Engine and SQLite closed.
+3. Reopened same SQLite; RecoveryHold removed at version 7; root explicitly continued.
+4. Approved worker-a only: one effect; worker-b remains awaiting_approval (independent boundary).
+   worker-a compaction committed: 2311 -> 1884 estimated tokens; markers=Observed historical markers: part_1
+   worker-a compaction committed: 2605 -> 1886 estimated tokens; markers=Observed historical markers: part_1 part_2
+   worker-a compaction committed: 2608 -> 1889 estimated tokens; markers=Observed historical markers: part_1 part_2 part_3
+   worker-a same child=440aa6bb833851bab911907d616a0d24 same operation=5e81417c4d43dd89653cec45942793bf effects=1 attempts=1
+   worker-b compaction committed: 2608 -> 1889 estimated tokens; markers=Observed historical markers: part_1 part_2 part_3
+   worker-b compaction committed: 2605 -> 1886 estimated tokens; markers=Observed historical markers: part_1 part_2
+   worker-b compaction committed: 2311 -> 1884 estimated tokens; markers=Observed historical markers: part_1
+   worker-b same child=19758734771239fa70258774f359928d same operation=473b54473178c0371853874fa9f84012 effects=1 attempts=1
+   Budget verified: 21 persisted requests include 6 summary requests; local sum == root tree account.
+5. Root completed: Both workers joined with durable business receipts.
+Root LOCAL counters: model_requests=3 tool_operations=3 known_usage=7473+384=7857
+TREE shared budget: model_requests=21/64 tool_operations=13/32 known_usage=37659+1446=39105/1000000 reserved=0 unknown=false
+Audit events=136; SQLite=/tmp/go-agent-v02-3963253423/runtime.sqlite; business ledger=/tmp/go-agent-v02-3963253423/business-ledger
+PASS: same children/commit operations; one durable effect each; committed automatic compactions; all requests and summaries charged once to root.
+Limits: offline synthetic usage; cooperative close/reopen at settled approvals, not process-kill/crash testing or a universal exactly-once guarantee. No microcompaction claimed.
+Deterministic host functions, not a real LLM; no network or external effects.
+child prompt: Which label should the offline child use?
+before host input: agent=unit@1 state=suspended reason=need_input active_requests=0 unknown=0 queue=0 host_actions=[provide_input] budget_accounts=2
+completed child: agent=unit@1 state=completed reason= active_requests=0 unknown=0 queue=0 host_actions=[] budget_accounts=2
+completed root: agent=unit@1 state=completed reason= active_requests=0 unknown=0 queue=0 host_actions=[] budget_accounts=1
+root joined same-unit child: offline child received label: blue
+Observed (offline fixture): {"path":"evidence.txt","content":"observed-local-evidence","sha256":"ce2147845ec6408b8921f1f7befd19ac03a0548dfb45fcfdac34bb3a2aff9bd9","bytes":23,"complete":true}
+Gateway operations: 1; skill catalog: 1; verification: unverified
+No API key or network. Usage is synthetic; MemoryStore is non-durable; no shell permission was granted.
+{
+  "environment": [
+    "UTC 2026-12-07T06:32:46Z",
+    "go version go1.27.3 linux/arm64",
+    "linux",
+    "arm64"
+  ],
+  "top_level_passed": 426,
+  "passed_including_subtests": 1281,
+  "skipped": [
+    {
+      "package": "github.com/crawford/agent-runtime/integration",
+      "test": "TestCrashHelper"
+    },
+    {
+      "package": "github.com/crawford/agent-runtime/integration",
+      "test": "TestTreeV02CrashHelper"
+    }
+  ],
+  "failed": 0,
+  "passed_by_package": {
+    "github.com/crawford/agent-runtime": 617,
+    "github.com/crawford/agent-runtime/adapters/anthropic": 158,
+    "github.com/crawford/agent-runtime/adapters/artifact": 23,
+    "github.com/crawford/agent-runtime/adapters/mcp": 58,
+    "github.com/crawford/agent-runtime/adapters/openai": 160,
+    "github.com/crawford/agent-runtime/adapters/sqlite": 73,
+    "github.com/crawford/agent-runtime/cmd/agent": 8,
+    "github.com/crawford/agent-runtime/examples/unit": 1,
+    "github.com/crawford/agent-runtime/internal/notify": 2,
+    "github.com/crawford/agent-runtime/kit": 9,
+    "github.com/crawford/agent-runtime/integration": 28,
+    "github.com/crawford/agent-runtime/skills": 80,
+    "github.com/crawford/agent-runtime/toolkit": 53,
+    "github.com/crawford/agent-runtime/stress/qualityeval": 11
+  },
+  "coverage_percent_all_including_demo": 68.6,
+  "coverage_percent_sdk_excluding_demo": 87.5,
+  "coverage_percent_sdk_excluding_examples_and_stress": 87.5,
+  "coverage_percent_sdk_excluding_examples_stress_and_cmd": 87.5,
+  "coverage_note": "SDK coverage excludes examples, stress harnesses and cmd hosts; older excluding_demo and excluding_examples_and_stress keys are retained as aliases. Optional kit/skills/toolkit packages are not merged into the core runtime.",
+  "coverage_percent_by_package": {
+    "adapters/anthropic": 94.7,
+    "adapters/artifact": 77.7,
+    "adapters/mcp": 88.1,
+    "adapters/openai": 97.5,
+    "adapters/sqlite": 86.2,
+    "cmd/agent": 81.6,
+    "examples/demo": 0.0,
+    "examples/quickstart": 0.0,
+    "examples/unit": 74.8,
+    "examples/v02": 0.0,
+    "internal/notify": 100.0,
+    "kit": 96.1,
+    "skills": 92.4,
+    "stress/concurrency": 0.0,
+    "stress/context": 0.0,
+    "stress/inspect": 0.0,
+    "stress/qualityeval": 74.0,
+    "stress/rootcontext": 0.0,
+    "toolkit": 85.2,
+    "核心运行时": 86.2
+  }
+}

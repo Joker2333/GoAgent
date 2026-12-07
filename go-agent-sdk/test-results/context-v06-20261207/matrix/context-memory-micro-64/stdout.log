@@ -1,0 +1,12 @@
+progress elapsed=10.0s dispatched=54 requests=52 operations=54 compactions=24 history=229127B state_sample=0B heap=48188664B rss=73437184B gc=1180 goroutines=5
+progress elapsed=20.0s dispatched=70 requests=70 operations=70 compactions=33 history=305070B state_sample=0B heap=59575800B rss=119308288B gc=1650 goroutines=5
+progress elapsed=30.0s dispatched=82 requests=80 operations=82 compactions=38 history=358298B state_sample=0B heap=57691016B rss=141545472B gc=2018 goroutines=5
+progress elapsed=40.0s dispatched=90 requests=90 operations=92 compactions=43 history=402888B state_sample=0B heap=57768064B rss=163078144B gc=2310 goroutines=5
+progress elapsed=50.0s dispatched=98 requests=98 operations=100 compactions=47 history=434241B state_sample=0B heap=56780008B rss=209367040B gc=2557 goroutines=5
+progress elapsed=60.0s dispatched=105 requests=105 operations=106 compactions=51 history=465314B state_sample=0B heap=72900576B rss=252895232B gc=2763 goroutines=5
+progress elapsed=70.0s dispatched=111 requests=111 operations=112 compactions=54 history=492068B state_sample=0B heap=116957824B rss=277553152B gc=2958 goroutines=5
+progress elapsed=80.0s dispatched=116 requests=116 operations=117 compactions=56 history=510184B state_sample=0B heap=167357864B rss=272793600B gc=3115 goroutines=5
+progress elapsed=90.0s dispatched=121 requests=121 operations=122 compactions=59 history=536658B state_sample=0B heap=185911640B rss=289107968B gc=3288 goroutines=5
+progress elapsed=100.0s dispatched=126 requests=126 operations=127 compactions=61 history=554774B state_sample=0B heap=251261288B rss=343646208B gc=3415 goroutines=5
+progress elapsed=110.0s dispatched=131 requests=130 operations=130 compactions=63 history=572505B state_sample=0B heap=228797288B rss=363450368B gc=3555 goroutines=5
+context-stress pass=true elapsed=112527.4ms turns=64 compact=63/63 failed=0 report=/home/ubuntu/go-agent-sdk/test-results/context-v06-20261207/matrix/context-memory-micro-64/result.json data=/home/ubuntu/go-agent-sdk/test-results/context-v06-20261207/matrix/context-memory-micro-64/context-data-1750131408

@@ -1,0 +1,48 @@
+{
+  "sessions": {
+    "session": {
+      "id": "session", "scope": {"namespace":"tenant", "subject":"alice"},
+      "agent_id":"worker", "agent_version":"1", "active_run":"run",
+      "messages":[{"role":"user","text":"same text"},{"role":"user","text":"same text"}],
+      "usage":{"input_tokens":11,"output_tokens":2,"unknown":true}
+    }
+  },
+  "runs": {
+    "run": {
+      "id":"run", "session_id":"session", "scope":{"namespace":"tenant","subject":"alice"},
+      "input_id":"original-input", "input_digest":"original-input-digest", "goal":"keep the ledger",
+      "input":{"original":true}, "state":"suspended", "reason":"reconciliation_required",
+      "segment_id":"original-segment", "checkpoint":17, "cancellation_requested":true,
+      "pending":{"id":"pending-approval","kind":"approval_required","operation_id":"op","prompt":"approve the original operation"},
+      "budget":{"model_requests":10,"tool_operations":10,"tokens":1000,"active_duration":1000000000},
+      "counters":{"model_requests":1,"tool_operations":1,"usage":{"input_tokens":11,"output_tokens":2,"unknown":true},"active_duration":1234},
+      "operations":["op"], "request_ids":["req"],
+      "messages":[{"role":"user","text":"same text"},{"role":"user","text":"same text"}],
+      "queue":[{"id":"queued-call","name":"pay","arguments":{"amount":10}}]
+    }
+  },
+  "operations": {
+    "op": {
+      "id":"op", "run_id":"run", "segment_id":"original-segment", "call_id":"original-call",
+      "tool":{"name":"pay","version":"1"}, "schema_digest":"original-schema-digest",
+      "scope":{"namespace":"tenant","subject":"alice"}, "effect":"non_idempotent",
+      "arguments":{"amount":10}, "digest":"original-arguments-digest", "idempotency_key":"do-not-regenerate",
+      "state":"unknown", "attempts":["original-attempt"],
+      "approval":{"request_id":"pending-approval","subject":"alice","scope":{"namespace":"tenant","subject":"alice"},"tool":{"name":"pay","version":"1"},"digest":"original-arguments-digest","operation_id":"op","basis":"original approval"},
+      "result":{"text":"outcome unknown","usage":{"unknown":true}}, "observed":false
+    }
+  },
+  "requests": {
+    "req": {
+      "request":{"id":"req","run_id":"run","purpose":"main","attempt_id":"original-model-attempt","model":"fixture","max_output_tokens":20,"messages":[{"role":"user","text":"same text"},{"role":"user","text":"same text"}]},
+      "snapshot_digest":"original-request-digest", "status":"failed",
+      "estimated_input_tokens":30, "usage_settled":true,
+      "response":{"text":"partial","complete":false,"usage":{"input_tokens":11,"output_tokens":2,"unknown":true}}
+    }
+  },
+  "artifacts":{"artifact":{"id":"artifact","scope":{"namespace":"tenant","subject":"alice"},"content_type":"text/plain","size":4,"sha256":"recorded-hash","retention":"original-retention","durable":true}},
+  "signals":{"signal":{"run_id":"run","segment_id":"original-segment","signal":{"id":"signal","request_id":"pending-approval","checkpoint":17,"scope":{"namespace":"tenant","subject":"alice"},"kind":"approve","operation_id":"op"}}},
+  "boundaries":{"original-segment":{"segment_id":"original-segment","run":{"id":"run","session_id":"session","state":"suspended","segment_id":"original-segment","checkpoint":17,"pending":{"id":"pending-approval","kind":"approval_required","operation_id":"op","prompt":"approve the original operation"},"messages":[{"role":"user","text":"same text"},{"role":"user","text":"same text"}]}}},
+  "events":[{"cursor":5,"run_id":"run","segment_id":"original-segment","operation_id":"op","kind":"operation_unknown","detail":"preserve original evidence"}],
+  "next_cursor":5
+}

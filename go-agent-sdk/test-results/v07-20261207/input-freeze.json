@@ -1,0 +1,21 @@
+{
+  "log-summary": {
+    "TASK.md": "12ccd1a82507eaaf6026536022ca2dfd78c9a4b96bf09352b626699104163221",
+    "sample.jsonl": "89d81b56a84a9f1038bd2ae907db84874c67728a80055c999617c5b05b782116"
+  },
+  "parser-fix": {
+    "TASK.md": "78f239dd9a5981d026a4143c163cac26d3b8ac7dd6ac8f1c01f03694452f8e84",
+    "quantities.py": "39ec1301d3a9df36d8b8ba51ef8cefb33efec2657633274a631a69654b30ae67",
+    "test_quantities.py": "6c3aa62452ffa172edf249e65d9533bd1e40d6a7b359fd832ad0289af0714c7f"
+  },
+  "sdk-audit": {
+    "TASK.md": "c03bb5b2f826cfee0dea7a81e2a922f8539e6c70ab84d54cb6eeb0019de8cce5",
+    "findings.schema.json": "23a1b13c8b341321c8cc87ccab4e89728d4131f6471e964d04c409f74331892d",
+    "evidence-src/README.md": "da91a8f9d2f2b8693090d97f991e9ca61e909902883c6dc541fc87d9fa0f653b",
+    "evidence-src/docs/UPGRADE-v0.6.md": "d9f62e4c0bcda5efb9d7d87941b17f85f04d41c50a5e118b9a2e31338ca7bc64",
+    "evidence-src/docs/VALIDATION.md": "d6425afc7f97ac6a6754ba18c720d270060dd13a71096599925b698148899f49",
+    "evidence-src/test-results/context-v06-20261207/validation-final/summary.json": "931cca5233e8dbb3ad90b0f259187716ab590281e46fe47fcc9164ec0ade071c",
+    "evidence-src/test-results/context-v06-20261207/matrix/analysis.json": "3cdc6fd38b15069b47d0f0707f3525863bd5ab95fce54e468be53aa2a28f4c96",
+    "evidence-src/test-results/context-v06-20261207/development/quality-summary.json": "ebe35e286ee31fdb1be2dd74755574da07593a9afb410e61025821cd34325a76"
+  }
+}

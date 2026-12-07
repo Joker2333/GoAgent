@@ -1,0 +1,12 @@
+progress elapsed=10.0s dispatched=34 requests=34 operations=35 compactions=15 history=144546B state_sample=0B heap=24746488B rss=62722048B gc=644 goroutines=7
+progress elapsed=20.0s dispatched=44 requests=43 operations=44 compactions=20 history=188856B state_sample=0B heap=34639680B rss=85876736B gc=897 goroutines=7
+progress elapsed=30.0s dispatched=51 requests=50 operations=52 compactions=23 history=220209B state_sample=0B heap=48052000B rss=120573952B gc=1090 goroutines=7
+progress elapsed=40.0s dispatched=57 requests=56 operations=58 compactions=26 history=251282B state_sample=0B heap=25451792B rss=146399232B gc=1261 goroutines=7
+progress elapsed=50.0s dispatched=62 requests=62 operations=62 compactions=29 history=269118B state_sample=0B heap=80988328B rss=142172160B gc=1404 goroutines=7
+progress elapsed=60.0s dispatched=66 requests=66 operations=67 compactions=31 history=287234B state_sample=0B heap=74841184B rss=167264256B gc=1527 goroutines=7
+progress elapsed=70.0s dispatched=70 requests=70 operations=70 compactions=33 history=304790B state_sample=0B heap=82098088B rss=166129664B gc=1633 goroutines=7
+progress elapsed=80.0s dispatched=73 requests=72 operations=74 compactions=34 history=322626B state_sample=0B heap=96440160B rss=205324288B gc=1733 goroutines=7
+progress elapsed=90.0s dispatched=76 requests=76 operations=77 compactions=36 history=331824B state_sample=18610324B heap=63875896B rss=179163136B gc=1817 goroutines=7
+progress elapsed=100.0s dispatched=78 requests=78 operations=80 compactions=37 history=345061B state_sample=0B heap=149087512B rss=201949184B gc=1895 goroutines=6
+progress elapsed=110.0s dispatched=81 requests=80 operations=82 compactions=39 history=358298B state_sample=0B heap=155867296B rss=268615680B gc=1981 goroutines=7
+context-stress pass=true elapsed=117588.9ms turns=40 compact=39/39 failed=0 report=/home/ubuntu/go-agent-sdk/test-results/v07-20261207/matrix/context-sqlite-semantic-40/result.json data=/home/ubuntu/go-agent-sdk/test-results/v07-20261207/matrix/context-sqlite-semantic-40/context-data-747637966

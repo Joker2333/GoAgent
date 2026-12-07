@@ -1,0 +1,11 @@
+*.sqlite
+*.sqlite-*
+*.sqlite.lock
+*.db
+*.db-*
+*.lock
+.env
+.env.*
+artifacts/
+coverage.html
+*.test

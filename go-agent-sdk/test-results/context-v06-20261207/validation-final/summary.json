@@ -1,0 +1,64 @@
+{
+  "environment": [
+    "UTC 2026-12-07T06:32:46Z",
+    "go version go1.27.3 linux/arm64",
+    "linux",
+    "arm64"
+  ],
+  "top_level_passed": 426,
+  "passed_including_subtests": 1281,
+  "skipped": [
+    {
+      "package": "github.com/crawford/agent-runtime/integration",
+      "test": "TestCrashHelper"
+    },
+    {
+      "package": "github.com/crawford/agent-runtime/integration",
+      "test": "TestTreeV02CrashHelper"
+    }
+  ],
+  "failed": 0,
+  "passed_by_package": {
+    "github.com/crawford/agent-runtime": 617,
+    "github.com/crawford/agent-runtime/adapters/anthropic": 158,
+    "github.com/crawford/agent-runtime/adapters/artifact": 23,
+    "github.com/crawford/agent-runtime/adapters/mcp": 58,
+    "github.com/crawford/agent-runtime/adapters/openai": 160,
+    "github.com/crawford/agent-runtime/adapters/sqlite": 73,
+    "github.com/crawford/agent-runtime/cmd/agent": 8,
+    "github.com/crawford/agent-runtime/examples/unit": 1,
+    "github.com/crawford/agent-runtime/internal/notify": 2,
+    "github.com/crawford/agent-runtime/kit": 9,
+    "github.com/crawford/agent-runtime/integration": 28,
+    "github.com/crawford/agent-runtime/skills": 80,
+    "github.com/crawford/agent-runtime/toolkit": 53,
+    "github.com/crawford/agent-runtime/stress/qualityeval": 11
+  },
+  "coverage_percent_all_including_demo": 68.6,
+  "coverage_percent_sdk_excluding_demo": 87.5,
+  "coverage_percent_sdk_excluding_examples_and_stress": 87.5,
+  "coverage_percent_sdk_excluding_examples_stress_and_cmd": 87.5,
+  "coverage_note": "SDK coverage excludes examples, stress harnesses and cmd hosts; older excluding_demo and excluding_examples_and_stress keys are retained as aliases. Optional kit/skills/toolkit packages are not merged into the core runtime.",
+  "coverage_percent_by_package": {
+    "adapters/anthropic": 94.7,
+    "adapters/artifact": 77.7,
+    "adapters/mcp": 88.1,
+    "adapters/openai": 97.5,
+    "adapters/sqlite": 86.2,
+    "cmd/agent": 81.6,
+    "examples/demo": 0.0,
+    "examples/quickstart": 0.0,
+    "examples/unit": 74.8,
+    "examples/v02": 0.0,
+    "internal/notify": 100.0,
+    "kit": 96.1,
+    "skills": 92.4,
+    "stress/concurrency": 0.0,
+    "stress/context": 0.0,
+    "stress/inspect": 0.0,
+    "stress/qualityeval": 74.0,
+    "stress/rootcontext": 0.0,
+    "toolkit": 85.2,
+    "核心运行时": 86.2
+  }
+}

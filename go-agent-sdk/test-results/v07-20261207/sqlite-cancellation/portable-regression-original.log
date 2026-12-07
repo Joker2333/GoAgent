@@ -1,0 +1,16 @@
+2026-12-07T10:59:34,607887721+00:00
+=== RUN   TestCanceledUpdateWaitsForDriverRollback
+=== RUN   TestCanceledUpdateWaitsForDriverRollback/warm-cache=false
+    cancellation_test.go:167: BeginTx inherited cancellation: ErrTxDone did not wait for driver ROLLBACK
+=== RUN   TestCanceledUpdateWaitsForDriverRollback/warm-cache=true
+    cancellation_test.go:167: BeginTx inherited cancellation: ErrTxDone did not wait for driver ROLLBACK
+--- FAIL: TestCanceledUpdateWaitsForDriverRollback (0.01s)
+    --- FAIL: TestCanceledUpdateWaitsForDriverRollback/warm-cache=false (0.01s)
+    --- FAIL: TestCanceledUpdateWaitsForDriverRollback/warm-cache=true (0.01s)
+=== RUN   TestCanceledCacheMissOwnsRollback
+    cancellation_test.go:199: load canceled during snapshot read: sql: transaction has already been committed or rolled back
+--- FAIL: TestCanceledCacheMissOwnsRollback (0.00s)
+FAIL
+FAIL	github.com/crawford/agent-runtime/adapters/sqlite	0.023s
+FAIL
+baseline_regression_exit=1

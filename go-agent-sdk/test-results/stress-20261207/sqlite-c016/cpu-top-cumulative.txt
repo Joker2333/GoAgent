@@ -1,0 +1,27 @@
+File: concurrency
+Build ID: 25f23483e7330dab3247a83e28d36a90e5e86ac7
+Type: cpu
+Time: 2026-12-07 02:52:09 UTC
+Duration: 27.62s, Total samples = 27.39s (99.15%)
+Showing nodes accounting for 8.33s, 30.41% of 27.39s total
+Dropped 667 nodes (cum <= 0.14s)
+Showing top 18 nodes out of 285
+      flat  flat%   sum%        cum   cum%
+         0     0%     0%     18.15s 66.27%  github.com/crawford/agent-runtime.(*controller).loop
+     0.01s 0.037% 0.037%     14.77s 53.92%  github.com/crawford/agent-runtime/adapters/sqlite.decodeState
+         0     0% 0.037%     14.51s 52.98%  encoding/json.Unmarshal (inline)
+         0     0% 0.037%     14.51s 52.98%  encoding/json/v2.Unmarshal
+         0     0% 0.037%     14.51s 52.98%  encoding/json/v2.unmarshalDecode
+         0     0% 0.037%     13.74s 50.16%  github.com/crawford/agent-runtime/adapters/sqlite.readStateVersion
+         0     0% 0.037%     13.72s 50.09%  github.com/crawford/agent-runtime/adapters/sqlite.readState (inline)
+         0     0% 0.037%     12.52s 45.71%  github.com/crawford/agent-runtime/adapters/sqlite.(*Store).Update
+         0     0% 0.037%     12.52s 45.71%  main.(*measuredStore).Update
+         0     0% 0.037%     12.45s 45.45%  github.com/crawford/agent-runtime.(*controller).commit
+         0     0% 0.037%     11.58s 42.28%  github.com/crawford/agent-runtime.(*controller).observe
+         0     0% 0.037%     10.57s 38.59%  github.com/crawford/agent-runtime/adapters/sqlite.(*Store).Load
+         0     0% 0.037%     10.55s 38.52%  main.(*measuredStore).Load
+     0.57s  2.08%  2.12%      9.42s 34.39%  encoding/json/jsontext.(*decoderState).consumeValue
+     0.01s 0.037%  2.15%      8.68s 31.69%  encoding/json/v2.makeMapArshaler.func3
+     0.83s  3.03%  5.18%      8.08s 29.50%  encoding/json/jsontext.(*decoderState).consumeObject
+     0.01s 0.037%  5.22%      7.11s 25.96%  github.com/crawford/agent-runtime/adapters/sqlite.writeState
+     6.90s 25.19% 30.41%      6.93s 25.30%  encoding/json/internal/jsonwire.ConsumeSimpleString (inline)

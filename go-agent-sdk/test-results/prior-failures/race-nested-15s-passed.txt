@@ -1,0 +1,8 @@
+=== RUN   TestOrchestrationV02NestedCoordinatorSingleSlot
+--- PASS: TestOrchestrationV02NestedCoordinatorSingleSlot (6.30s)
+=== RUN   TestOrchestrationV02NestedCoordinatorSingleSlot
+--- PASS: TestOrchestrationV02NestedCoordinatorSingleSlot (6.08s)
+=== RUN   TestOrchestrationV02NestedCoordinatorSingleSlot
+--- PASS: TestOrchestrationV02NestedCoordinatorSingleSlot (5.83s)
+PASS
+ok  	github.com/crawford/agent-runtime	19.257s

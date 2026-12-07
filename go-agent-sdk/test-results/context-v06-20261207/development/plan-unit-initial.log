@@ -1,0 +1,5 @@
+--- FAIL: TestContextV06MicroNonReducingManifestIsNotInstalled (0.00s)
+    context_plan_v06_test.go:271: must fall back to semantic source, got none ()
+FAIL
+FAIL	github.com/crawford/agent-runtime	0.082s
+FAIL

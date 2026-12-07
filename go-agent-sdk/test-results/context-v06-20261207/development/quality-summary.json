@@ -1,0 +1,32 @@
+{
+  "source": "/home/ubuntu/sdk-v06/results/quality-eval-gpt-6.1-sol-v2.json",
+  "model": "gpt-6.1-sol",
+  "reasoning_effort": "low",
+  "dataset_sha256": "024e7fa71805953bcb41ee666ec176834f0a0a139c3f504615849b7dd90cbd01",
+  "calls_attempted": 20,
+  "accepted": 20,
+  "rejected": 0,
+  "skipped": 0,
+  "statuses": {
+    "accepted": 20
+  },
+  "usage_known": 20,
+  "prompt_tokens": 9542,
+  "completion_tokens": 2442,
+  "latency_median_ms": 1743.056,
+  "latency_max_ms": 2357.09,
+  "first_failed_attempts": 19,
+  "first_failed_http_statuses": [
+    0
+  ],
+  "first_failed_usage": "unknown_not_zero",
+  "notes": [
+    "Fixed public human-authored cases, explicit preservation requirements, no LLM judge; exact substring recall is not semantic fidelity.",
+    "A first 19-attempt batch failed in the local HTTP transport before an HTTP response; raw evidence retained, costs unknown.",
+    "One corrected 20-case batch, no per-case application retries."
+  ],
+  "exact_facts_expected": 62,
+  "exact_facts_matched": 62,
+  "http_attempts_all_batches": 39,
+  "completed_model_responses": 20
+}

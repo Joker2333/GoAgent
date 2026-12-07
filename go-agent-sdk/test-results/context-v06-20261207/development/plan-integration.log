@@ -1,0 +1,7 @@
+=== RUN   TestContextV06SQLiteSummaryGenerationRecoveryAndNoDuplicateCharge
+    context_v06_test.go:253: SQLite reopen: generation=1, canonical read recovered, compact_requests=1, main_requests=4, usage={InputTokens:73 OutputTokens:19 Unknown:false}, all reservations settled
+--- PASS: TestContextV06SQLiteSummaryGenerationRecoveryAndNoDuplicateCharge (0.31s)
+=== RUN   TestContextV06SQLiteGenerationMetadataRoundTrip
+--- PASS: TestContextV06SQLiteGenerationMetadataRoundTrip (0.01s)
+PASS
+ok  	github.com/crawford/agent-runtime/integration	0.328s

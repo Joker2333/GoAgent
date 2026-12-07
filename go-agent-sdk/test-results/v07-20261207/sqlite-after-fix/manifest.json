@@ -1,0 +1,68 @@
+{
+  "cwd": "/home/ubuntu/go-agent-sdk",
+  "notes": [
+    "Final SQLite cancellation fix; same two existing workload flags, no performance speedup claim."
+  ],
+  "cases": [
+    {
+      "name": "sqlite-c016",
+      "command": [
+        "/home/ubuntu/sdk-v07/bin-final/concurrency",
+        "-store",
+        "sqlite",
+        "-concurrency",
+        "16",
+        "-tasks",
+        "16",
+        "-turns",
+        "4",
+        "-tool-bytes",
+        "1024",
+        "-io-delay",
+        "0s",
+        "-timeout",
+        "5m",
+        "-cpuprofile",
+        "/home/ubuntu/go-agent-sdk/test-results/v07-20261207/sqlite-after-fix/sqlite-c016/cpu.pprof",
+        "-out",
+        "/home/ubuntu/go-agent-sdk/test-results/v07-20261207/sqlite-after-fix/sqlite-c016/result.json"
+      ],
+      "timeout_seconds": 360,
+      "rss_limit_mib": 8192
+    },
+    {
+      "name": "context-sqlite-semantic-40",
+      "command": [
+        "/home/ubuntu/sdk-v07/bin-final/context-stress",
+        "-store",
+        "sqlite",
+        "-mode",
+        "semantic",
+        "-turns",
+        "40",
+        "-timeout",
+        "8m",
+        "-duration",
+        "0",
+        "-step-delay",
+        "0",
+        "-payload-bytes",
+        "4096",
+        "-window",
+        "7000",
+        "-keep-recent",
+        "1",
+        "-siblings",
+        "2",
+        "-state-limit-bytes",
+        "268435456",
+        "-cpuprofile",
+        "/home/ubuntu/go-agent-sdk/test-results/v07-20261207/sqlite-after-fix/context-sqlite-semantic-40/cpu.pprof",
+        "-out",
+        "/home/ubuntu/go-agent-sdk/test-results/v07-20261207/sqlite-after-fix/context-sqlite-semantic-40/result.json"
+      ],
+      "timeout_seconds": 570,
+      "rss_limit_mib": 8192
+    }
+  ]
+}

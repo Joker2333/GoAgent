@@ -1,0 +1,27 @@
+File: context-stress
+Build ID: ccb10ef0eaf8257fb3231c7c4c4c5f5221b3c4a2
+Type: cpu
+Time: 2026-12-07 02:53:02 UTC
+Duration: 142.25s, Total samples = 169.42s (119.10%)
+Showing nodes accounting for 74.49s, 43.97% of 169.42s total
+Dropped 690 nodes (cum <= 0.85s)
+Showing top 18 nodes out of 115
+      flat  flat%   sum%        cum   cum%
+         0     0%     0%    129.18s 76.25%  main.(*observedStore).Update
+         0     0%     0%    129.17s 76.24%  github.com/crawford/agent-runtime.(*MemoryStore).Update
+         0     0%     0%    123.22s 72.73%  encoding/json.Marshal (inline)
+         0     0%     0%    123.22s 72.73%  encoding/json/v2.Marshal
+         0     0%     0%    122.33s 72.21%  main.(*observedStore).Update.func1
+         0     0%     0%    120.28s 71.00%  github.com/crawford/agent-runtime.checkStateBytes
+         0     0%     0%    115.24s 68.02%  encoding/json/v2.marshalEncode
+     7.13s  4.21%  4.21%    115.22s 68.01%  encoding/json/v2.makeStructArshaler.func2
+     0.12s 0.071%  4.28%    112.16s 66.20%  encoding/json/v2.makeMapArshaler.func2
+     0.40s  0.24%  4.52%    105.20s 62.09%  encoding/json/v2.makeSliceArshaler.func2
+     1.80s  1.06%  5.58%     93.71s 55.31%  encoding/json/v2.makeStringArshaler.func1
+    65.02s 38.38% 43.96%     90.89s 53.65%  encoding/json/internal/jsonwire.AppendQuote
+     0.01s 0.0059% 43.96%     84.22s 49.71%  github.com/crawford/agent-runtime.(*Engine).schedule
+         0     0% 43.96%     84.22s 49.71%  github.com/crawford/agent-runtime.(*Engine).schedulerLoop
+     0.01s 0.0059% 43.97%     77.23s 45.58%  github.com/crawford/agent-runtime.(*Engine).schedule.func1
+         0     0% 43.97%     50.18s 29.62%  github.com/crawford/agent-runtime.(*controller).loop
+         0     0% 43.97%     46.99s 27.74%  github.com/crawford/agent-runtime.(*controller).commit
+         0     0% 43.97%     43.98s 25.96%  github.com/crawford/agent-runtime.(*controller).commit.func1

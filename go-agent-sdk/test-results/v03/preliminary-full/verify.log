@@ -1,0 +1,121 @@
+[verify] modules and uncached unit tests
+all modules verified
+[verify] race, two full rounds
+ok  	github.com/crawford/agent-runtime	23.464s
+ok  	github.com/crawford/agent-runtime/adapters/artifact	1.582s
+ok  	github.com/crawford/agent-runtime/adapters/openai	2.881s
+ok  	github.com/crawford/agent-runtime/adapters/sqlite	7.501s
+?   	github.com/crawford/agent-runtime/examples/demo	[no test files]
+ok  	github.com/crawford/agent-runtime/examples/unit	1.746s
+?   	github.com/crawford/agent-runtime/examples/v02	[no test files]
+ok  	github.com/crawford/agent-runtime/integration	69.382s
+[verify] vet and coverage
+ok  	github.com/crawford/agent-runtime	1.665s	coverage: 62.3% of statements in ./...
+ok  	github.com/crawford/agent-runtime/adapters/artifact	0.887s	coverage: 2.3% of statements in ./...
+ok  	github.com/crawford/agent-runtime/adapters/openai	0.167s	coverage: 6.3% of statements in ./...
+ok  	github.com/crawford/agent-runtime/adapters/sqlite	1.677s	coverage: 7.5% of statements in ./...
+	github.com/crawford/agent-runtime/examples/demo		coverage: 0.0% of statements
+ok  	github.com/crawford/agent-runtime/examples/unit	0.149s	coverage: 30.0% of statements in ./...
+	github.com/crawford/agent-runtime/examples/v02		coverage: 0.0% of statements
+ok  	github.com/crawford/agent-runtime/integration	3.656s	coverage: 37.7% of statements in ./...
+[verify] minimum Go version and CGO disabled
+?   	github.com/crawford/agent-runtime/examples/demo	[no test files]
+?   	github.com/crawford/agent-runtime/examples/v02	[no test files]
+ok  	github.com/crawford/agent-runtime	1.692s
+ok  	github.com/crawford/agent-runtime/adapters/artifact	0.475s
+ok  	github.com/crawford/agent-runtime/adapters/openai	0.167s
+ok  	github.com/crawford/agent-runtime/adapters/sqlite	0.801s
+ok  	github.com/crawford/agent-runtime/examples/unit	0.053s
+ok  	github.com/crawford/agent-runtime/integration	3.540s
+ok  	github.com/crawford/agent-runtime	2.850s
+ok  	github.com/crawford/agent-runtime/adapters/artifact	0.731s
+ok  	github.com/crawford/agent-runtime/adapters/openai	0.140s
+ok  	github.com/crawford/agent-runtime/adapters/sqlite	1.566s
+?   	github.com/crawford/agent-runtime/examples/demo	[no test files]
+ok  	github.com/crawford/agent-runtime/examples/unit	0.040s
+?   	github.com/crawford/agent-runtime/examples/v02	[no test files]
+ok  	github.com/crawford/agent-runtime/integration	6.376s
+[verify] runnable examples
+Local deterministic demo; no API keys and no external network.
+Workspace retained at /tmp/agent-runtime-demo-4130719804
+1. Read verified; run 4bd4d1c7dab582b32bf1dde2a7b6381f suspended for approval.
+   Frozen operation: 8d8efd890aff41423db93bf397b1f52b; checkpoint: 15
+2. Closed SQLite and Engine; reopening with the same versioned capabilities.
+3. Same run resumed in new segment f494dfef7885144af2d64b7700674929; remote mutation count: 1.
+4. Gateway-backed verifier: verified; two fresh status checks. Result: {"status":"approved","revision":2}
+5. Durable receipt artifact b84647e1ac35ec4d90392a8015b18fbf812c5e3414d0b9f0dfd99dbbfed9afcb (204 bytes, sha256 cb401f3e9c5a276d31bfe5eb02a7c91290d0e257f5f43ca852b647a03af7a2b4):
+# Approval receipt
+
+Operation: 8d8efd890aff41423db93bf397b1f52b
+
+Idempotency key: op-41fc20b3ff92f84687ca71e5e083515424be7d0ca810e78e3435adade8ca9998
+
+Remote response: {"status":"approved","revision":2}
+
+Audit events: 35. SQLite: /tmp/agent-runtime-demo-4130719804/runtime.sqlite
+This example proves one dispatch in this fixture, not a universal exactly-once guarantee.
+Deterministic v0.2 demo: no API keys or external network.
+Workspace retained (0700): /tmp/go-agent-v02-3591448819
+Context policy: SDK DefaultContextManager; KeepRecentTurns=1 complete settled tool exchanges when no non-delegation user turn exists.
+1. worker-b child=8f9a79335eaff86dcfbac0d91ae4b36d suspended=awaiting_approval operation=b22bd1d154287cf99ed31c5ff7c9dbff grant=358e7bfa25f66f37a3b69d0d62374f58
+1. worker-a child=f43dd063ad8360df90abc87761609389 suspended=awaiting_approval operation=52f5ee5de0b6281bb5b8693f1bc72518 grant=962ca8495931612ae6b2989ec62d4129
+2. Paused entire tree, preserving both approvals; Engine and SQLite closed.
+3. Reopened same SQLite; RecoveryHold removed at version 7; root explicitly continued.
+4. Approved worker-a only: one effect; worker-b remains awaiting_approval (independent boundary).
+   worker-a compaction committed: 2733 -> 1370 estimated tokens; markers=Observed historical markers: part_1 part_2
+   worker-a same child=f43dd063ad8360df90abc87761609389 same operation=52f5ee5de0b6281bb5b8693f1bc72518 effects=1 attempts=1
+   worker-b compaction committed: 2733 -> 1370 estimated tokens; markers=Observed historical markers: part_1 part_2
+   worker-b same child=8f9a79335eaff86dcfbac0d91ae4b36d same operation=b22bd1d154287cf99ed31c5ff7c9dbff effects=1 attempts=1
+   Budget verified: 17 persisted requests include 2 summary requests; local sum == root tree account.
+5. Root completed: Both workers joined with durable business receipts.
+Root LOCAL counters: model_requests=3 tool_operations=3 known_usage=6578+384=6962
+TREE shared budget: model_requests=17/64 tool_operations=13/32 known_usage=30334+1216=31550/1000000 reserved=0 unknown=false
+Audit events=120; SQLite=/tmp/go-agent-v02-3591448819/runtime.sqlite; business ledger=/tmp/go-agent-v02-3591448819/business-ledger
+PASS: same children/commit operations; one durable effect each; committed automatic compactions; all requests and summaries charged once to root.
+Limits: offline synthetic usage; cooperative close/reopen at settled approvals, not process-kill/crash testing or a universal exactly-once guarantee. No microcompaction claimed.
+Deterministic host functions, not a real LLM; no network or external effects.
+child prompt: Which label should the offline child use?
+before host input: agent=unit@1 state=suspended reason=need_input active_requests=0 unknown=0 queue=0 host_actions=[provide_input] budget_accounts=2
+completed child: agent=unit@1 state=completed reason= active_requests=0 unknown=0 queue=0 host_actions=[] budget_accounts=2
+completed root: agent=unit@1 state=completed reason= active_requests=0 unknown=0 queue=0 host_actions=[] budget_accounts=1
+root joined same-unit child: offline child received label: blue
+{
+  "environment": [
+    "UTC 2026-12-07T02:20:52Z",
+    "go version go1.27.3 linux/arm64",
+    "linux",
+    "arm64"
+  ],
+  "top_level_passed": 211,
+  "passed_including_subtests": 637,
+  "skipped": [
+    {
+      "package": "github.com/crawford/agent-runtime/integration",
+      "test": "TestCrashHelper"
+    },
+    {
+      "package": "github.com/crawford/agent-runtime/integration",
+      "test": "TestTreeV02CrashHelper"
+    }
+  ],
+  "failed": 0,
+  "passed_by_package": {
+    "github.com/crawford/agent-runtime/adapters/artifact": 23,
+    "github.com/crawford/agent-runtime": 376,
+    "github.com/crawford/agent-runtime/adapters/openai": 160,
+    "github.com/crawford/agent-runtime/examples/unit": 1,
+    "github.com/crawford/agent-runtime/adapters/sqlite": 55,
+    "github.com/crawford/agent-runtime/integration": 22
+  },
+  "coverage_percent_all_including_demo": 77.4,
+  "coverage_percent_sdk_excluding_demo": 85.1,
+  "coverage_percent_by_package": {
+    "adapters/artifact": 77.7,
+    "adapters/openai": 97.5,
+    "adapters/sqlite": 84.8,
+    "examples/demo": 0.0,
+    "examples/unit": 74.8,
+    "examples/v02": 0.0,
+    "核心运行时": 84.4
+  }
+}
