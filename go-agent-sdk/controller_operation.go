@@ -209,8 +209,9 @@ func (c *controller) observeTool(out ioResult) error {
 		return err
 	}
 	// A business negative result is an error the tool itself reported from a
-	// real execution; kernel-wrapped failures and protocol rewrites clear it.
-	business := out.err == nil && out.result.Error != nil
+	// real execution; kernel-wrapped failures, protocol rewrites and Unknown
+	// outcomes (which await reconciliation) all clear it.
+	business := out.err == nil && out.result.Error != nil && !out.result.Unknown
 	if out.err != nil && out.result.Error == nil {
 		out.result.Error = asRuntimeError(out.err, "execution")
 		out.result.Unknown = out.op.Effect != ReadOnly
@@ -281,6 +282,11 @@ func (c *controller) observeLookup(out ioResult) error {
 			} else {
 				op.State = Succeeded
 			}
+			// A reconciled lookup is a trusted query answer, not a tool's
+			// self-reported known negative; it must never qualify for
+			// RecoverableFailures. This also clears any stale flag persisted
+			// by v0.8.1 on an Unknown row before reconciliation.
+			op.BusinessFailure = false
 			op.UpdatedAt = c.engine.cfg.Clock.Now()
 			st.Operations[op.ID] = op
 			return nil
@@ -297,6 +303,7 @@ func (c *controller) observeLookup(out ioResult) error {
 			}
 			op.State = Prepared
 			op.Result = ToolResult{}
+			op.BusinessFailure = false
 			st.Operations[op.ID] = op
 			return nil
 		})

@@ -1,5 +1,11 @@
 # 变更记录
 
+## v0.8.2 — 对账查询不继承恢复资格
+
+修复 Unknown→Lookup 路径的恢复资格遗漏：工具自报 `Unknown` 且携带 Error 的结果不再标记 `BusinessFailure`（未知结果不是已知负结果）；Lookup 对账落账（含重试重置）显式清除该标志，因此 v0.8.1 已持久化的 Unknown 行在重启重新消费后同样不会把对账失败误判为可恢复业务失败。真实业务负结果继续、协议/最终授权/Unknown 失败终止的既有行为不变。
+
+SDK 自带容量回归的末尾断言修正：回滚只保证账本未变，不保证剩余空间能容纳新增 Session；断言改为完整 State 未变、大小未越限、既有拒绝收据可幂等读取、`InspectTree` 可读。容量检查本身未放松。
+
 ## v0.8.1 — 宿主拒绝容量校验与内核失败不可恢复
 
 `SendHostInput` 拒绝分支（终态 `closed`、单条过大、backlog 满）在写入持久拒绝收据与事件后补 `checkStateBytes`：容量不足时整笔事务回滚并返回 `state_limit`，拒绝收据不再把 Store 推过 `MaxStateBytes` 后拖垮同 Store 的后续正常操作。

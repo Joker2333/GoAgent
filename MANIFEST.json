@@ -10,12 +10,12 @@
       "sha256": "1302ab2c86a960ffb3d57ed33eba06024b9eec6c1722d1defc6d9ace4560c595"
     },
     "go-agent-sdk/CHANGELOG.md": {
-      "bytes": 16595,
-      "sha256": "4a1e6edfe1a4f5e0ea7e706e350600d4a6ce33549a4581d872327f2327d4a944"
+      "bytes": 17369,
+      "sha256": "605eaadcd9bbcb9b304cbca113f7f5e492be0f5eec32511a9a82a9ed51ad52cc"
     },
     "go-agent-sdk/MANIFEST.sha256": {
       "bytes": 852641,
-      "sha256": "7a28b811db473cce18b8e1cda4815b3ca775634fd91054ece00e4f86473035a3"
+      "sha256": "ac7c67dd03ed5500a1c844838b2824ab87c90c1a3c0034f2d66105136688f454"
     },
     "go-agent-sdk/Makefile": {
       "bytes": 682,
@@ -290,8 +290,8 @@
       "sha256": "4265c5799b09f4d491e1c79243a53ecbc9f46c1e3525683d401c6b01d904d8ba"
     },
     "go-agent-sdk/controller_operation.go": {
-      "bytes": 9810,
-      "sha256": "1d914206c6153afe993f1b2ac0c930fd971925f836869a2034d3497615610938"
+      "bytes": 10202,
+      "sha256": "416bc630a483598c2d2bddcb762817a4e2df28a3a81934ba7c3447ae227d48b2"
     },
     "go-agent-sdk/controller_step.go": {
       "bytes": 6793,
@@ -494,8 +494,8 @@
       "sha256": "e23e908680d5af08eb74f42552d0f7cfddd2076b7ce349fdce05fe91dace7cc6"
     },
     "go-agent-sdk/host_input_v08_test.go": {
-      "bytes": 16980,
-      "sha256": "dd93bfc6ea61a1f4121a70fed9c3400985772b7120a262663374e11572852d60"
+      "bytes": 22676,
+      "sha256": "6f388b789c3b1d0b6f92c80f401fcdbfd65bc94be567b16ec8f1579435dfb2de"
     },
     "go-agent-sdk/integration/context_read_v06_test.go": {
       "bytes": 6890,

@@ -485,9 +485,30 @@ func TestSendHostInputRejectionRespectsStateLimit(t *testing.T) {
 	if !hitLimit {
 		t.Fatal("expected a state_limit rejection within 2000 attempts")
 	}
-	// The store must remain usable after rolled-back rejections.
-	if _, err := e.OpenSession(context.Background(), SessionSpec{ID: "after-limit", Scope: testScope, AgentID: "agent", AgentVersion: "1"}); err != nil {
-		t.Fatalf("store wedged after rolled-back rejections: %v", err)
+	// The store must remain intact after rolled-back rejections. Do NOT assert
+	// that a NEW session fits: a rolled-back rejection guarantees the ledger is
+	// unchanged, not that spare headroom remains for new state.
+	final, err := store.Load(context.Background())
+	if err != nil {
+		t.Fatal(err)
+	}
+	if n := size(final); n > maxBytes {
+		t.Fatalf("committed state %d exceeds MaxStateBytes %d", n, maxBytes)
+	}
+	if _, err := e.InspectTree(context.Background(), h.RunID(), testScope); err != nil {
+		t.Fatalf("ledger unreadable after rolled-back rejections: %v", err)
+	}
+	// An existing rejection receipt stays idempotently queryable.
+	if _, err := e.SendHostInput(context.Background(), testScope, "late-1", h.RunID(), "late notice"); err == nil {
+		t.Fatal("expected the durable closed rejection receipt")
+	} else {
+		var re *RuntimeError
+		if !errors.As(err, &re) || re.Code != "closed" {
+			t.Fatalf("existing receipt lookup: %v", err)
+		}
+	}
+	if again := sizeOf(t, store); again > maxBytes {
+		t.Fatalf("idempotent receipt query grew state to %d", again)
 	}
 }
 
@@ -502,4 +523,136 @@ func sizeOf(t *testing.T, store *MemoryStore) int {
 		t.Fatal(err)
 	}
 	return len(raw)
+}
+
+type v08UncertainTool struct {
+	lookupReady atomic.Bool
+	executions  atomic.Int32
+	lookups     atomic.Int32
+}
+
+func (*v08UncertainTool) Definition() ToolDefinition {
+	return ToolDefinition{Name: "verify", Version: "1", Effect: NonIdempotent,
+		Schema: json.RawMessage(`{"type":"object","additionalProperties":false}`)}
+}
+func (u *v08UncertainTool) Execute(context.Context, ToolExecution) (ToolResult, error) {
+	u.executions.Add(1)
+	return ToolResult{Unknown: true, Error: &RuntimeError{Code: "uncertain", Message: "outcome not yet known"}}, nil
+}
+func (u *v08UncertainTool) Lookup(context.Context, ToolExecution) (ToolResult, bool, error) {
+	u.lookups.Add(1)
+	if !u.lookupReady.Load() {
+		return ToolResult{}, false, nil
+	}
+	return ToolResult{Error: &RuntimeError{Code: "lookup_negative", Message: "lookup reconciled negative outcome"}}, true, nil
+}
+
+// A reconciled lookup failure must not inherit recovery eligibility from the
+// Unknown row it settles — including a flag persisted by v0.8.1 before the
+// fix, exercised here through a full JSON round-trip of the public State.
+func TestUnknownLookupDoesNotInheritBusinessFailure(t *testing.T) {
+	for _, restart := range []bool{false, true} {
+		name := "same_engine"
+		if restart {
+			name = "json_restart"
+		}
+		t.Run(name, func(t *testing.T) {
+			ctx, cancel := context.WithTimeout(context.Background(), 10*time.Second)
+			defer cancel()
+			tool := &v08UncertainTool{}
+			var modelCalls atomic.Int32
+			model := ModelFunc(func(context.Context, ModelRequest, func(ModelDelta) error) (ModelResponse, error) {
+				if modelCalls.Add(1) == 1 {
+					return ModelResponse{Complete: true, Calls: []ToolCall{{ID: "verify-1", Name: "verify", Arguments: json.RawMessage(`{}`)}}}, nil
+				}
+				return ModelResponse{Complete: true, Text: "incorrectly continued past reconciled failure"}, nil
+			})
+			def := AgentDefinition{ID: "agent", Version: "1", Model: "main", Tools: []ToolRef{{"verify", "1"}},
+				AgentDefinitionV02: AgentDefinitionV02{RecoverableFailures: []ToolRef{{"verify", "1"}}}}
+			store := NewMemoryStore()
+			makeEngine := func(s *MemoryStore) *Engine {
+				e, err := NewEngine(EngineConfig{Store: s, Models: map[string]Model{"main": model}, Tools: []Tool{tool},
+					Authorizer: AuthorizerFunc(allowAll)})
+				if err != nil {
+					t.Fatal(err)
+				}
+				if err := e.Register(def); err != nil {
+					t.Fatal(err)
+				}
+				return e
+			}
+			e := makeEngine(store)
+			defer func() { _ = e.Close(context.Background()) }()
+			s, err := e.OpenSession(ctx, SessionSpec{ID: "session", Scope: testScope, AgentID: "agent", AgentVersion: "1"})
+			if err != nil {
+				t.Fatal(err)
+			}
+			h, err := s.Start(ctx, Input{ID: "input", Goal: "check failure classification", Budget: Budget{ModelRequests: 4, ToolOperations: 4, Tokens: 100000, ActiveDuration: time.Minute}})
+			if err != nil {
+				t.Fatal(err)
+			}
+			b, err := h.AwaitBoundary(ctx)
+			if err != nil {
+				t.Fatal(err)
+			}
+			if b.Run.State != Suspended || b.Run.Reason != ReasonReconcile {
+				t.Fatalf("fixture run=%s/%s", b.Run.State, b.Run.Reason)
+			}
+			st, err := store.Load(ctx)
+			if err != nil {
+				t.Fatal(err)
+			}
+			for _, op := range st.Operations {
+				if op.State != Unknown || op.BusinessFailure {
+					t.Fatalf("unknown settle must not be a business failure: state=%s flag=%v", op.State, op.BusinessFailure)
+				}
+			}
+			if restart {
+				// Simulate a v0.8.1 row: the pre-fix build persisted
+				// BusinessFailure=true on Unknown rows; the JSON round-trip
+				// keeps it, and reconciliation must still clear it.
+				raw, err := json.Marshal(st)
+				if err != nil {
+					t.Fatal(err)
+				}
+				var restored State
+				if err := json.Unmarshal(raw, &restored); err != nil {
+					t.Fatal(err)
+				}
+				for id, op := range restored.Operations {
+					op.BusinessFailure = true
+					restored.Operations[id] = op
+				}
+				if err := e.Close(ctx); err != nil {
+					t.Fatal(err)
+				}
+				store = NewMemoryStore()
+				if err := store.Update(ctx, func(s *State) error { *s = restored; return nil }); err != nil {
+					t.Fatal(err)
+				}
+				e = makeEngine(store)
+			}
+			tool.lookupReady.Store(true)
+			h, err = e.Signal(ctx, b.Run.ID, Signal{ID: "continue", Scope: testScope, RequestID: b.Run.Pending.ID, Checkpoint: b.Run.Checkpoint, Kind: SignalContinue})
+			if err != nil {
+				t.Fatal(err)
+			}
+			b, err = h.AwaitBoundary(ctx)
+			if err != nil {
+				t.Fatal(err)
+			}
+			st, err = store.Load(ctx)
+			if err != nil {
+				t.Fatal(err)
+			}
+			for _, op := range st.Operations {
+				if op.State != FailedKnown || op.BusinessFailure || !op.Observed {
+					t.Fatalf("reconciled failure misclassified: state=%s flag=%v observed=%v", op.State, op.BusinessFailure, op.Observed)
+				}
+			}
+			if b.Run.State != Failed || modelCalls.Load() != 1 {
+				t.Fatalf("lookup inherited recovery eligibility: want Failed and one model call, got %s and %d", b.Run.State, modelCalls.Load())
+			}
+		})
+	}
 }
