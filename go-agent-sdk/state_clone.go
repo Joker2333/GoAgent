@@ -99,6 +99,7 @@ func cloneAgentDefinition(v AgentDefinition) AgentDefinition {
 	v.ResourceLimits = stateCloneSlice(v.ResourceLimits, nil)
 	v.Tools = stateCloneSlice(v.Tools, nil)
 	v.Acceptance = stateCloneSlice(v.Acceptance, nil)
+	v.RecoverableFailures = stateCloneSlice(v.RecoverableFailures, nil)
 	v.Context = cloneContextPolicy(v.Context)
 	return v
 }

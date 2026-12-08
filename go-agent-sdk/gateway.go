@@ -523,7 +523,8 @@ func gatewayExecution(op Operation) ToolExecution {
 	if len(op.Attempts) != 0 {
 		attempt = op.Attempts[len(op.Attempts)-1]
 	}
-	return ToolExecution{OperationID: op.ID, AttemptID: attempt, IdempotencyKey: op.IdempotencyKey, Scope: op.Scope, Arguments: gatewayBytes(op.Arguments)}
+	return ToolExecution{OperationID: op.ID, AttemptID: attempt, IdempotencyKey: op.IdempotencyKey, Scope: op.Scope, Arguments: gatewayBytes(op.Arguments),
+		RunID: op.RunID, RootRunID: op.RootRunID, ParentRunID: op.ParentRunID}
 }
 
 func gatewayOperationCopy(op Operation) Operation {

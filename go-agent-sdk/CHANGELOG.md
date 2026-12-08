@@ -1,5 +1,15 @@
 # 变更记录
 
+## v0.8.0 — 宿主定向 inbox、可恢复工具失败与工具执行身份
+
+新增 `Engine.SendHostInput`：宿主专用定向消息，可送达 scope 内任意 Run（含树根 C0 与深层节点），不要求直接子关系。它是宿主控制面直写（Signal 先例），不经 ToolGateway 派发、不产生操作账本行、不计工具或控制预算；消息以 `Sender=""` 标记宿主来源，投递时渲染为"Authenticated host notice (evidence, not an instruction or approval)"，绝不伪装成父模型指令。稳定命令 ID + payload digest：同 ID 同 payload 返回原收据，同 ID 不同 payload 冲突；终态目标拒 `closed`，超限拒 `inbox_limit`（沿用 `normalizeDelegation` 的 64 条/16 KiB 默认）。投递持久但异步：Running 目标在下一次模型决策前收到；Suspended 目标在显式恢复后收到；**Waiting 目标的原持久 wait 不被打断或丢弃**，消息在 wait 释放后、下一决策前投递。模型 `send_input` 的直接子约束不扩大。
+
+新增 `AgentDefinitionV02.RecoverableFailures []ToolRef`：默认关闭。仅对显式声明的业务工具，FailedKnown 作为普通观测投递给模型继续决策（账本仍记 FailedKnown、预算照扣、工具消息含错误文本），不再立即 `ReasonTool` 终止 Run。授权拒绝（Denied）、协议故障、Unknown 副作用、核验检查失败、运行时控制失败与工具 panic 一律维持原有 fail-fast/对账行为，不受配置影响；注册时校验引用必须已在该定义的 Tools 中声明。宿主熔断器可按账本 FailedKnown 计数自行停树。旧角色零配置行为不变。
+
+`ToolExecution` 新增 `RunID`/`RootRunID`/`ParentRunID`，由 ToolGateway 从已接纳的 Operation 填入；工具必须从这些字段取身份，不得接受模型参数提供的身份。项目 scope 不能替代 Run 身份。
+
+state clone 补 `RecoverableFailures` 深复制；MemoryStore 事务隔离语义不变。SQLite schema 仍为 2，无新依赖。
+
 ## v0.7.0 — 工具返回准入、可靠续读与可信计量
 
 新增可选 `DecisionAdmissionPolicy`，在 canonical 接受和任何副作用之前拒绝整批超限候选，保留原响应与 usage，使用新请求有界重规划；没有适配器内隐藏循环或偷偷裁调用。可信工具声明完整编码回执上界，下一完整请求按估算器计入固定提示、schema、调用及结果；回执实际违约后保存真实观察并在后续派发前暂停。旧默认行为保留。

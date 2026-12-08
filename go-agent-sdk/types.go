@@ -258,12 +258,22 @@ type ToolDefinition struct {
 	// Normalize is trusted host code and runs before validation and approval.
 	Normalize func(json.RawMessage) (json.RawMessage, error)
 }
+
+// ToolExecution is the frozen execution context of one dispatch. RunID,
+// RootRunID and ParentRunID are filled by the ToolGateway from the admitted
+// Operation; a tool must take identity from these fields, never from model
+// arguments. RootRunID is empty only for operations owned by a detached
+// single run before tree adoption; tools that need the tree root should fall
+// back to RunID.
 type ToolExecution struct {
 	OperationID    OperationID
 	AttemptID      string
 	IdempotencyKey string
 	Scope          Scope
 	Arguments      json.RawMessage
+	RunID          RunID
+	RootRunID      RunID
+	ParentRunID    RunID
 }
 type ToolResult struct {
 	Text      string          `json:"text"`

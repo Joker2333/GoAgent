@@ -172,6 +172,24 @@ func (e *Engine) validateDefinition(d AgentDefinition) error {
 	if resourcePresent(d.ResourceLimits) && (!json.Valid(d.ResourceLimits) || e.cfg.ResourcePolicy == nil) {
 		return fault("capability", "resource restrictions require valid JSON and a host policy")
 	}
+	recoverable := map[ToolRef]bool{}
+	for _, ref := range d.RecoverableFailures {
+		if ref.Name == "" || ref.Version == "" {
+			return fmt.Errorf("recoverable failure tool reference requires name and version")
+		}
+		if recoverable[ref] {
+			return fmt.Errorf("duplicate recoverable failure reference %q/%q", ref.Name, ref.Version)
+		}
+		recoverable[ref] = true
+	}
+	for _, ref := range d.Tools {
+		if recoverable[ref] {
+			delete(recoverable, ref)
+		}
+	}
+	for ref := range recoverable {
+		return fmt.Errorf("recoverable failure tool %q/%q is not declared in the agent tools", ref.Name, ref.Version)
+	}
 	if d.Context.Enabled {
 		if _, err := normalizeContextPolicy(d.Context, e.cfg.ModelCapabilities[d.Model]); err != nil {
 			return err

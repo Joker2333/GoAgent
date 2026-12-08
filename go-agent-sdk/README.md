@@ -145,6 +145,8 @@ child 默认只读。业务写必须同时满足父有效 grant、父定义 `Del
 
 宿主对应使用 `SpawnAgent`、`SendAgentInput`、`CloseAgent`；命令先成为持久 `HostCommandRecord`，再由 controller 经同一 Gateway 处理。必须传认证 `Scope` 和稳定 command ID：相同父节点／ID／payload 返回原收据，改 payload 则冲突。观察 context 超时**不撤销已接纳命令**，用原 ID 重试查收据，不要换 ID 重做。
 
+宿主另有 `SendHostInput`（v0.8）：不经 Gateway、不要求直接子关系，可送达 scope 内任意 Run（含树根与深层节点），消息以宿主证据身份投递，不计工具/控制预算；稳定命令 ID 与 payload digest 的幂等/冲突语义同上。投递持久但异步——Running 在下一决策前收到，Suspended 在恢复后收到，Waiting 保持原持久 wait 并在其释放后收到，不隐式打断等待。工具失败默认仍 fail-fast；`AgentDefinitionV02.RecoverableFailures` 可按工具显式声明"已知业务负结果"交给模型继续决策（账本仍记 FailedKnown），授权拒绝、Unknown、核验失败与 panic 不受影响。
+
 `send_input` 是边界指导，不是 child 审批或复活终态任务。消息 accepted（入队）、delivered（进入历史）、processed（有效决策已接受）分别持久记录，processed 仍不代表工具成功。`wait_agents` 明确 any/all，等直接孩子终态；timeout 不取消孩子。typed `WaitAgents` 是只读观察，不把父 Run 停放，也不 ACK 消息。
 
 ## 状态、观察与独立审批

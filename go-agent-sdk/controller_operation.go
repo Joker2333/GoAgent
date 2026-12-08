@@ -47,9 +47,34 @@ func (c *controller) consume(op Operation) error {
 		return c.fail(ReasonDenied, op.Result.Error)
 	}
 	if op.State == FailedKnown {
+		if recoverableFailure(c.run.Definition, op) {
+			// The failure stays FailedKnown in the ledger (observed above, with
+			// the error text in the tool message); the model reads the observed
+			// negative result and decides the next step.
+			return nil
+		}
 		return c.fail(ReasonTool, op.Result.Error)
 	}
 	return nil
+}
+
+// recoverableFailure reports whether a FailedKnown operation may be consumed
+// as an observation instead of failing the run. Kernel-owned failures stay
+// fatal regardless of configuration: verification checks, host control,
+// runtime control and tool panics never reach this recovery.
+func recoverableFailure(d AgentDefinition, op Operation) bool {
+	if op.Purpose != "" || op.Kind == RuntimeControl {
+		return false
+	}
+	if op.Result.Error != nil && op.Result.Error.Code == "tool_panic" {
+		return false
+	}
+	for _, ref := range d.RecoverableFailures {
+		if ref == op.Tool {
+			return true
+		}
+	}
+	return false
 }
 func (c *controller) observePrepared(out ioResult) error {
 	if c.stop != "" {

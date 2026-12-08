@@ -49,6 +49,17 @@ type AgentDefinitionV02 struct {
 	Context        ContextPolicy    `json:"context,omitempty"`
 	Delegation     DelegationPolicy `json:"delegation,omitempty"`
 	ResourceLimits json.RawMessage  `json:"resource_limits,omitempty"`
+	// RecoverableFailures lists business tools whose FailedKnown results are
+	// delivered to the model as ordinary observations instead of failing the
+	// run. Empty preserves the default fail-fast behavior. Only an explicit,
+	// per-tool opt-in recovers: authorization denials (Denied), protocol
+	// faults, Unknown side effects, verification-check failures, runtime
+	// control failures and tool panics always keep their current behavior.
+	// The ledger still records FailedKnown and the budget charge stands — the
+	// model merely receives the error text in the tool message and decides
+	// the next step, so a host-side circuit breaker can count FailedKnown
+	// operations from the ledger and stop the tree itself.
+	RecoverableFailures []ToolRef `json:"recoverable_failures,omitempty"`
 }
 
 // ResourcePolicy is trusted host code. Intersect must return a restriction no
