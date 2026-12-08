@@ -74,9 +74,17 @@ func planUnitStep(st State, r Run, now time.Time) (unitStep, error) {
 	if _, ok := st.Waits[r.ID]; ok {
 		return unitStep{kind: stepWait}, nil
 	}
-	for _, m := range st.Inboxes[r.ID] {
-		if !m.Delivered {
-			return unitStep{kind: stepInbox}, nil
+	// Inbox notices are delivered only at a complete assistant/tool group
+	// boundary. While accepted calls are still queued, canonical history has
+	// an open assistant(tool_calls) group; inserting a user notice here would
+	// split it before the tool results arrive. Settled-but-unobserved ops
+	// already returned stepObserve above, so an empty queue means the group is
+	// complete (or none is open).
+	if len(r.Queue) == 0 {
+		for _, m := range st.Inboxes[r.ID] {
+			if !m.Delivered {
+				return unitStep{kind: stepInbox}, nil
+			}
 		}
 	}
 	if r.DeferredFinish != nil && len(st.HostCommands[r.ID]) == 0 {

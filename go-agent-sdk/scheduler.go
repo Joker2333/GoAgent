@@ -301,7 +301,7 @@ func (e *Engine) schedule() error {
 	}
 	e.syncExecutionWatchesLocked(snapshot.Runs)
 	e.schedulerNext = e.nextSchedulerTime(snapshot, now)
-	if !e.schedulerNeedsUpdate(snapshot, now) {
+	if !e.schedulerNeedsUpdate(snapshot, now) && !e.orphanedActorPresent(snapshot) {
 		return nil
 	}
 	launch := []Run{}
@@ -356,6 +356,40 @@ func (e *Engine) schedule() error {
 					}
 					changed = true
 				}
+				continue
+			}
+			if r.State == Running && !e.closing && !st.Trees[rootID(r)].RecoveryHold {
+				// No live controller, no stop intent, no recovery hold: the
+				// actor died on an error (its last commit failed). Never leave
+				// an orphan Running with no executor — park it exactly like a
+				// crash so the host can inspect the ledger and explicitly
+				// continue. Interrupted I/O is classified, never replayed.
+				detail := "controller exited without settling the run"
+				if cerr := e.runErrors[id]; cerr != nil {
+					detail = cerr.Error()
+				}
+				opID, cerr := e.classifyInterruptedIO(st, &r)
+				if cerr != nil {
+					return cerr
+				}
+				reason := ReasonRecovery
+				if opID != "" {
+					reason = ReasonReconcile
+				}
+				if err := transition(&r, Suspended); err != nil {
+					return err
+				}
+				r.Reason = reason
+				r.Checkpoint++
+				r.UpdatedAt = now
+				r.Pending = &PendingRequest{ID: e.cfg.IDs.NewID(), Kind: reason, OperationID: opID, Prompt: "controller lost: " + detail + "; inspect ledger before continuing"}
+				st.Runs[id] = r
+				// No Boundary record: a boundary is a successful receipt, and a
+				// failed settlement must not publish one. Observers surface the
+				// actor error (which takes precedence); the park is inspectable
+				// via InspectTree/InspectUnit and resumable via SignalContinue.
+				appendEvent(st, r, "controller_lost", detail, e.cfg.Clock, opID, "")
+				changed = true
 				continue
 			}
 			if e.closing || st.Trees[rootID(r)].RecoveryHold || !schedulerReady(*st, r, now) || !canSchedule(*st, r) {
@@ -415,6 +449,30 @@ func (e *Engine) schedule() error {
 	}
 	return nil
 }
+
+// orphanedActorPresent reports whether any Running run has lost its
+// controller without a stop intent or recovery hold. Such runs contribute no
+// scheduler wake time and are never scheduler-launchable, so the early exit
+// above must not skip them. Created runs relaunch via the resume branch and
+// Waiting runs wake with their wait; only Running orphans need the watchdog.
+func (e *Engine) orphanedActorPresent(st State) bool {
+	if e.closing {
+		return false
+	}
+	for id, r := range st.Runs {
+		if r.State != Running {
+			continue
+		}
+		if st.StopIntents[id] != "" || st.Trees[rootID(r)].RecoveryHold {
+			continue
+		}
+		if e.controllers[id] == nil {
+			return true
+		}
+	}
+	return false
+}
+
 func (e *Engine) stopInactive(st *State, r *Run, kind string) error {
 	if r.State.Terminal() {
 		return nil

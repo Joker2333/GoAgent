@@ -34,6 +34,14 @@ func (h *RunHandle) awaitBoundary(ctx context.Context) (Boundary, error) {
 		runError, unwatchRun := h.engine.observerSignals.hub.Watch("run/" + string(h.runID))
 		globalError, unwatchGlobal := h.engine.observerSignals.hub.Watch("global")
 		cleanup := func() { unwatch(); unwatchRun(); unwatchGlobal() }
+		// An actor error takes precedence over a parked boundary: the watchdog
+		// suspends orphaned runs so they are recoverable, but observers must
+		// still see the failure loudly. runErrors only exists between an actor
+		// death and the next launch, so normal suspensions are unaffected.
+		if err := h.boundaryError(); err != nil {
+			cleanup()
+			return Boundary{}, err
+		}
 		b, ok, err := store.LoadBoundary(ctx, h.segment)
 		if err != nil {
 			cleanup()
@@ -42,10 +50,6 @@ func (h *RunHandle) awaitBoundary(ctx context.Context) (Boundary, error) {
 		if ok {
 			cleanup()
 			return b, nil
-		}
-		if err = h.boundaryError(); err != nil {
-			cleanup()
-			return Boundary{}, err
 		}
 		h.engine.mu.Lock()
 		closed := h.engine.closed
@@ -111,11 +115,11 @@ func (h *RunHandle) awaitBoundaryPolling(ctx context.Context) (Boundary, error) 
 		if err != nil {
 			return Boundary{}, err
 		}
-		if b, ok := st.Boundaries[h.segment]; ok {
-			return b, nil
-		}
 		if err = h.boundaryError(); err != nil {
 			return Boundary{}, err
+		}
+		if b, ok := st.Boundaries[h.segment]; ok {
+			return b, nil
 		}
 		select {
 		case <-ctx.Done():

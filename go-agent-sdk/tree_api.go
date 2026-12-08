@@ -273,17 +273,18 @@ func (e *Engine) AwaitTreeBoundary(ctx context.Context, id RunID, scope Scope) (
 		if err != nil {
 			return TreeBoundary{}, err
 		}
-		for _, r := range tree.Runs {
-			if r.State == Suspended || r.ID == tree.Root.ID && r.State.Terminal() {
-				return TreeBoundary{Tree: tree, Node: Boundary{Run: r, SegmentID: r.SegmentID}}, nil
-			}
-		}
 		ids := make([]RunID, 0, len(tree.Runs))
 		for _, r := range tree.Runs {
 			ids = append(ids, r.ID)
 		}
+		// Actor errors take precedence over parked boundaries (see awaitBoundary).
 		if err := e.asyncError(ids...); err != nil {
 			return TreeBoundary{}, err
+		}
+		for _, r := range tree.Runs {
+			if r.State == Suspended || r.ID == tree.Root.ID && r.State.Terminal() {
+				return TreeBoundary{Tree: tree, Node: Boundary{Run: r, SegmentID: r.SegmentID}}, nil
+			}
 		}
 		select {
 		case <-ctx.Done():

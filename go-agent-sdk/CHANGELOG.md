@@ -1,5 +1,13 @@
 # 变更记录
 
+## v0.8.3 — 消息组边界投递与孤立 Run 看门狗
+
+修复宿主/代理 inbox 消息拆分 canonical assistant/tool 组的协议缺陷：`planUnitStep` 仅在已接纳工具队列清空后才选择 inbox 投递。此前 `decision_accepted` 提交后、工具 prepare 前到达的合法宿主通知会插入 `assistant(tool_calls)` 与其 tool 结果之间，破坏 provider 协议与 canonical 组校验，并使已结算的等待无法推动下一次模型请求。已结算未观察的操作本就由操作循环优先处理，空队列即组边界；多调用组在所有 sibling 结果齐备后才投递。
+
+新增调度器看门狗：controller 因提交错误退出后，`Running` 且无 controller、无停止意图、无恢复持有的 Run 不再静默悬挂——调度器按崩溃语义分类未结算 I/O（不重放、不退款），将 Run 挂起为 `crash_recovery`/`reconciliation_required`（Pending 携带 controller 错误），追加 `controller_lost` 事件，宿主检查账本后可显式 `SignalContinue` 恢复。看门狗不写 Boundary 记录（失败结算不得发布成功收据）；观察者的 actor 错误优先于停驻边界返回。`Created`/`Waiting` 无 controller 的 Run 分别由既有 resume 分支与 wait 触发自然复活，不由看门狗接管；调度器提前退出不再跳过孤儿检测。
+
+回归：单/并行/启用 Context 的组边界投递（确定性组中注入 Store）、注入提交失败后的停驻形态/事件/提示/显式恢复/工具零重放。Cairn `repro/hostnotice` 在 v0.8.2+本地扩展基线上普通与 race ×3 均 exit 0。
+
 ## v0.8.2 — 对账查询不继承恢复资格
 
 修复 Unknown→Lookup 路径的恢复资格遗漏：工具自报 `Unknown` 且携带 Error 的结果不再标记 `BusinessFailure`（未知结果不是已知负结果）；Lookup 对账落账（含重试重置）显式清除该标志，因此 v0.8.1 已持久化的 Unknown 行在重启重新消费后同样不会把对账失败误判为可恢复业务失败。真实业务负结果继续、协议/最终授权/Unknown 失败终止的既有行为不变。
