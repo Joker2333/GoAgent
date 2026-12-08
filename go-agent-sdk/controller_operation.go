@@ -59,14 +59,14 @@ func (c *controller) consume(op Operation) error {
 }
 
 // recoverableFailure reports whether a FailedKnown operation may be consumed
-// as an observation instead of failing the run. Kernel-owned failures stay
-// fatal regardless of configuration: verification checks, host control,
-// runtime control and tool panics never reach this recovery.
+// as an observation instead of failing the run. Eligibility needs both the
+// role's explicit opt-in and the persisted proof that this row is a genuine
+// tool-reported business negative (BusinessFailure). Kernel-owned failures
+// stay fatal regardless of configuration: verification checks, host control,
+// runtime control, execution/authorization errors, protocol faults, panics
+// and reconciled lookups never carry the flag.
 func recoverableFailure(d AgentDefinition, op Operation) bool {
-	if op.Purpose != "" || op.Kind == RuntimeControl {
-		return false
-	}
-	if op.Result.Error != nil && op.Result.Error.Code == "tool_panic" {
+	if op.Purpose != "" || op.Kind == RuntimeControl || !op.BusinessFailure {
 		return false
 	}
 	for _, ref := range d.RecoverableFailures {
@@ -208,6 +208,9 @@ func (c *controller) observeTool(out ioResult) error {
 	if err := c.faultAt(AfterToolReturn, out.op); err != nil {
 		return err
 	}
+	// A business negative result is an error the tool itself reported from a
+	// real execution; kernel-wrapped failures and protocol rewrites clear it.
+	business := out.err == nil && out.result.Error != nil
 	if out.err != nil && out.result.Error == nil {
 		out.result.Error = asRuntimeError(out.err, "execution")
 		out.result.Unknown = out.op.Effect != ReadOnly
@@ -218,6 +221,7 @@ func (c *controller) observeTool(out ioResult) error {
 	if err := validateToolResult(&out.result, c.run.Scope); err != nil {
 		out.result.Error = asRuntimeError(err, "protocol")
 		out.result.Unknown = out.op.Effect != ReadOnly
+		business = false
 	}
 	encodedResult, err := json.Marshal(out.result)
 	if err != nil {
@@ -237,6 +241,7 @@ func (c *controller) observeTool(out ioResult) error {
 		}
 		op.Result = clone(result)
 		op.ResultBytes = len(encodedResult)
+		op.BusinessFailure = business
 		if result.Unknown {
 			op.State = Unknown
 		} else if result.Error != nil {

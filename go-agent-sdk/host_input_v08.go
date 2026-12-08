@@ -73,7 +73,10 @@ func (e *Engine) SendHostInput(ctx context.Context, scope Scope, commandID strin
 			result = ToolResult{Error: fault(code, msg)}
 			st.Commands[key] = CommandReceipt{Digest: sum, Result: clone(result)}
 			appendEvent(st, r, "host_input_rejected", code, e.cfg.Clock, "", "")
-			return nil
+			// A rejection receipt occupies state space like any other commit:
+			// over-limit rejection must roll back the whole transaction instead
+			// of persisting a receipt that pushes the store past MaxStateBytes.
+			return checkStateBytes(*st, e.cfg.Limits)
 		}
 		if r.State.Terminal() {
 			return reject("closed", "cannot deliver host input to a terminal run")

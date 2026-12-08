@@ -4,6 +4,7 @@ import (
 	"context"
 	"encoding/json"
 	"errors"
+	"fmt"
 	"strings"
 	"sync/atomic"
 	"testing"
@@ -413,4 +414,92 @@ func TestSendHostInputWaitingKeepsPersistentWait(t *testing.T) {
 	if !saw {
 		t.Fatal("notice not delivered after the wait released")
 	}
+}
+
+// Rejection receipts occupy state space: when persisting one would push the
+// store past MaxStateBytes, the whole rejection transaction must roll back
+// with state_limit, leaving Commands/Events/bytes unchanged — otherwise
+// repeated rejections wedge every later operation on the same store.
+func TestSendHostInputRejectionRespectsStateLimit(t *testing.T) {
+	const maxBytes = 32768
+	store := NewMemoryStore()
+	e, err := NewEngine(EngineConfig{Store: store, Models: map[string]Model{"main": finalModel("done")},
+		EngineConfigV02: EngineConfigV02{Limits: RuntimeLimits{MaxStateBytes: maxBytes}}})
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer e.Close(context.Background())
+	def := AgentDefinition{ID: "agent", Version: "1", Model: "main"}
+	if err := e.Register(def); err != nil {
+		t.Fatal(err)
+	}
+	s, err := e.OpenSession(context.Background(), SessionSpec{ID: "s", Scope: testScope, AgentID: "agent", AgentVersion: "1"})
+	if err != nil {
+		t.Fatal(err)
+	}
+	h := start(t, s, Input{ID: "in", Goal: "finish", Budget: Budget{ModelRequests: 4, ToolOperations: 4, Tokens: 10000, ActiveDuration: time.Minute}})
+	b := await(t, h)
+	if b.Run.State != Completed {
+		t.Fatal(b.Run.State)
+	}
+	size := func(st State) int {
+		raw, err := json.Marshal(st)
+		if err != nil {
+			t.Fatal(err)
+		}
+		return len(raw)
+	}
+	var hitLimit bool
+	for i := 1; i <= 2000; i++ {
+		before, lerr := store.Load(context.Background())
+		if lerr != nil {
+			t.Fatal(lerr)
+		}
+		_, err := e.SendHostInput(context.Background(), testScope, fmt.Sprintf("late-%d", i), h.RunID(), "late notice")
+		var re *RuntimeError
+		switch {
+		case err == nil:
+			t.Fatalf("rejection %d unexpectedly accepted", i)
+		case errors.As(err, &re) && re.Code == "closed":
+			// expected rejection; state must stay under the cap
+			if after := sizeOf(t, store); after > maxBytes {
+				t.Fatalf("rejection %d pushed state to %d > %d", i, after, maxBytes)
+			}
+		case errors.As(err, &re) && re.Code == "state_limit":
+			hitLimit = true
+			after, lerr := store.Load(context.Background())
+			if lerr != nil {
+				t.Fatal(lerr)
+			}
+			if len(after.Commands) != len(before.Commands) || len(after.Events) != len(before.Events) || size(after) != size(before) {
+				t.Fatalf("rolled-back rejection mutated state: commands %d->%d events %d->%d bytes %d->%d",
+					len(before.Commands), len(after.Commands), len(before.Events), len(after.Events), size(before), size(after))
+			}
+		default:
+			t.Fatalf("rejection %d: %v", i, err)
+		}
+		if hitLimit {
+			break
+		}
+	}
+	if !hitLimit {
+		t.Fatal("expected a state_limit rejection within 2000 attempts")
+	}
+	// The store must remain usable after rolled-back rejections.
+	if _, err := e.OpenSession(context.Background(), SessionSpec{ID: "after-limit", Scope: testScope, AgentID: "agent", AgentVersion: "1"}); err != nil {
+		t.Fatalf("store wedged after rolled-back rejections: %v", err)
+	}
+}
+
+func sizeOf(t *testing.T, store *MemoryStore) int {
+	t.Helper()
+	st, err := store.Load(context.Background())
+	if err != nil {
+		t.Fatal(err)
+	}
+	raw, err := json.Marshal(st)
+	if err != nil {
+		t.Fatal(err)
+	}
+	return len(raw)
 }

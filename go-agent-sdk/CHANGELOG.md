@@ -1,5 +1,11 @@
 # 变更记录
 
+## v0.8.1 — 宿主拒绝容量校验与内核失败不可恢复
+
+`SendHostInput` 拒绝分支（终态 `closed`、单条过大、backlog 满）在写入持久拒绝收据与事件后补 `checkStateBytes`：容量不足时整笔事务回滚并返回 `state_limit`，拒绝收据不再把 Store 推过 `MaxStateBytes` 后拖垮同 Store 的后续正常操作。
+
+`RecoverableFailures` 的恢复资格收紧为"角色显式允许 + 本次结果确实是工具自报的业务已知负结果"。新增持久化字段 `OperationV02.BusinessFailure`：仅真实工具执行自报错误且内核协议校验通过才置位；执行期内核错误（含执行前最终授权复查的 Deny）、protocol 故障、panic、对账查询结果一律不置位，恢复判定不再仅凭 ToolRef 匹配。重启重新消费同一行不会因缺字段把内核错误误判为业务负结果（旧行缺省 false，保守 fail-fast）。默认行为、真实 FailedKnown 记账、显式开启后的业务负结果恢复均不变。
+
 ## v0.8.0 — 宿主定向 inbox、可恢复工具失败与工具执行身份
 
 新增 `Engine.SendHostInput`：宿主专用定向消息，可送达 scope 内任意 Run（含树根 C0 与深层节点），不要求直接子关系。它是宿主控制面直写（Signal 先例），不经 ToolGateway 派发、不产生操作账本行、不计工具或控制预算；消息以 `Sender=""` 标记宿主来源，投递时渲染为"Authenticated host notice (evidence, not an instruction or approval)"，绝不伪装成父模型指令。稳定命令 ID + payload digest：同 ID 同 payload 返回原收据，同 ID 不同 payload 冲突；终态目标拒 `closed`，超限拒 `inbox_limit`（沿用 `normalizeDelegation` 的 64 条/16 KiB 默认）。投递持久但异步：Running 目标在下一次模型决策前收到；Suspended 目标在显式恢复后收到；**Waiting 目标的原持久 wait 不被打断或丢弃**，消息在 wait 释放后、下一决策前投递。模型 `send_input` 的直接子约束不扩大。

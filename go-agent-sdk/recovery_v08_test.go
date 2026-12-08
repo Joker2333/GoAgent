@@ -213,7 +213,7 @@ func TestRecoverableFailureDefinitionValidation(t *testing.T) {
 
 func TestRecoverableFailureGuards(t *testing.T) {
 	d := AgentDefinition{Tools: []ToolRef{{"verify", "1"}}, AgentDefinitionV02: AgentDefinitionV02{RecoverableFailures: []ToolRef{{"verify", "1"}}}}
-	op := Operation{ID: "op", RunID: "run", Tool: ToolRef{"verify", "1"}, OperationV02: OperationV02{Kind: ExternalOperation}}
+	op := Operation{ID: "op", RunID: "run", Tool: ToolRef{"verify", "1"}, OperationV02: OperationV02{Kind: ExternalOperation, BusinessFailure: true}}
 	if !recoverableFailure(d, op) {
 		t.Fatal("listed business failure should recover")
 	}
@@ -227,14 +227,104 @@ func TestRecoverableFailureGuards(t *testing.T) {
 	if recoverableFailure(d, control) {
 		t.Fatal("runtime control must not recover")
 	}
-	panicOp := op
-	panicOp.Result.Error = &RuntimeError{Code: "tool_panic"}
-	if recoverableFailure(d, panicOp) {
-		t.Fatal("tool panic must not recover")
+	// Kernel-classified failures never carry the persisted business flag:
+	// protocol faults, final authorization denials, panics and reconciled
+	// lookups all reach consume with BusinessFailure=false.
+	for _, name := range []string{"protocol", "denied", "tool_panic", "execution"} {
+		kernel := op
+		kernel.BusinessFailure = false
+		kernel.Result.Error = &RuntimeError{Code: name}
+		if recoverableFailure(d, kernel) {
+			t.Fatalf("kernel failure %q must not recover", name)
+		}
 	}
 	unlisted := op
 	unlisted.Tool = ToolRef{"other", "1"}
 	if recoverableFailure(d, unlisted) {
 		t.Fatal("unlisted tool must not recover")
+	}
+}
+
+// A kernel protocol fault (e.g. invalid tool-result JSON) must fail the run
+// even when the tool is on the recoverable list: the error was classified by
+// the kernel, not reported by the tool as a business negative.
+func TestProtocolFaultDoesNotRecover(t *testing.T) {
+	var calls int
+	model := ModelFunc(func(context.Context, ModelRequest, func(ModelDelta) error) (ModelResponse, error) {
+		calls++
+		return ModelResponse{Complete: true, Calls: []ToolCall{{ID: "check", Name: "verify", Arguments: json.RawMessage(`{"script":"probe"}`)}}}, nil
+	})
+	tool := ToolFunc{Spec: ToolDefinition{Name: "verify", Version: "1", Effect: ReadOnly,
+		Schema: json.RawMessage(`{"type":"object","properties":{"script":{"type":"string"}},"required":["script"],"additionalProperties":false}`)},
+		Func: func(context.Context, ToolExecution) (ToolResult, error) {
+			return ToolResult{JSON: json.RawMessage(`{broken`)}, nil
+		}}
+	_, s, store := v08RecoveryEngine(t, model, tool, AuthorizerFunc(allowAll), func(d *AgentDefinition) {
+		d.RecoverableFailures = []ToolRef{{"verify", "1"}}
+	})
+	h := start(t, s, Input{ID: "in", Goal: "probe", Budget: Budget{ModelRequests: 8, ToolOperations: 8, Tokens: 100000, ActiveDuration: time.Minute}})
+	b := await(t, h)
+	if b.Run.State != Failed || calls != 1 {
+		t.Fatalf("protocol fault was recovered: run=%s calls=%d", b.Run.State, calls)
+	}
+	st, err := store.Load(context.Background())
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, op := range st.Operations {
+		if op.BusinessFailure {
+			t.Fatal("protocol fault must not be classified as a business failure")
+		}
+	}
+}
+
+// A denial at the final pre-execute authorization re-check must stop the run
+// even when the tool is on the recoverable list. The tool never executes.
+func TestFinalAuthorizationDenialDoesNotRecover(t *testing.T) {
+	var modelCalls, authCalls, toolCalls int
+	model := ModelFunc(func(context.Context, ModelRequest, func(ModelDelta) error) (ModelResponse, error) {
+		modelCalls++
+		if modelCalls == 1 {
+			return ModelResponse{Complete: true, Calls: []ToolCall{{ID: "check", Name: "verify", Arguments: json.RawMessage(`{"script":"probe"}`)}}}, nil
+		}
+		return ModelResponse{Text: "completed after revoked permission", Complete: true}, nil
+	})
+	tool := ToolFunc{Spec: ToolDefinition{Name: "verify", Version: "1", Effect: ReadOnly,
+		Schema: json.RawMessage(`{"type":"object","properties":{"script":{"type":"string"}},"required":["script"],"additionalProperties":false}`)},
+		Func: func(context.Context, ToolExecution) (ToolResult, error) {
+			toolCalls++
+			return ToolResult{Text: "must not execute"}, nil
+		}}
+	authCalls = 0
+	authorizer := AuthorizerFunc(func(context.Context, AuthorizationRequest) (AuthorizationDecision, error) {
+		authCalls++
+		decision := Allow
+		if authCalls >= 3 {
+			decision = Deny
+		}
+		return AuthorizationDecision{Decision: decision}, nil
+	})
+	_, s, store := v08RecoveryEngine(t, model, tool, authorizer, func(d *AgentDefinition) {
+		d.RecoverableFailures = []ToolRef{{"verify", "1"}}
+	})
+	h := start(t, s, Input{ID: "in", Goal: "probe", Budget: Budget{ModelRequests: 8, ToolOperations: 8, Tokens: 100000, ActiveDuration: time.Minute}})
+	b := await(t, h)
+	if toolCalls != 0 {
+		t.Fatal("revoked tool executed")
+	}
+	if b.Run.State != Failed || modelCalls != 1 {
+		t.Fatalf("final authorization denial was recovered: run=%s model_calls=%d", b.Run.State, modelCalls)
+	}
+	st, err := store.Load(context.Background())
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, op := range st.Operations {
+		if op.BusinessFailure {
+			t.Fatal("authorization denial must not be classified as a business failure")
+		}
+		if op.State == FailedKnown && (op.Result.Error == nil || op.Result.Error.Code != "denied") {
+			t.Fatalf("denial should persist as FailedKnown with denied code: %v", op.Result.Error)
+		}
 	}
 }

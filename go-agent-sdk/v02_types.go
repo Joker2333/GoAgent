@@ -147,6 +147,13 @@ type OperationV02 struct {
 	GrantID     string          `json:"grant_id,omitempty"`
 	Kind        OperationKind   `json:"kind,omitempty"`
 	Resources   json.RawMessage `json:"resources,omitempty"`
+	// BusinessFailure is persisted with the operation: it is true only when a
+	// real tool execution self-reported an error and the kernel protocol
+	// validation of that result passed. Kernel-classified failures (execution
+	// or authorization errors, protocol faults, panics, reconciled lookups)
+	// leave it false, so RecoverableFailures can never resume a run past an
+	// infrastructure failure — including after a restart re-consumes the row.
+	BusinessFailure bool `json:"business_failure,omitempty"`
 }
 type ApprovalV02 struct {
 	GrantID        string `json:"grant_id,omitempty"`
