@@ -264,7 +264,7 @@ func (s *flakyStore) Update(ctx context.Context, fn func(*State) error) error {
 func TestWatchdogSuspendsOrphanedRun(t *testing.T) {
 	inner := NewMemoryStore()
 	armed, failed := &atomic.Bool{}, &atomic.Bool{}
-	store := &flakyStore{Store: inner, armed: armed, failed: failed}
+	var store Store = &flakyStore{Store: inner, armed: armed, failed: failed}
 	var executed atomic.Int32
 	var calls atomic.Int32
 	model := ModelFunc(func(_ context.Context, req ModelRequest, _ func(ModelDelta) error) (ModelResponse, error) {
@@ -337,5 +337,114 @@ func TestWatchdogSuspendsOrphanedRun(t *testing.T) {
 	}
 	if executed.Load() != 1 {
 		t.Fatalf("tool replayed after watchdog recovery: executions=%d", executed.Load())
+	}
+}
+
+// Watchdog park → Engine close/reopen → the SAME session/input handle must
+// observe the parked state from the durable boundary (no in-memory runErrors
+// survive the reopen), then an explicit Continue completes without replaying
+// the tool.
+func TestWatchdogParkObservableAfterReopen(t *testing.T) {
+	inner := NewMemoryStore()
+	armed, failed := &atomic.Bool{}, &atomic.Bool{}
+	var store Store = &flakyStore{Store: inner, armed: armed, failed: failed}
+	var executed atomic.Int32
+	var calls atomic.Int32
+	model := ModelFunc(func(_ context.Context, req ModelRequest, _ func(ModelDelta) error) (ModelResponse, error) {
+		if calls.Add(1) == 1 {
+			return ModelResponse{Complete: true, Calls: []ToolCall{{ID: "c1", Name: "probe", Arguments: json.RawMessage(`{}`)}}}, nil
+		}
+		return ModelResponse{Text: "resumed after reopen", Complete: true}, nil
+	})
+	newEngine := func() *Engine {
+		e, err := NewEngine(EngineConfig{Store: store, Models: map[string]Model{"main": model}, Tools: []Tool{quickTool("probe", &executed)}, Authorizer: AuthorizerFunc(allowAll)})
+		if err != nil {
+			t.Fatal(err)
+		}
+		if err := e.Register(AgentDefinition{ID: "agent", Version: "1", Model: "main", Tools: []ToolRef{{"probe", "1"}}}); err != nil {
+			t.Fatal(err)
+		}
+		return e
+	}
+	e := newEngine()
+	s, err := e.OpenSession(context.Background(), SessionSpec{ID: "s", Scope: testScope, AgentID: "agent", AgentVersion: "1"})
+	if err != nil {
+		t.Fatal(err)
+	}
+	h := start(t, s, Input{ID: "in", Goal: "watchdog reopen", Budget: Budget{ModelRequests: 8, ToolOperations: 8, Tokens: 100000, ActiveDuration: time.Minute}})
+
+	// The injected commit failure kills the controller; the in-process await
+	// surfaces the actor error (precedence over the park boundary).
+	ctx, cancel := context.WithTimeout(context.Background(), 5*time.Second)
+	_, err = h.AwaitBoundary(ctx)
+	cancel()
+	if err == nil || !strings.Contains(err.Error(), "injected commit failure") {
+		t.Fatalf("in-process await must surface the actor error, got %v", err)
+	}
+	// Wait for the watchdog park to commit.
+	deadline := time.After(5 * time.Second)
+	for {
+		st, lerr := inner.Load(context.Background())
+		if lerr != nil {
+			t.Fatal(lerr)
+		}
+		if r := st.Runs[h.RunID()]; r.State == Suspended && r.Reason == ReasonRecovery {
+			break
+		}
+		select {
+		case <-deadline:
+			t.Fatal("watchdog never parked the run")
+		case <-time.After(5 * time.Millisecond):
+		}
+	}
+	// Engine.Close closes its store, so model the durable reopen the way a
+	// SQLite host would: carry the exact committed snapshot into a fresh store.
+	preClose, err := inner.Load(context.Background())
+	if err != nil {
+		t.Fatal(err)
+	}
+	snapshot := preClose.Clone()
+	if err := e.Close(context.Background()); err != nil {
+		t.Fatal(err)
+	}
+	reopenedStore := NewMemoryStore()
+	if err := reopenedStore.Update(context.Background(), func(next *State) error { *next = snapshot; return nil }); err != nil {
+		t.Fatal(err)
+	}
+	// No fault injection after the reopen: the carried snapshot still holds a
+	// settled-unobserved op, which would re-arm a fresh flaky wrapper.
+	store = reopenedStore
+
+	// Reopen on the carried state: runErrors are gone; the durable park
+	// boundary must make the same handle observable instead of timing out.
+	reopened := newEngine()
+	defer reopened.Close(context.Background())
+	s2, err := reopened.OpenSession(context.Background(), SessionSpec{ID: "s", Scope: testScope, AgentID: "agent", AgentVersion: "1"})
+	if err != nil {
+		t.Fatal(err)
+	}
+	h2, err := s2.Start(context.Background(), Input{ID: "in", Goal: "watchdog reopen", Budget: Budget{ModelRequests: 8, ToolOperations: 8, Tokens: 100000, ActiveDuration: time.Minute}})
+	if err != nil {
+		t.Fatal(err)
+	}
+	ctx2, cancel2 := context.WithTimeout(context.Background(), 5*time.Second)
+	park, err := h2.AwaitBoundary(ctx2)
+	cancel2()
+	if err != nil {
+		t.Fatalf("reopened await must observe the parked state, got %v", err)
+	}
+	if park.Run.State != Suspended || park.Run.Reason != ReasonRecovery || park.Run.Pending == nil {
+		t.Fatalf("park boundary = %s/%s pending=%+v", park.Run.State, park.Run.Reason, park.Run.Pending)
+	}
+	h3, err := reopened.Signal(context.Background(), h2.RunID(), Signal{ID: "continue-after-reopen", Scope: testScope, RequestID: park.Run.Pending.ID, Checkpoint: park.Run.Checkpoint, Kind: SignalContinue})
+	if err != nil {
+		t.Fatal(err)
+	}
+	final := await(t, h3)
+	if final.Run.State != Completed {
+		t.Fatalf("run=%s/%s err=%v", final.Run.State, final.Run.Reason, final.Run.Result.Error)
+	}
+	if executed.Load() != 1 {
+		t.Fatalf("tool replayed across reopen: executions=%d", executed.Load())
 	}
 }

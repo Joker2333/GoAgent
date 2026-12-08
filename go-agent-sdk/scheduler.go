@@ -384,10 +384,11 @@ func (e *Engine) schedule() error {
 				r.UpdatedAt = now
 				r.Pending = &PendingRequest{ID: e.cfg.IDs.NewID(), Kind: reason, OperationID: opID, Prompt: "controller lost: " + detail + "; inspect ledger before continuing"}
 				st.Runs[id] = r
-				// No Boundary record: a boundary is a successful receipt, and a
-				// failed settlement must not publish one. Observers surface the
-				// actor error (which takes precedence); the park is inspectable
-				// via InspectTree/InspectUnit and resumable via SignalContinue.
+				// No boundary at park time: the failed settlement must not
+				// publish a receipt. In-process observers surface the actor
+				// error (error precedence); recover() rebuilds the durable
+				// observation boundary for parked runs on the next Engine
+				// start, and SignalContinue resumes from the run's Pending.
 				appendEvent(st, r, "controller_lost", detail, e.cfg.Clock, opID, "")
 				changed = true
 				continue

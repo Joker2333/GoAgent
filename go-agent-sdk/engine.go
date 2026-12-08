@@ -675,6 +675,18 @@ func (e *Engine) recover(ctx context.Context) error {
 				st.Trees[rootID(r)] = tree
 			}
 		}
+		// Runs already parked by the scheduler watchdog (actor lost) carry no
+		// boundary from the failed settlement; rebuild their durable
+		// observation boundary here so a reopened engine can observe the
+		// parked state through the same handle instead of timing out.
+		for _, r := range st.Runs {
+			if r.State != Suspended || (r.Reason != ReasonRecovery && r.Reason != ReasonReconcile) || r.Pending == nil {
+				continue
+			}
+			if _, ok := st.Boundaries[r.SegmentID]; !ok {
+				st.Boundaries[r.SegmentID] = Boundary{Run: clone(r), SegmentID: r.SegmentID}
+			}
+		}
 		for id, r := range st.Runs {
 			if r.State != Running && r.State != Created && r.State != Waiting && r.State != Cancelling {
 				continue

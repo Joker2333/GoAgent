@@ -566,10 +566,28 @@ func TestStoreCommitFailurePreventsToolDispatch(t *testing.T) {
 			if !errors.Is(err, errFaultCommit) || !failing.fired.Load() {
 				t.Fatalf("failed %s commit: got %v, injected=%v", target, err, failing.fired.Load())
 			}
-			state := faultLoad(t, store)
-			run := faultOnlyRun(t, state)
-			if run.State != agent.Running {
-				t.Fatalf("failed commit changed run to %s", run.State)
+			// The scheduler watchdog parks the actor-less run as a recoverable
+			// suspension; the failed settlement itself stays rolled back. Park
+			// is asynchronous relative to the observer error, so poll for it.
+			var state agent.State
+			var run agent.Run
+			parkDeadline := time.Now().Add(5 * time.Second)
+			for {
+				state = faultLoad(t, store)
+				run = faultOnlyRun(t, state)
+				if run.State == agent.Suspended {
+					break
+				}
+				if run.State != agent.Running {
+					t.Fatalf("failed commit changed run to %s", run.State)
+				}
+				if time.Now().After(parkDeadline) {
+					t.Fatal("watchdog never parked the orphaned run")
+				}
+				time.Sleep(5 * time.Millisecond)
+			}
+			if run.Reason != agent.ReasonRecovery || run.Pending == nil || run.Pending.Kind != agent.ReasonRecovery {
+				t.Fatalf("watchdog park shape: %s/%s pending=%+v", run.State, run.Reason, run.Pending)
 			}
 			if target == agent.Prepared {
 				if len(state.Operations) != 0 || run.Counters.ToolOperations != 0 {

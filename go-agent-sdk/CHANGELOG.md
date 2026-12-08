@@ -1,5 +1,11 @@
 # 变更记录
 
+## v0.8.4 — 看门狗停靠跨重启可观察
+
+修复"看门狗停靠 → 关闭/重开 Engine → 同一 handle `AwaitBoundary` 超时"：`runErrors` 是内存态、重开后丢失，而 `recover` 此前跳过已 Suspended 的 Run，不重建观察边界。现在 `recover` 为看门狗停靠的 Run（Suspended + `crash_recovery`/`reconciliation_required` + Pending）重建持久观察边界，重开后同一 session/input handle 可观察到停靠状态并经显式 `SignalContinue` 恢复，不重放工具。
+
+停靠提交本身仍不发布 Boundary（失败结算不得发布成功收据），进程内观察者依旧先看到 actor 错误（错误优先）；既有故障注入断言无需修改。集成故障测试同步看门狗语义：断言停靠形态（reason/pending，轮询等待）而非孤立 Running，事务回滚、零派发、恰一次执行的实质保障全部保留。
+
 ## v0.8.3 — 消息组边界投递与孤立 Run 看门狗
 
 修复宿主/代理 inbox 消息拆分 canonical assistant/tool 组的协议缺陷：`planUnitStep` 仅在已接纳工具队列清空后才选择 inbox 投递。此前 `decision_accepted` 提交后、工具 prepare 前到达的合法宿主通知会插入 `assistant(tool_calls)` 与其 tool 结果之间，破坏 provider 协议与 canonical 组校验，并使已结算的等待无法推动下一次模型请求。已结算未观察的操作本就由操作循环优先处理，空队列即组边界；多调用组在所有 sibling 结果齐备后才投递。

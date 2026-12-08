@@ -10,12 +10,12 @@
       "sha256": "1302ab2c86a960ffb3d57ed33eba06024b9eec6c1722d1defc6d9ace4560c595"
     },
     "go-agent-sdk/CHANGELOG.md": {
-      "bytes": 18983,
-      "sha256": "45428f68f5303ada7043f9ddc6e3d1fe8690f37ef98ec4e4c77610d5f6ae7610"
+      "bytes": 19884,
+      "sha256": "82bd2418f152cd8a5b2b249d0e7eb9c6bd7c1761f20539a0797ba1bb09ee39f8"
     },
     "go-agent-sdk/MANIFEST.sha256": {
       "bytes": 852735,
-      "sha256": "a5c44e259d9a189802e6d73ae6ac3abbc9b6caec8d8ad00d856833929cb60a15"
+      "sha256": "0cdc9c700a9f1c18449b63e36a59a6ed78d0a94d8999504470047da269145fe7"
     },
     "go-agent-sdk/Makefile": {
       "bytes": 682,
@@ -394,8 +394,8 @@
       "sha256": "63ebdd290b957332250ba35c80721b575a3fc986b5f4e3a32534951a3db817cf"
     },
     "go-agent-sdk/engine.go": {
-      "bytes": 22443,
-      "sha256": "742fc8ee92f51ec66ca123b3e299b1eb641cbb62408b52a052af2bf0c355108f"
+      "bytes": 23012,
+      "sha256": "9dfde88f24ff492b48bcc967c1d3f8c21f7b58a59a98aa0e6ff5d4d3617f2665"
     },
     "go-agent-sdk/engine_v02.go": {
       "bytes": 2471,
@@ -478,8 +478,8 @@
       "sha256": "191fcf0ab8104a013773c503c9cf048c5ee0994d845f8bb50282945f95386e6e"
     },
     "go-agent-sdk/group_boundary_v083_test.go": {
-      "bytes": 11836,
-      "sha256": "2f0fd43cdfb20e5ba2651bb9f63a77b30323759f266e6380d4acfbbe8bd331b1"
+      "bytes": 16447,
+      "sha256": "36733f0d937b007434cf34a7aaba4f029c5a4def9a89fe94b99abed850fb72ba"
     },
     "go-agent-sdk/hardening_test.go": {
       "bytes": 13881,
@@ -510,8 +510,8 @@
       "sha256": "a1040f711153cbcc09e1efff11872ef49060de60469f23c9c57005948f4ad5e4"
     },
     "go-agent-sdk/integration/fault_test.go": {
-      "bytes": 22074,
-      "sha256": "fabd5051aae5f0cb2fe39db48a35aa9a36bdc5a067eedc212ebb365d7076f899"
+      "bytes": 22798,
+      "sha256": "bedb4bfe0029721569baf5ab6bb1034fd685367987b6214db2f6dcc8702c740b"
     },
     "go-agent-sdk/integration/runtime_test.go": {
       "bytes": 30193,
@@ -606,8 +606,8 @@
       "sha256": "c522c4f8ed5c37acebdfe398e19156298709b7c1438135537d081dc7287796d5"
     },
     "go-agent-sdk/scheduler.go": {
-      "bytes": 15980,
-      "sha256": "5c17178b16578ad00c1cbbbbdc4f28009a850a9428e7c8e0c60184546affca8f"
+      "bytes": 16025,
+      "sha256": "9432c823b559c14d3adf3437aaf58ae952275309daf9a939adea76b3e2aeb129"
     },
     "go-agent-sdk/scheduler_error_v04_test.go": {
       "bytes": 863,
