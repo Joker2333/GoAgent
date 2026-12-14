@@ -10,6 +10,7 @@ import (
 	"io"
 	"math"
 	"sort"
+	"strconv"
 	"strings"
 	"unicode/utf8"
 
@@ -152,9 +153,26 @@ type streamState struct {
 }
 
 type partialCall struct {
-	id        string
+	id string
+	// synthetic marks an id this adapter issued because the gateway's was
+	// missing or unusable; a real id arriving later replaces it.
+	synthetic bool
 	name      strings.Builder
 	arguments strings.Builder
+}
+
+// freeID returns an id nobody in this response uses yet, derived from the
+// call's index.
+func (s *streamState) freeID(index int) string {
+	for n := 0; ; n++ {
+		id := fmt.Sprintf("gen-%d", index)
+		if n > 0 {
+			id = fmt.Sprintf("%s-%d", id, n)
+		}
+		if _, taken := s.ids[id]; !taken {
+			return id
+		}
+	}
 }
 
 type streamEnvelope struct {
@@ -308,9 +326,13 @@ func (s *streamState) consume(ctx context.Context, payload, eventType string, re
 			s.finish = *choice.FinishReason
 		case "length", "content_filter":
 			s.finish = *choice.FinishReason
-			s.terminalErr = &agent.RuntimeError{Code: "provider_error", Message: "openai: response terminated with " + *choice.FinishReason}
+			re := &agent.RuntimeError{Code: "provider_error", Message: "openai: response terminated with " + *choice.FinishReason}
+			if *choice.FinishReason == "length" {
+				re.Partial = s.text.String() // hosts may stitch a continuation
+			}
+			s.terminalErr = re
 		default:
-			return false, protocol("unsupported finish_reason")
+			return false, protocol("unsupported finish_reason " + strconv.Quote(*choice.FinishReason))
 		}
 	}
 	return false, nil
@@ -330,17 +352,34 @@ func (s *streamState) addCall(delta streamCall) error {
 		return protocol("unsupported tool-call type")
 	}
 	if delta.ID != nil {
-		id := *delta.ID
-		if strings.TrimSpace(id) == "" || len(id) > maxIdentityBytes {
-			return protocol("tool-call ID is empty or exceeds limit")
+		id := strings.TrimSpace(*delta.ID)
+		switch {
+		case id == "" || len(id) > maxIdentityBytes:
+			// Some OpenAI-compatible backends omit the id or emit an oversized
+			// one. The id only pairs a call with its result inside this one
+			// conversation, and both ends are written here, so a stable
+			// synthetic id is a faithful repair. Failing the response ended
+			// whole agent trees in production over a field nobody else reads.
+			if call.id == "" {
+				call.id, call.synthetic = s.freeID(index), true
+				s.ids[call.id] = index
+			}
+		case call.id != "" && call.id != id:
+			if !call.synthetic {
+				return protocol("tool-call ID changed for an index")
+			}
+			// The real id arrived after the malformed one: adopt it if free.
+			if previous, exists := s.ids[id]; !exists || previous == index {
+				delete(s.ids, call.id)
+				call.id, call.synthetic = id, false
+				s.ids[id] = index
+			}
+		case call.id == "":
+			if previous, exists := s.ids[id]; exists && previous != index {
+				return protocol("duplicate tool-call ID")
+			}
+			call.id, s.ids[id] = id, index
 		}
-		if call.id != "" && call.id != id {
-			return protocol("tool-call ID changed for an index")
-		}
-		if previous, exists := s.ids[id]; exists && previous != index {
-			return protocol("duplicate tool-call ID")
-		}
-		call.id, s.ids[id] = id, index
 	}
 	if delta.Function != nil {
 		if delta.Function.Name != nil {

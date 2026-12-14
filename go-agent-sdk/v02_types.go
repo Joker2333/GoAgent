@@ -85,6 +85,13 @@ type EngineConfigV02 struct {
 	SummaryValidator  SummaryValidator
 	ResourcePolicy    ResourcePolicy
 	Limits            RuntimeLimits
+	// LCASchedule opts into subtree-cost ordering; false preserves depth/ID order.
+	LCASchedule bool
+	// ResultAdapter extracts application capability names before final output is
+	// truncated or stored as an artifact. Only its Produces field is adopted;
+	// verification and all other kernel-owned fields cannot be changed. The host
+	// callback must be pure, thread-safe and idempotent. Nil preserves old behavior.
+	ResultAdapter func(Result) Result
 }
 
 type CapabilityGrant struct {
@@ -169,6 +176,7 @@ type SpawnSpec struct {
 	Evidence       []Artifact      `json:"evidence,omitempty"`
 	Budget         Budget          `json:"budget"`
 	ResourceLimits json.RawMessage `json:"resource_limits,omitempty"`
+	Requires       []string        `json:"requires,omitempty"`
 }
 type ChildReceipt struct {
 	ParentRunID RunID       `json:"parent_run_id"`
@@ -214,6 +222,8 @@ type WaitRecord struct {
 	Deadline    time.Time   `json:"deadline,omitempty"`
 	Automatic   bool        `json:"automatic"`
 	Drain       string      `json:"drain,omitempty"`
+	Kind        WaitKind    `json:"kind,omitempty"`
+	Requires    []string    `json:"requires,omitempty"`
 }
 type AgentMessage struct {
 	ID          MessageID   `json:"id"`

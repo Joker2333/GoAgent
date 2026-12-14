@@ -63,6 +63,26 @@ type ContextPolicy struct {
 	// If the last committed summary saves less than this percentage, stop
 	// chasing target only when the complete current request already fits.
 	MinSavingsPercent int `json:"min_savings_percent,omitempty"`
+	// CompactWithinUserTurn lets compaction summarize inside the currently
+	// open user turn when there are not KeepRecentTurns user boundaries:
+	// retention then keeps the KeepRecentTurns most recent settled exchanges
+	// instead of the whole history. For host-driven workers whose brief is a
+	// single user message followed by an unbounded tool chain. Default false
+	// preserves whole-user-turn protection for conversational sessions.
+	CompactWithinUserTurn bool `json:"compact_within_user_turn,omitempty"`
+	// KeepRecentTokens bounds the protected tail of settled exchanges by
+	// estimated tokens instead of a fixed exchange count. It applies to
+	// autonomous runs, settled_exchange mode and CompactWithinUserTurn.
+	// Zero keeps the exchange-count retention unchanged. The newest settled
+	// exchange is always retained, even if it alone exceeds this budget.
+	KeepRecentTokens int64 `json:"keep_recent_tokens,omitempty"`
+	// PruneToolResults stubs every old eligible tool result once context is
+	// under pressure, regardless of its size. The complete body is first
+	// archived to the run's ArtifactStore; the projected stub keeps the tool
+	// name, bounded arguments, exit status, a short output preview and the
+	// artifact reference. Canonical history is never rewritten. Without an
+	// ArtifactStore this option is inert (nothing is ever dropped).
+	PruneToolResults bool `json:"prune_tool_results,omitempty"`
 }
 
 func DefaultContextPolicy() ContextPolicy {
@@ -74,7 +94,7 @@ func DefaultContextPolicy() ContextPolicy {
 // Zero options select defaults; negative options are errors, not another spelling
 // of default. A disabled policy does not require capacity metadata.
 func normalizeContextPolicy(p ContextPolicy, caps ModelCapabilities) (ContextPolicy, error) {
-	if p.TriggerPercent < 0 || p.TargetPercent < 0 || p.HeadroomTokens < 0 || p.KeepRecentTurns < 0 ||
+	if p.TriggerPercent < 0 || p.TargetPercent < 0 || p.HeadroomTokens < 0 || p.KeepRecentTurns < 0 || p.KeepRecentTokens < 0 ||
 		p.MaxSummaryTokens < 0 || p.MaxRequestsPerCycle < 0 || p.MaxRequestsPerRun < 0 ||
 		p.MicrocompactThresholdBytes < 0 || p.MicrocompactPreviewBytes < 0 || p.MaxFailures < 0 || p.KeepRecentExchanges < 0 || p.MaxGroupsPerBatch < 0 {
 		return p, fmt.Errorf("context policy: negative option")
@@ -569,6 +589,54 @@ func contextSettledExchange(s ContextSnapshot, g contextGroup, unsafe map[Messag
 	return true
 }
 
+// contextRetainedTokenStart returns the start of the suffix that keeps recent
+// settled exchanges within `keepTokens` estimated tokens. Standalone messages
+// after the last settled exchange are included in that suffix; non-exchange
+// groups are still excluded by contextEligible in exchange/worker modes.
+func contextRetainedTokenStart(s ContextSnapshot, groups []contextGroup, unsafe map[MessageID]bool, requireObserved bool, keepTokens int64) (int, error) {
+	if keepTokens <= 0 {
+		return 0, nil
+	}
+	start := len(s.Messages)
+	total := int64(0)
+	kept := false
+	for i := len(groups) - 1; i >= 0; i-- {
+		g := groups[i]
+		if !contextSettledExchange(s, g, unsafe, requireObserved) {
+			continue
+		}
+		n, err := estimateContextRequest(s.Estimator, ModelRequest{Messages: s.Messages[g.start:g.end]})
+		if err != nil {
+			return 0, err
+		}
+		if kept && total+n > keepTokens {
+			break
+		}
+		total += n
+		start = g.start
+		kept = true
+	}
+	return start, nil
+}
+
+// contextRetainedExchangeStart returns the start of the suffix that keeps the
+// `keep` most recent settled exchanges, or 0 when there are not that many
+// (the caller then protects everything, the original contract).
+func contextRetainedExchangeStart(s ContextSnapshot, groups []contextGroup, unsafe map[MessageID]bool, requireObserved bool, keep int) int {
+	start := 0
+	count := 0
+	for i := len(groups) - 1; i >= 0; i-- {
+		if contextSettledExchange(s, groups[i], unsafe, requireObserved) {
+			count++
+			if count == keep {
+				start = groups[i].start
+				break
+			}
+		}
+	}
+	return start
+}
+
 func contextEligible(s ContextSnapshot, p ContextPolicy) ([]contextGroup, error) {
 	groups, err := contextGroups(s.Messages)
 	if err != nil {
@@ -596,20 +664,27 @@ func contextEligible(s ContextSnapshot, p ContextPolicy) ([]contextGroup, error)
 		keep = p.KeepRecentExchanges
 	}
 	start := contextProtectedStart(s.Messages, p.KeepRecentTurns)
-	if autonomous || exchangeMode {
+	if p.KeepRecentTokens > 0 && (autonomous || exchangeMode || p.CompactWithinUserTurn) {
+		start, err = contextRetainedTokenStart(s, groups, unsafe, exchangeMode, p.KeepRecentTokens)
+		if err != nil {
+			return nil, err
+		}
+	} else if !autonomous && !exchangeMode && p.CompactWithinUserTurn && len(groups) > 0 {
+		// Opt-in for host-driven workers (Cairn explore/colony): the brief is
+		// ONE user message followed by an unbounded tool chain, so counting
+		// user turns never reaches KeepRecentTurns and the whole turn — the
+		// entire history — stays protected; compaction can never fire and the
+		// run dies on protected_context_capacity with budget to spare
+		// (proj_007: 111k/110k tokens, 11 settled exchanges, 0 compactions).
+		// When enabled, retention inside the open user turn falls back to the
+		// KeepRecentTurns most recent settled exchanges. Default off: the
+		// whole-user-turn contract is unchanged for conversational sessions.
+		start = contextRetainedExchangeStart(s, groups, unsafe, false, p.KeepRecentTurns)
+	}
+	if (autonomous || exchangeMode) && p.KeepRecentTokens <= 0 {
 		// Protect the entire suffix beginning at the Nth most recent settled
 		// exchange. Too few settled exchanges still protects all history.
-		start = 0
-		count := 0
-		for i := len(groups) - 1; i >= 0; i-- {
-			if contextSettledExchange(s, groups[i], unsafe, exchangeMode) {
-				count++
-				if count == keep {
-					start = groups[i].start
-					break
-				}
-			}
-		}
+		start = contextRetainedExchangeStart(s, groups, unsafe, exchangeMode, keep)
 	}
 	var out []contextGroup
 	for _, g := range groups {
@@ -618,8 +693,10 @@ func contextEligible(s ContextSnapshot, p ContextPolicy) ([]contextGroup, error)
 		}
 		// Standalone messages (especially delegation briefs) are never fallback
 		// or opt-in exchange sources. This preserves user instructions and inbox
-		// material, even if a caller forgot to pin them.
-		if (autonomous || exchangeMode) && !contextSettledExchange(s, g, unsafe, exchangeMode) {
+		// material, even if a caller forgot to pin them. The within-user-turn
+		// opt-in has the same rule: the host brief that opened the turn stays
+		// raw even when retention moved past it.
+		if (autonomous || exchangeMode || p.CompactWithinUserTurn) && !contextSettledExchange(s, g, unsafe, exchangeMode) {
 			continue
 		}
 		pinned := false

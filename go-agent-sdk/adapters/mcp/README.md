@@ -43,6 +43,8 @@ The generated name is exactly `mcp__<namespace>__<remote-name>`. Each segment mu
 
 Unspecified effects always default to `agent.NonIdempotent`. All server annotations, including `readOnlyHint`, `destructiveHint` and `idempotentHint`, are ignored for authority. A host authorizer can allow explicitly reviewed ReadOnly tools and require approval for everything else. This adapter itself does not grant authority or solicit approval.
 
+`Allow` (optional) is the host's complete exposure allowlist keyed by exact remote name: only those tools are materialized, an allowed name the server does not offer is an assembly error (never a silent gap), and only allowed tools count against `MaxTools` — a server that advertises hundreds of tools (REA lists 285) is usable while the host exposes a reviewed subset. `Effects` may still describe tools outside `Allow`. Without `Allow` every discovered tool is materialized, as before.
+
 ## Frozen schemas and changes
 
 `Tools` discovers once per client and caches that exact snapshot, including a discovery failure. It does not silently retry discovery. Returned tool definitions defensively copy schema bytes. The existing Engine Gateway compiles the frozen JSON Schema using its current draft, reference-loader and format policy, and validates arguments before authorization/approval. This package does not introduce a divergent schema validator or external schema loader. Use the tools via the Engine, not by directly calling `Execute`, to obtain the kernel's full validation and security guarantees.
@@ -61,7 +63,7 @@ Transport death, malformed frames/results, and JSON-RPC errors after possible di
 
 ## Bounds and supported result data
 
-Zero config values select defaults: 1 MiB per newline-delimited UTF-8 JSON-RPC frame, 256 KiB per tool result, 32 in-flight requests, 64 queued outbound messages, 256 discovered tools, 64 pages, 4 MiB total discovery response bytes, 16 KiB stderr tail, and a 30-second maximum per request. Bounds have finite implementation ceilings. Duplicate JSON keys, nesting beyond 64 levels, invalid UTF-8, batches, unterminated frames, and invalid response IDs are rejected. Unknown server requests receive JSON-RPC `-32601`; they never trigger local tools, sampling or filesystem access.
+Zero config values select defaults: 1 MiB per newline-delimited UTF-8 JSON-RPC frame, 256 KiB per tool result, 32 in-flight requests, 64 queued outbound messages, 256 discovered tools (counted over the whole catalog, or over the `Allow` exposure when one is given), 64 pages, 4 MiB total discovery response bytes, 16 KiB stderr tail, and a 30-second maximum per request. Bounds have finite implementation ceilings. Duplicate JSON keys, nesting beyond 64 levels, invalid UTF-8, batches, unterminated frames, and invalid response IDs are rejected. Unknown server requests receive JSON-RPC `-32601`; they never trigger local tools, sampling or filesystem access.
 
 Text blocks become `ToolResult.Text`; bounded object-valued `structuredContent` becomes `ToolResult.JSON`. Images, audio, resource links and embedded resources are replaced by explicit omitted-content markers. They do not create artifacts and **no returned URI is fetched or executed**. Unknown content types and malformed shapes are uncertain protocol failures. Both stdout and stdin are protocol-only. Stderr is drained into a bounded diagnostic tail, accessible through `StderrTail()`; it is never parsed as MCP or injected into a model. Hosts should avoid indiscriminately logging it because server logs may contain secrets.
 

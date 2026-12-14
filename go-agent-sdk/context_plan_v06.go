@@ -1,9 +1,11 @@
 package agent
 
 import (
+	"encoding/json"
 	"fmt"
 	"sort"
 	"strings"
+	"unicode/utf8"
 )
 
 // A micro step writes at most one body, then measures its real manifest before
@@ -14,10 +16,17 @@ func planContextMicro(s ContextSnapshot, p ContextPolicy, groups []contextGroup,
 		return plan, false, nil
 	}
 	v := contextNewView(s)
+	baseReplacements := len(v.Replacements)
 	var candidates []Message
 	for _, g := range groups {
 		for _, m := range s.Messages[g.start:g.end] {
-			if covered[m.ID] || m.Role != "tool" || len(m.Text)+len(m.JSON) <= p.MicrocompactThresholdBytes {
+			if covered[m.ID] || m.Role != "tool" {
+				continue
+			}
+			// Age-based pruning (PruneToolResults) stubs every old tool result:
+			// code reads and test output are usually 2-8 KB each, so a size-only
+			// threshold never touches the bulk of a source-audit history.
+			if !p.PruneToolResults && len(m.Text)+len(m.JSON) <= p.MicrocompactThresholdBytes {
 				continue
 			}
 			if _, exists := v.Replacements[m.ID]; !exists {
@@ -30,25 +39,57 @@ func planContextMicro(s ContextSnapshot, p ContextPolicy, groups []contextGroup,
 	sort.SliceStable(candidates, func(i, j int) bool {
 		return len(candidates[i].Text)+len(candidates[i].JSON) > len(candidates[j].Text)+len(candidates[j].JSON)
 	})
+	writePending := false
 	for _, m := range candidates {
 		a, stored := s.ToolArtifacts[m.ID]
 		if !stored {
-			body, err := microContent(m)
-			if err != nil {
-				return plan, true, err
+			if !writePending {
+				body, err := microContent(m)
+				if err != nil {
+					return plan, true, err
+				}
+				plan.Action = "artifacts"
+				plan.ArtifactWrites = []ContextArtifactWrite{{MessageID: m.ID, ContentType: "application/json", Content: body}}
+				writePending = true
 			}
-			plan.Action = "artifacts"
-			plan.ArtifactWrites = []ContextArtifactWrite{{MessageID: m.ID, ContentType: "application/json", Content: body}}
-			return plan, true, nil
+			continue
 		}
 		if a.ID == "" || a.Scope != s.Scope || a.Size < 0 || a.SHA256 == "" {
 			return plan, true, fmt.Errorf("invalid stored microcompaction artifact")
 		}
-		v.Replacements[m.ID] = microMessage(m, a, p.MicrocompactPreviewBytes, s.OperationStates[m.OperationID])
-		if !microPreservesRequiredFacts(m, v.Replacements[m.ID], p.Quality) {
+		if !p.PruneToolResults {
+			// Legacy size-gated microcompaction: one body at a time, and only
+			// when that single replacement already reduces the request.
+			replacement := microMessage(m, a, p.MicrocompactPreviewBytes, s.OperationStates[m.OperationID])
+			if !microPreservesRequiredFacts(m, replacement, p.Quality) {
+				continue
+			}
+			v.Replacements[m.ID] = replacement
+			messages, n, err := estimateContextView(s, v)
+			if err != nil {
+				return plan, true, err
+			}
+			if n < plan.EstimatedInputTokens {
+				plan.Action, plan.View, plan.Messages, plan.EstimatedInputTokens = "project", &v, messages, n
+				return plan, true, nil
+			}
 			delete(v.Replacements, m.ID)
 			continue
 		}
+		replacement := prunedToolMessage(s, m, a, p.MicrocompactPreviewBytes, s.OperationStates[m.OperationID])
+		if !microPreservesRequiredFacts(m, replacement, p.Quality) {
+			continue
+		}
+		// Never replace a body with a larger one. The one-time recovery notice
+		// that accompanies the first replacement is amortized across the batch
+		// of stubs below: requiring the very first stub alone to beat that fixed
+		// overhead used to block age-based pruning of 1-3 KB tool results.
+		if len(replacement.Text)+len(replacement.JSON) >= len(m.Text)+len(m.JSON) {
+			continue
+		}
+		v.Replacements[m.ID] = replacement
+	}
+	if p.PruneToolResults && len(v.Replacements) > baseReplacements {
 		messages, n, err := estimateContextView(s, v)
 		if err != nil {
 			return plan, true, err
@@ -57,11 +98,94 @@ func planContextMicro(s ContextSnapshot, p ContextPolicy, groups []contextGroup,
 			plan.Action, plan.View, plan.Messages, plan.EstimatedInputTokens = "project", &v, messages, n
 			return plan, true, nil
 		}
-		// A manifest can be larger than a small original body. Never install a
-		// non-reducing replacement and never let it pollute the next trial.
-		delete(v.Replacements, m.ID)
+	}
+	if writePending {
+		return plan, true, nil
 	}
 	return plan, false, nil
+}
+
+// prunedToolMessage replaces an old tool result with a deterministic,
+// recoverable stub. Cairn tools carry their payload in JSON (stdout / content)
+// rather than Text, so previewing only m.Text (as the legacy size-based
+// microcompaction does) would leave the model no clue what the call returned.
+func prunedToolMessage(s ContextSnapshot, m Message, a Artifact, preview int, state OperationState) Message {
+	x := clone(m)
+	exitCode, body := toolResultPreview(m, preview)
+	callName, callArgs := "", ""
+	for i := len(s.Messages) - 1; i >= 0; i-- {
+		found := false
+		for _, tc := range s.Messages[i].ToolCalls {
+			if tc.ID == m.ToolCallID {
+				callName = tc.Name
+				callArgs = clipLookupBytes(string(tc.Arguments), 240)
+				found = true
+				break
+			}
+		}
+		if found {
+			break
+		}
+	}
+	if state == "" {
+		state = "recorded_result_status_not_inferred"
+	}
+	header := fmt.Sprintf("[pruned historical tool result; tool=%s; args=%s; operation=%s; operation_state=%s", callName, callArgs, m.OperationID, state)
+	if exitCode != nil {
+		header += fmt.Sprintf("; exit_code=%d", *exitCode)
+	}
+	header += fmt.Sprintf("; artifact=%s; bytes=%d; sha256=%s; retrieve only through authorized read_artifact]", a.ID, a.Size, a.SHA256)
+	x.Text = header
+	if body != "" {
+		x.Text += "\n" + body
+	}
+	x.JSON = nil
+	x.Artifacts = append(x.Artifacts, a)
+	x.Origin = "microcompact_projection"
+	return x
+}
+
+func toolResultPreview(m Message, preview int) (*int, string) {
+	text := m.Text
+	var exitCode *int
+	if len(m.JSON) > 0 {
+		var payload struct {
+			ExitCode *int   `json:"exit_code"`
+			Stdout   string `json:"stdout"`
+			Stderr   string `json:"stderr"`
+			Content  string `json:"content"`
+		}
+		if json.Unmarshal(m.JSON, &payload) == nil {
+			exitCode = payload.ExitCode
+			if text == "" {
+				switch {
+				case payload.Content != "":
+					text = payload.Content
+				case payload.Stdout != "" && payload.Stderr != "":
+					text = payload.Stdout + "\n[stderr]\n" + payload.Stderr
+				case payload.Stdout != "":
+					text = payload.Stdout
+				case payload.Stderr != "":
+					text = "[stderr]\n" + payload.Stderr
+				}
+			}
+		}
+	}
+	if text == "" && len(m.JSON) > 0 {
+		text = string(m.JSON)
+	}
+	return exitCode, clipLookupBytes(text, preview)
+}
+
+func clipLookupBytes(s string, limit int) string {
+	if limit <= 0 || len(s) <= limit {
+		return s
+	}
+	s = s[:limit]
+	for !utf8.ValidString(s) && len(s) > 0 {
+		s = s[:len(s)-1]
+	}
+	return s
 }
 
 func estimateContextView(s ContextSnapshot, v ContextView) ([]Message, int64, error) {
@@ -140,13 +264,17 @@ func planContextSemantic(s ContextSnapshot, p ContextPolicy, groups []contextGro
 	if compressor == nil {
 		compressor = DefaultCompressor{}
 	}
-	capacity, err := contextCapacity(s.CompressorCapabilities, p.MaxSummaryTokens, p.HeadroomTokens)
-	if err != nil {
-		plan.Action, plan.Reason = "blocked", err.Error()
-		return plan, nil
-	}
+	// A batch is sized and admitted against the output room the launch uses
+	// for the very same request (compactionOutputRoom). Sized against a
+	// smaller room it was rejected at launch ("structured compaction request
+	// exceeds compressor capacity") with nothing left to retry: every later
+	// plan selected the same batch.
 	fits := func(in CompactionInput) (bool, error) {
 		req, err := safeBuildCompaction(compressor, in)
+		if err != nil {
+			return false, err
+		}
+		capacity, err := contextCapacity(s.CompressorCapabilities, compactionOutputRoom(req, in, s.CompressorCapabilities), p.HeadroomTokens)
 		if err != nil {
 			return false, err
 		}
@@ -217,6 +345,23 @@ func planContextSemantic(s ContextSnapshot, p ContextPolicy, groups []contextGro
 	}
 	plan.Action, plan.Compaction = "compact", &input
 	return plan, nil
+}
+
+// compactionOutputRoom is the output room a compaction request built as
+// `built` from `in` is admitted with: the policy's summary bound, unless the
+// host compressor asked for more, and never more than the compressor model
+// declares. Planning and launching size and admit against this same room,
+// each with the request it built itself (a host compressor may refuse to
+// build an empty input, so the room is read off a real request).
+func compactionOutputRoom(built ModelRequest, in CompactionInput, caps ModelCapabilities) int {
+	room := in.MaxOutputTokens
+	if built.MaxOutputTokens > room {
+		room = built.MaxOutputTokens
+	}
+	if caps.MaxOutputTokens > 0 && room > caps.MaxOutputTokens {
+		room = caps.MaxOutputTokens
+	}
+	return room
 }
 
 func compactionRequiredFacts(in CompactionInput) []SummaryFact {

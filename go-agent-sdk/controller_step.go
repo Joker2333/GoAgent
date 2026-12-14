@@ -130,6 +130,12 @@ func (c *controller) ioContext(timeout time.Duration) (context.Context, context.
 	if timeout <= 0 {
 		timeout = time.Nanosecond
 	}
+	// I/O deadlines are deliberately independent of the caller's context:
+	// the SDK registers that context as the caller's INTENT (its cancellation
+	// stops scheduling via executionCancelled), while an in-flight step is
+	// bounded by its own budget deadline and aborted by the scheduler's
+	// stale-I/O watchdog. Deriving from the caller context here coupled the
+	// two and changed stop semantics (M5 regression). Keep Background.
 	ctx, cancel := context.WithTimeout(context.Background(), timeout)
 	return ctx, cancel, nil
 }

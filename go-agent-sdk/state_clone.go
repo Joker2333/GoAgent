@@ -37,6 +37,7 @@ func cloneState(s State) State {
 	out.Grants = stateCloneMap(s.Grants, cloneCapabilityGrant)
 	out.Waits = stateCloneMap(s.Waits, func(v WaitRecord) WaitRecord {
 		v.Targets = stateCloneSlice(v.Targets, nil)
+		v.Requires = stateCloneSlice(v.Requires, nil)
 		return v
 	})
 	out.Inboxes = stateCloneMap(s.Inboxes, func(v []AgentMessage) []AgentMessage {
@@ -62,6 +63,12 @@ func cloneState(s State) State {
 	out.Reservations = stateCloneMap(s.Reservations, func(v TokenReservation) TokenReservation {
 		v.Accounts = stateCloneSlice(v.Accounts, nil)
 		return v
+	})
+	out.Capabilities = stateCloneMap(s.Capabilities, func(v []CapabilityRecord) []CapabilityRecord {
+		return stateCloneSlice(v, nil)
+	})
+	out.TreeContexts = stateCloneMap(s.TreeContexts, func(v map[string]string) map[string]string {
+		return stateCloneMap(v, nil)
 	})
 	return out
 }
@@ -134,6 +141,7 @@ func cloneResult(v Result) Result {
 	v.JSON = stateCloneSlice(v.JSON, nil)
 	v.Artifacts = stateCloneSlice(v.Artifacts, nil)
 	v.Error = stateClonePointer(v.Error, nil)
+	v.Produces = stateCloneSlice(v.Produces, nil)
 	return v
 }
 

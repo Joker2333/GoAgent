@@ -2,6 +2,7 @@ package agent
 
 import (
 	"encoding/json"
+	"errors"
 	"fmt"
 	"strings"
 )
@@ -27,7 +28,18 @@ type DecisionAdmissionPolicy struct {
 	RequireResultBounds bool `json:"require_result_bounds,omitempty"`
 	CheckNextRequest    bool `json:"check_next_request,omitempty"`
 	MaxReplans          int  `json:"max_replans,omitempty"`
+	// StrictTools keeps a call to a tool the role was not given fatal — the
+	// denial it gets without admission — while a call that merely violates a
+	// permitted tool's schema is still fed back. For a role whose permitted
+	// tools are the contract (an independent reviewer) a forbidden call must
+	// fail it; a slip in the arguments of an allowed tool must not.
+	StrictTools bool `json:"strict_tools,omitempty"`
 }
+
+// errForbiddenTool marks a decision that called a tool outside the tools the
+// role was given while StrictTools is set. The caller fails the run with the
+// denial such a call gets without admission.
+var errForbiddenTool = errors.New("tool is not allowed by the frozen agent definition")
 
 func (p DecisionAdmissionPolicy) enabled() bool {
 	return p.MaxCalls > 0 || p.MaxBatchResultBytes > 0 || p.RequireResultBounds || p.CheckNextRequest
@@ -64,6 +76,17 @@ func (c *controller) decisionAdmission(req ModelRequest, response ModelResponse,
 	if !p.enabled() {
 		return Diagnostic{}, nil
 	}
+	// With admission opted in, a call that violates its tool schema is a model
+	// mistake to be fed back and re-planned (bounded by MaxReplans), never a
+	// kernel fault that ends the run at prepare time. Runs without the policy
+	// keep the upstream prepare-time schema fault semantics.
+	for _, call := range calls {
+		if err := c.engine.gateway.validateArguments(c.run.Definition, call); err != nil {
+			return Diagnostic{RequestID: req.ID, Calls: len(calls), Code: "decision_arguments_invalid",
+				Message:         fmt.Sprintf("whole batch rejected: %s arguments violate the tool schema: %v; no calls executed; resend arguments that match the tool's JSON schema", call.Name, err),
+				SuggestedAction: "Correct the arguments to the tool's JSON schema; omit unknown fields."}, nil
+		}
+	}
 	d := Diagnostic{RequestID: req.ID, Calls: len(calls), Estimator: DescribeTokenEstimator(c.engine.cfg.TokenEstimator, req.Model), SuggestedAction: "Use fewer calls and bounded smaller pages; host may explicitly change limits."}
 	if p.MaxCalls > 0 && len(calls) > p.MaxCalls {
 		d.Code = "decision_call_limit"
@@ -81,6 +104,11 @@ func (c *controller) decisionAdmission(req ModelRequest, response ModelResponse,
 		}
 		entry, ok := c.engine.gateway.tools[ref]
 		if !ok {
+			if p.StrictTools {
+				// errForbiddenTool fails the run at the caller; it is never a
+				// diagnostic to re-plan on.
+				return Diagnostic{}, fmt.Errorf("%w: %s", errForbiddenTool, call.Name)
+			}
 			d.Code = "decision_tool_unavailable"
 			d.Message = "whole batch rejected: unavailable tool"
 			return d, nil

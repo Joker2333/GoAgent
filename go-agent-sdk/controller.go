@@ -3,6 +3,7 @@ package agent
 import (
 	"context"
 	"fmt"
+	"sync"
 	"time"
 )
 
@@ -33,13 +34,25 @@ type controller struct {
 	results     chan ioResult
 	done        chan struct{}
 	err         error
+	ioMu        sync.Mutex // guards the I/O-slot fields; the scheduler watchdog reads them
 	inflight    bool
 	ioCancel    context.CancelFunc
-	stop        string
-	lastActive  time.Time
-	ioSequence  uint64
-	activeIO    ioIdentity
+	ioStarted   time.Time
+	// ioLimit is the configured deadline the in-flight step was launched
+	// with, captured under ioMu at launch so the scheduler watchdog never
+	// reads c.run (owned by the controller goroutine, rewritten by commit
+	// outside e.mu).
+	ioLimit    time.Duration
+	stop       string
+	lastActive time.Time
+	ioSequence uint64
+	activeIO   ioIdentity
 }
+
+// staleIOGrace bounds how far past its own deadline an I/O step may run before
+// the scheduler watchdog aborts it. Provider-side hangs (a gateway holding the
+// connection open) can outlive request timeouts without this.
+const staleIOGrace = 90 * time.Second
 
 // ExecutionEpoch identifies the actor lease; sequence identifies one frozen
 // I/O step within it. A late or duplicated outcome cannot settle a newer step.
@@ -64,6 +77,35 @@ func (c *controller) notifyControl() {
 	default:
 	}
 }
+
+// applyRecordedStop hands an admission that was refused only because a stop is
+// on record over to that stop. The stop, not a budget, owns the outcome: a
+// pause landing between a step's planning and its admission used to end as
+// "budget_exhausted", which a later start renews instead of resuming.
+func (c *controller) applyRecordedStop(kind string) error {
+	if kind == "" {
+		return nil
+	}
+	return c.acceptControl(kind)
+}
+
+// stopAfterContext applies the stop that a cancelled root context means. The
+// context is the caller's intent to stop the run; a host that recorded a
+// pause just before (a dispatcher stop parks its work and cancels the task
+// context right after) asked for a pause, and must get one — the race between
+// the two was decided by select order and turned parked trees into cancelled
+// ones.
+func (c *controller) stopAfterContext() error {
+	st, err := c.state()
+	if err != nil {
+		return err
+	}
+	if st.StopIntents[c.run.ID] == "pause" {
+		return c.handleControl("pause")
+	}
+	return c.acceptControl("cancel")
+}
+
 func (c *controller) handleControl(kind string) error {
 	if c.stop == "cancel" || c.stop == kind {
 		return nil
@@ -153,7 +195,7 @@ func (c *controller) loop() {
 				}
 			case <-ctxDone:
 				ctxDone = nil
-				if err := c.acceptControl("cancel"); err != nil {
+				if err := c.stopAfterContext(); err != nil {
 					c.err = err
 					return
 				}
@@ -209,7 +251,7 @@ func (c *controller) loop() {
 			}
 		case <-ctxDone:
 			ctxDone = nil
-			if err := c.acceptControl("cancel"); err != nil {
+			if err := c.stopAfterContext(); err != nil {
 				c.err = err
 				return
 			}
@@ -218,10 +260,15 @@ func (c *controller) loop() {
 				c.err = ErrConflict
 				return
 			}
+			c.ioMu.Lock()
 			c.inflight = false
-			if c.ioCancel != nil {
-				c.ioCancel()
-				c.ioCancel = nil
+			c.ioStarted = time.Time{}
+			c.ioLimit = 0
+			cancel := c.ioCancel
+			c.ioCancel = nil
+			c.ioMu.Unlock()
+			if cancel != nil {
+				cancel()
 			}
 			if err := c.observe(out); err != nil {
 				c.err = err
@@ -242,11 +289,15 @@ func (c *controller) spawn(kind string, timeout time.Duration, fn func(context.C
 	if err != nil {
 		return err
 	}
+	c.ioMu.Lock()
 	c.ioSequence++
 	owner := ioIdentity{sequence: c.ioSequence, epoch: c.epoch, segment: c.segment, kind: kind}
 	c.activeIO = owner
 	c.ioCancel = cancel
+	c.ioStarted = c.engine.cfg.Clock.Now()
+	c.ioLimit = timeout
 	c.inflight = true
+	c.ioMu.Unlock()
 	go func() {
 		out := ioResult{kind: kind}
 		func() {
@@ -295,4 +346,49 @@ func (c *controller) observe(out ioResult) error {
 	default:
 		return fmt.Errorf("unexpected I/O completion: %s", out.kind)
 	}
+}
+
+// staleIO reports whether the active I/O step outlived its own deadline plus
+// grace. The scheduler watchdog uses it to abort provider-side hangs that no
+// client-side timeout reached (a wedged colony once held an in-flight request
+// past every configured deadline).
+//
+// It runs on the scheduler goroutine and must not touch c.run: that field is
+// owned by the controller goroutine and rewritten by commit outside e.mu, so
+// reading it here raced (detected under -race in TestTreeContext…Pause). The
+// deadline is the one the step was launched with, captured under ioMu in
+// spawn; it is the configured budget timeout of that step kind (clamping to
+// the remaining budget happens only in ioContext, and a shorter live deadline
+// fires before the watchdog ever needs to).
+func (c *controller) staleIO(now time.Time) bool {
+	c.ioMu.Lock()
+	defer c.ioMu.Unlock()
+	if !c.inflight || c.ioStarted.IsZero() {
+		return false
+	}
+	if c.ioLimit <= 0 {
+		return false
+	}
+	return now.Sub(c.ioStarted) > c.ioLimit+staleIOGrace
+}
+
+func (c *controller) abortStaleIO() {
+	c.ioMu.Lock()
+	cancel := c.ioCancel
+	c.ioMu.Unlock()
+	if cancel != nil {
+		cancel()
+	}
+}
+
+func (e *Engine) anyIOActive() bool {
+	for _, c := range e.controllers {
+		c.ioMu.Lock()
+		active := c.inflight
+		c.ioMu.Unlock()
+		if active {
+			return true
+		}
+	}
+	return false
 }

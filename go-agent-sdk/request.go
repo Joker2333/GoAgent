@@ -7,6 +7,11 @@ import (
 )
 
 func (c *controller) buildRequest(purpose string, evidence *EvidenceBundle) error {
+	if purpose == "main" {
+		if err := c.deliverCapabilityNotices(); err != nil {
+			return err
+		}
+	}
 	r := ModelRequest{Snapshot: c.stepSnapshot(), RunID: c.run.ID, SegmentID: c.segment, Model: c.run.Definition.Model, Purpose: purpose, MaxOutputTokens: 512}
 	if caps := c.engine.cfg.ModelCapabilities[r.Model]; caps.MaxOutputTokens > 0 {
 		r.MaxOutputTokens = caps.MaxOutputTokens
@@ -19,12 +24,23 @@ func (c *controller) buildRequest(purpose string, evidence *EvidenceBundle) erro
 			return err
 		}
 		r.Tools = tools
-		status, _ := json.Marshal(DecisionContext{Goal: c.run.Goal, Checklist: clone(c.run.Checklist), ChecklistVersion: c.run.ChecklistVersion})
+		// The initial host input is already the first user message. Repeating
+		// a long brief in instructions doubled every request's fixed context
+		// cost (a 26 KB brief was sent twice per turn). Omit the goal from
+		// instructions only when it is long and already in the message history;
+		// short goals keep the existing instruction text, and a projected
+		// summary never replaces the goal without keeping it here.
+		goal := c.run.Goal
+		if len(goal) > maxGoalInInstructions && c.run.ContextViewID == "" && goalInHistory(&c.run) {
+			goal = ""
+		}
+		status, _ := json.Marshal(DecisionContext{Goal: goal, Checklist: clone(c.run.Checklist), ChecklistVersion: c.run.ChecklistVersion})
 		r.Instructions += "\nCurrent immutable goal and checklist: " + string(status)
 		st, err := c.state()
 		if err != nil {
 			return err
 		}
+		overlayTreeContext(&r, treeContextMessages(st, c.run))
 		runtimeState := struct {
 			Children       []ChildResult `json:"children,omitempty"`
 			Unknown        []OperationID `json:"unknown_operations,omitempty"`
@@ -45,9 +61,11 @@ func (c *controller) buildRequest(purpose string, evidence *EvidenceBundle) erro
 		if p := c.run.Definition.DecisionAdmission; p.enabled() {
 			limits, _ := json.Marshal(p)
 			r.Instructions += "\nHost decision admission limits (whole batch rejected before execution if exceeded): " + string(limits)
-			if c.run.AdmissionFeedback != "" {
-				r.Instructions += "\nPrevious candidate was NOT executed and NOT added as tool calls. Replan with smaller bounded reads: " + c.run.AdmissionFeedback
-			}
+		}
+		// Rejection feedback is surfaced whenever a batch was rejected (schema
+		// slips are rejected even without an opt-in admission policy).
+		if c.run.AdmissionFeedback != "" {
+			r.Instructions += "\nPrevious candidate was NOT executed and NOT added as tool calls. Replan: " + c.run.AdmissionFeedback
 		}
 		if handled, err := c.prepareMainContext(&r); handled || err != nil {
 			return err
@@ -68,6 +86,23 @@ func (c *controller) buildRequest(purpose string, evidence *EvidenceBundle) erro
 	}
 	return c.launchModelRequest(r)
 }
+
+// maxGoalInInstructions is the brief length above which the SDK stops
+// repeating the goal in instructions when it is already in the message history.
+const maxGoalInInstructions = 4096
+
+// goalInHistory reports whether the immutable goal is already visible to the
+// model as a message. Callers that seed a session by hand still get the goal in
+// instructions; a session started through Session.Start has it in messages.
+func goalInHistory(run *Run) bool {
+	for _, m := range run.Messages {
+		if m.Role == "user" && m.Text == run.Goal {
+			return true
+		}
+	}
+	return false
+}
+
 func (c *controller) launchModelRequest(r ModelRequest) error {
 	if r.ID == "" {
 		r.ID = RequestID(c.engine.cfg.IDs.NewID())
@@ -132,8 +167,10 @@ func (c *controller) launchModelRequest(r ModelRequest) error {
 		}
 	}
 	var admissionErr error
+	recordedStop := ""
 	err = c.commit("model_requested", "", r.ID, func(st *State, run *Run) error {
 		if admissionErr = budgetAdmitRequest(st, *run, r, estimate, c.engine.cfg.Clock.Now()); admissionErr != nil {
+			recordedStop = st.StopIntents[run.ID]
 			return admissionErr
 		}
 		run.Counters.ModelRequests++
@@ -143,6 +180,9 @@ func (c *controller) launchModelRequest(r ModelRequest) error {
 	})
 	if err != nil {
 		if admissionErr != nil {
+			if recordedStop != "" {
+				return c.applyRecordedStop(recordedStop)
+			}
 			return c.suspend(ReasonBudget, admissionErr.Error(), "")
 		}
 		return err

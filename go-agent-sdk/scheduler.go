@@ -42,20 +42,31 @@ func (e *Engine) syncExecutionWatchesLocked(runs map[RunID]Run) {
 			delete(e.executionWatches, id)
 		}
 	}
-	for id, ctx := range e.rootContexts {
-		r, exists := runs[id]
-		if !exists || r.State.Terminal() || ctx == nil || ctx.Done() == nil || ctx.Err() != nil {
-			continue
+	{
+		e.rootCtxMu.RLock()
+		snapshot := make(map[RunID]context.Context, len(e.rootContexts))
+		for id, ctx := range e.rootContexts {
+			snapshot[id] = ctx
 		}
-		if _, exists := e.executionWatches[id]; !exists {
-			e.executionWatches[id] = executionWatch{ctx: ctx, epoch: r.ExecutionEpoch, segment: r.SegmentID, stop: context.AfterFunc(ctx, e.notifyScheduler)}
+		e.rootCtxMu.RUnlock()
+		for id, ctx := range snapshot {
+			r, exists := runs[id]
+			if !exists || r.State.Terminal() || ctx == nil || ctx.Done() == nil || ctx.Err() != nil {
+				continue
+			}
+			if _, exists := e.executionWatches[id]; !exists {
+				e.executionWatches[id] = executionWatch{ctx: ctx, epoch: r.ExecutionEpoch, segment: r.SegmentID, stop: context.AfterFunc(ctx, e.notifyScheduler)}
+			}
 		}
 	}
 }
 
 func (e *Engine) executionCancelled(r Run) bool {
 	for _, id := range []RunID{r.ID, rootID(r)} {
-		if ctx := e.rootContexts[id]; ctx != nil && ctx.Err() != nil {
+		e.rootCtxMu.RLock()
+		ctx := e.rootContexts[id]
+		e.rootCtxMu.RUnlock()
+		if ctx != nil && ctx.Err() != nil {
 			return true
 		}
 	}
@@ -300,7 +311,20 @@ func (e *Engine) schedule() error {
 		return err
 	}
 	e.syncExecutionWatchesLocked(snapshot.Runs)
+	// Stale-I/O watchdog: a provider-side hang can outlive the step's own
+	// deadline without ever tripping it. Abort steps past deadline+grace; the
+	// controller then records the failure through the normal ledger path.
+	for _, c := range e.controllers {
+		if c.staleIO(now) {
+			c.abortStaleIO()
+		}
+	}
 	e.schedulerNext = e.nextSchedulerTime(snapshot, now)
+	if e.anyIOActive() && (e.schedulerNext.IsZero() || e.schedulerNext.Sub(now) > 30*time.Second) {
+		// Keep waking while any I/O is in flight so the watchdog can fire even
+		// when nothing else would schedule a tick.
+		e.schedulerNext = now.Add(30 * time.Second)
+	}
 	if !e.schedulerNeedsUpdate(snapshot, now) && !e.orphanedActorPresent(snapshot) {
 		return nil
 	}
@@ -313,7 +337,10 @@ func (e *Engine) schedule() error {
 			if e.executionCancelled(r) && !r.State.Terminal() {
 				stopChanged := false
 				for target, node := range st.Runs {
-					if descendant(*st, target, id) && !node.State.Terminal() && st.StopIntents[target] != "cancel" {
+					// A recorded pause is left alone: the host asked to park this
+					// subtree and then dropped its context (a dispatcher stop); an
+					// explicit cancel still overrides a pause elsewhere.
+					if descendant(*st, target, id) && !node.State.Terminal() && st.StopIntents[target] == "" {
 						st.StopIntents[target] = "cancel"
 						stopChanged = true
 					}
@@ -330,13 +357,17 @@ func (e *Engine) schedule() error {
 		for id := range st.Runs {
 			ids = append(ids, id)
 		}
-		sort.Slice(ids, func(i, j int) bool {
-			a, b := st.Runs[ids[i]], st.Runs[ids[j]]
-			if a.Depth != b.Depth {
-				return a.Depth > b.Depth
-			}
-			return ids[i] < ids[j]
-		})
+		if e.cfg.LCASchedule {
+			sortLCASchedule(*st, ids)
+		} else {
+			sort.Slice(ids, func(i, j int) bool {
+				a, b := st.Runs[ids[i]], st.Runs[ids[j]]
+				if a.Depth != b.Depth {
+					return a.Depth > b.Depth
+				}
+				return ids[i] < ids[j]
+			})
+		}
 		for _, id := range ids {
 			r := st.Runs[id]
 			if r.State.Terminal() {
@@ -439,10 +470,12 @@ func (e *Engine) schedule() error {
 				return err
 			}
 		}
+		e.rootCtxMu.RLock()
 		ctx := e.rootContexts[r.ID]
 		if ctx == nil {
 			ctx = e.rootContexts[rootID(r)]
 		}
+		e.rootCtxMu.RUnlock()
 		if ctx == nil {
 			ctx = context.Background()
 		}

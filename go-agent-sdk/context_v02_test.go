@@ -1089,3 +1089,69 @@ func TestContextV02RealUserTurnsDisableAutonomousFallback(t *testing.T) {
 		t.Fatalf("ordinary user boundary changed: %+v %v", plan, err)
 	}
 }
+
+// Host-driven workers (Cairn explore/colony) get ONE user message (the brief)
+// and then run an unbounded tool chain. With whole-user-turn protection the
+// open turn is the whole history: compaction can never fire and the run dies
+// on protected_context_capacity with budget to spare (proj_007: 111k/110k
+// tokens, 11 settled exchanges, 0 compactions). CompactWithinUserTurn opts
+// such workers into retaining the KeepRecentTurns most recent settled
+// exchanges inside the open turn.
+func TestContextV02CompactWithinUserTurnRecoversStarvedHostDrivenRun(t *testing.T) {
+	mk := func() ContextSnapshot {
+		s := contextAutonomousSnapshot()
+		// The real Cairn shape: a single host_input brief instead of a
+		// delegation brief. No further user message ever arrives.
+		s.Messages[0].Origin = "host_input"
+		s.Messages[0].Pinned = false
+		s.SourceDigest = digest(s.Messages)
+		return s
+	}
+	// Default policy: the whole (only) user turn is protected — the deadlock.
+	s := mk()
+	before := digest(s.Messages)
+	p := contextTestPolicy()
+	plan, err := (DefaultContextManager{}).Plan(s, p)
+	if err != nil || plan.Action != "blocked" || plan.Compaction != nil {
+		t.Fatalf("default must keep whole-user-turn protection: %+v %v", plan, err)
+	}
+
+	// Opt-in: the 2 most recent settled exchanges are retained, earlier ones
+	// become the summary source — the same split the autonomous path yields.
+	p.CompactWithinUserTurn = true
+	p.KeepRecentTurns = 2
+	plan, err = (DefaultContextManager{}).Plan(s, p)
+	if err != nil || plan.Action != "compact" || plan.Compaction == nil {
+		t.Fatalf("opt-in must unblock the starved run: %+v %v", plan, err)
+	}
+	if want := contextExchangeIDs(1, 2); digest(plan.Compaction.SourceMessageIDs) != digest(want) {
+		t.Fatalf("retention inside the open turn: got=%v want=%v", plan.Compaction.SourceMessageIDs, want)
+	}
+	if digest(s.Messages) != before {
+		t.Fatal("planning mutated canonical history")
+	}
+	for _, id := range plan.Compaction.SourceMessageIDs {
+		if id == "brief" {
+			t.Fatal("host brief selected for summarization: the worker would lose its instructions")
+		}
+	}
+
+	// Unsafe groups stay protected under the opt-in too.
+	s2 := mk()
+	s2.UnsafeMessageIDs = []MessageID{"t2-2"}
+	p2 := contextTestPolicy()
+	p2.CompactWithinUserTurn = true
+	p2.KeepRecentTurns = 3
+	plan, err = (DefaultContextManager{}).Plan(s2, p2)
+	if err != nil || plan.Action != "blocked" {
+		t.Fatalf("unsafe group inside the retention window must still block: %+v %v", plan, err)
+	}
+
+	// Missing operation states never count as settled.
+	s3 := mk()
+	s3.OperationStates = nil
+	plan, err = (DefaultContextManager{}).Plan(s3, p)
+	if err != nil || plan.Action != "blocked" {
+		t.Fatalf("missing operation states must still block under the opt-in: %+v %v", plan, err)
+	}
+}

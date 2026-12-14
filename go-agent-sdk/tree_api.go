@@ -3,6 +3,7 @@ package agent
 import (
 	"context"
 	"encoding/json"
+	"fmt"
 	"sort"
 	"time"
 )
@@ -347,4 +348,125 @@ func (e *Engine) ResumeTree(ctx context.Context, id RunID, scope Scope, expected
 	e.rootContexts[root.ID] = ctx
 	e.notifyScheduler()
 	return e.handleLocked(root.ID, root.SegmentID), nil
+}
+
+// ExtendBudget authorizes additional budget for a tree and revives it in the
+// same operation. It is the host-side half of budget renewal: the budget is an
+// authority boundary, so renewal is always an explicit host decision (Cairn
+// gates it behind a per-intent cap), never something the engine does on its
+// own. The whole tree's accounts move together — each account meters its
+// subtree — and usage counters are kept, so a renewed tree cannot re-spend
+// what it already burned.
+//
+// The addressed run (root or descendant) must itself be suspended on
+// ReasonBudget: an exhausted child under a root that is still running or
+// waiting on it is renewed the same way, otherwise the tree would wait on a
+// cell that can never schedule again. Other suspension reasons keep their
+// existing semantics. expectedVersion must match the current tree version,
+// same as ResumeTree.
+func (e *Engine) ExtendBudget(ctx context.Context, id RunID, scope Scope, extra Budget, expectedVersion uint64) (*RunHandle, error) {
+	if err := budgetDeltaValid(extra); err != nil {
+		return nil, err
+	}
+	e.mu.Lock()
+	defer e.mu.Unlock()
+	if e.closing {
+		return nil, ErrClosed
+	}
+	var root Run
+	err := e.cfg.Store.Update(ctx, func(st *State) error {
+		node, ok := st.Runs[id]
+		if !ok || node.Scope != scope {
+			return ErrNotFound
+		}
+		root = st.Runs[rootID(node)]
+		tree := st.Trees[root.ID]
+		if expectedVersion != tree.Version {
+			return ErrConflict
+		}
+		if node.State != Suspended || node.Reason != ReasonBudget {
+			return fmt.Errorf("extend budget: %s is %s/%s, only a %s/%s suspension is revivable", id, node.State, node.Reason, Suspended, ReasonBudget)
+		}
+		for rid, r := range st.Runs {
+			if rootID(r) != root.ID {
+				continue
+			}
+			a, ok := st.BudgetAccounts[rid]
+			if !ok {
+				return fmt.Errorf("extend budget: account missing for %s", rid)
+			}
+			a.Limit = addBudget(a.Limit, extra)
+			st.BudgetAccounts[rid] = a
+			// Every persisted run budget moves with its account limit: the
+			// controller's own pre-admission check reads run.Budget, so a
+			// renewed child whose budget stayed behind would revive and
+			// re-suspend on the same request without one attempt. The host
+			// metadata carries the root's value for reopen consistency.
+			r.Budget = addBudget(r.Budget, extra)
+			if r.State == Suspended && (r.Reason == ReasonRecovery || r.Reason == ReasonBudget) {
+				r.SegmentID = SegmentID(e.cfg.IDs.NewID())
+				r.ExecutionEpoch++
+				r.Checkpoint++
+				r.Pending = nil
+				r.Reason = ""
+				if _, waiting := st.Waits[rid]; waiting {
+					r.State = Waiting
+				} else {
+					r.State = Created
+				}
+				st.WakeIntents[rid] = WakeIntent{RunID: rid, Epoch: r.ExecutionEpoch}
+			}
+			st.Runs[rid] = r
+		}
+		tree.RecoveryHold = false
+		tree.Version++
+		st.Trees[root.ID] = tree
+		root = st.Runs[root.ID]
+		return checkStateBytes(*st, e.cfg.Limits)
+	})
+	if err != nil {
+		return nil, err
+	}
+	e.rootContexts[root.ID] = ctx
+	e.notifyScheduler()
+	return e.handleLocked(root.ID, root.SegmentID), nil
+}
+
+// budgetDeltaValid rejects non-additive deltas. Absolute deadlines are not
+// extendable; extend ActiveDuration instead.
+func budgetDeltaValid(b Budget) error {
+	if b.ModelRequests < 0 || b.ToolOperations < 0 || b.Tokens < 0 || b.ActiveDuration < 0 || b.RequestTimeout < 0 || b.ToolTimeout < 0 {
+		return fmt.Errorf("extend budget: negative fields are not allowed")
+	}
+	if !b.Deadline.IsZero() {
+		return fmt.Errorf("extend budget: absolute Deadline is not extendable; extend ActiveDuration")
+	}
+	if b.ModelRequests == 0 && b.ToolOperations == 0 && b.Tokens == 0 && b.ActiveDuration == 0 {
+		return fmt.Errorf("extend budget: at least one field must be positive")
+	}
+	return nil
+}
+
+func addBudget(a, b Budget) Budget {
+	a.ModelRequests += b.ModelRequests
+	a.ToolOperations += b.ToolOperations
+	a.Tokens += b.Tokens
+	a.ActiveDuration += b.ActiveDuration
+	return a
+}
+
+// StopRequested reports whether a whole-tree stop (RequestCancel) is recorded
+// for the run's tree. Hosts use it to refuse resuming a cancelled tree instead
+// of re-attaching to a zombie that can never schedule again.
+func (e *Engine) StopRequested(ctx context.Context, id RunID, scope Scope) (string, bool, error) {
+	st, err := e.cfg.Store.Load(ctx)
+	if err != nil {
+		return "", false, err
+	}
+	node, ok := st.Runs[id]
+	if !ok || node.Scope != scope {
+		return "", false, ErrNotFound
+	}
+	reason, stopped := st.StopIntents[rootID(node)]
+	return reason, stopped, nil
 }

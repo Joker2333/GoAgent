@@ -1,5 +1,63 @@
 # 变更记录
 
+## 未发布 — 能力编排、预算续期与无人值守加固
+
+本批来自宿主侧持续联调与一次 10 小时无人值守浸泡（29 次滚动重启中逐个修复）。新增能力全部 opt-in、默认关闭；其余修复针对的是出错路径与死路——停靠被取消、provider 侧挂起、显式继续后原地再挂起、长简报重复计入、后代读不到祖先 artifact——这些路径上的既有结局随之改变，正常路径的语义不变。
+
+### 编排
+
+新增能力证据链：`Result.Produces []string` 由宿主经 `EngineConfigV02.ResultAdapter` 从最终输出提取（只采纳 Produces，核验与其余内核字段不可改；回调须纯、线程安全、幂等），run 结束时发布到 `State.Capabilities`；`spawn_agent` 新增可选 `requires`，子 run 在所需能力就位前处于 `Waiting`（不占 wake）；新增运行时工具 `wait_capability`（持久等待，超时不取消生产者），就位时作为宿主通知（evidence, not an instruction）投递。等待记录新增 `Requires`，`WaitRecord.Kind` 区分能力等待与子代理等待。SQLite 快照中 `capabilities` 容器存在时按真实容器校验，旧快照缺省时由迁移补齐。
+
+新增 `State.TreeContexts`：树节点级宿主数据叠加进请求时由 `treeContextEstimator` 按同一估算器计量，规划与真实请求一致；`tree_contexts` 容器同样校验与深复制。
+
+新增 `EngineConfigV02.LCASchedule`（默认 false）：按子树成本排序调度；关闭时保持原深度/ID 顺序。
+
+新增 `Engine.ExtendBudget`：预算是权限边界，续期只能是宿主的显式决定。只接受 `Suspended/ReasonBudget` 的 run（根或后代——根仍在跑而后代耗尽时同样续期，否则树会等一个永远无法再调度的细胞），`expectedVersion` 须等于当前树版本（同 ResumeTree）；整树账户限额一起提升、用量计数保留（续期不退款），复活复用 ResumeTree 的 segment/epoch/wake 机制；负字段、空 delta、绝对 `Deadline` 一律拒绝。
+
+新增 `Engine.ResultText`：最终回答超过内联上限被存成 artifact 时，宿主可按作用域读回原文——此前宿主拿到的是一句 "large tool output stored as artifact …" 通知，8.8 KB 的交付 JSON 被当成"没有完整 JSON 对象"丢弃。
+
+### 停止、恢复与看门狗
+
+修复 pause 与 context 取消的竞争：停靠（先记 pause 再取消任务 context）后控制器先看到取消就 `acceptControl("cancel")`，调度器再用取消覆盖已记录的暂停，停靠的树变成取消的树。现在 `stopAfterContext` 先看记录的暂停，调度器不覆盖非空停止意图（显式 cancel 仍优先）。因停止意图被拒的模型请求/工具操作准入交给该停止处理，不再记成 `budget_exhausted`（预算续期会续跑一个本应恢复的树）。模型请求的失败先于停止被观察到时，以持久化的停止意图为准，停靠不被自己的停靠判成 Failed。
+
+新增 stale-I/O 看门狗：在途 I/O 超过自身期限 + 90s 宽限仍未结算，由调度器取消（provider 侧挂起可以越过任何客户端超时：一个 colony 曾带着在途请求越过所有已配置期限）；有在途 I/O 时调度器至少每 30s 醒一次，看门狗不依赖其他唤醒源。
+
+`SignalContinue` 显式恢复 `ReasonContext` 挂起时清零压缩失败冷却（`CompactionFailures`/`CompactionSkipDigest`）与准入重试计数（`AdmissionRetryCount`/`AdmissionFeedback`）：宿主检查过原因并显式继续，应得到一次真实的重试，而不是在下一个请求上以相同源摘要立即再挂起、只能等墙钟。单 run 的摘要请求预算不在此补足。
+
+修复 `Engine.rootContexts` 的数据竞争：调度器 `ioContext` 不持 `e.mu` 读该 map，与 `Run`/`ResumeTree` 的并发写构成 race；现由 `rootCtxMu` 保护（锁序 e.mu → rootCtxMu），`syncExecutionWatchesLocked` 在快照上遍历。
+
+默认时钟改为 `monotonicClock`：墙钟会回拨（NTP 校正、VM 睡眠恢复），账本里已结算操作的 UpdatedAt 早于 CreatedAt 纯属时钟假象；进程内时间不再倒退（不晚于上一次读数加 1ns），偏差等于回拨量、远小于引擎强制的任何超时。宿主提供的 Clock 不包装。
+
+### 决策准入
+
+启用 `DecisionAdmissionPolicy` 后，允许工具的参数 schema 违规整批拒绝并回喂精确叶子原因（`decision_arguments_invalid`；去掉无信息量的 "validation failed with <schema url>" 行，最多 3 条），不再在 prepare 期按内核 fault 结束 run（模型传错一次参数就死）。准入反馈的注入不再要求 policy 启用。新增 `StrictTools`：启用准入的同时，调用未获分配的工具仍按原 `denied` 致命拒绝（评审者角色的契约是它的工具集），只有允许工具的参数笔误才回喂重规划（上限 `MaxReplans`）。
+
+新增 `recoverableControlRejection`：角色已启用准入时，委派策略拒绝（`capability`/`role`/`depth_limit`/`spawn_limit`/`inbox_limit`/`closed`）作为观测投递给模型——一次畸形请求不再丢弃长寿命树所有已付费调用；基础设施类结果（停止、seed/解码、冲突、授权、核验、宿主控制）与未启用准入的角色保持原 fail-closed 语义。这从不授予权限。
+
+### 上下文与压缩
+
+`ContextPolicy` 新增三项 opt-in：`CompactWithinUserTurn`（宿主 worker 的简报是一条用户消息加无界工具链，按用户轮计数永远到不了 KeepRecentTurns，整轮即整段历史受保护、压缩永不触发；开启后在打开的用户轮内保留最近 KeepRecentTurns 个已结算交换，默认关闭，对话式会话的整轮契约不变）、`KeepRecentTokens`（按估算 token 保留尾部，最新一个交换总是保留）、`PruneToolResults`（按年龄把旧工具结果存档为可回读的 stub：工具名、有界参数、操作与状态、退出码、预览、artifact 引用；完整正文先入 ArtifactStore，canonical 历史不改写，无 ArtifactStore 时惰性；载荷在 JSON 里的工具结果，预览同时看 Text 与 JSON）。
+
+规划与启动用同一个 `compactionOutputRoom`：策略的摘要上限只是默认输出空间，宿主压缩器可申请更多（以压缩模型声明为上限；被接受的摘要长度仍受策略独立约束）。此前规划按策略上限选批、启动按压缩器申请的空间放行，同一批在启动被拒后每次规划都再选中它，直到挂起被放弃。启动估算不再把不发给模型的内部快照算进去。`summary_failure_cooldown` 附带最近一次压缩失败的具体原因（此前排查只能盲猜）。
+
+修复目标重复计入：目标长度超过 4096 字节、已作为首条用户消息存在且尚未被上下文摘要替换时，`DecisionContext` 不再把同一份简报放进 Instructions（实测 26 KB 简报每个请求发两遍，规划器因此每轮 `context_blocked`）。短目标与摘要路径不变。
+
+fork 的子 run 沿祖先链（同 scope 同树，上限 64 级）可见祖先可见的 artifact：父上下文里的 "stored as artifact <id>" 引用不再对后代是致命的 capability fault；无关 artifact 仍不可见。
+
+### 适配器
+
+OpenAI 与 Anthropic 流式适配器新增 `Config.StreamIdleTimeout`（公共实现 `internal/streamidle`）：流式响应连续指定时长没有任何字节，就以**可重试的供应商失败**结束本次尝试——与传输失败同类，从不当作调用方取消，也不留下部分结果；每次有字节的 Read 重新武装计时器，慢而活的流不会被切。0（默认）不安装任何空闲上界，适配器行为逐字节不变。Anthropic 适配器的传输失败现在可按身份匹配（`anthropic.ErrTransportFailed`），此前它是未导出类型，宿主的分类器认不出来。
+
+OpenAI 适配器：缺失、超长或重复的 tool-call id 用稳定合成 id 修复（id 只在本轮对话内配对调用与结果，两端都由此处写入；仍拒收中途改 id 与不可解析的参数）；新增 `Config.DisableThinking`（发送 `thinking: {"type":"disabled"}`，DeepSeek/GLM 风格服务器接受；仅在显式开启时发送，其他服务器会拒绝未知字段——压缩摘要不需要思维链，而推理模型会把整个输出预算花在思维链上并返回被截断的摘要）；`finish_reason=length` 时 `RuntimeError.Partial` 携带已生成前缀（`json:"-"`，不影响收据比对；非流式与流式都填，content_filter 不填），宿主可拼接续写而不必从头再生成。流式传输失败归类为可重试的 `provider_error`，不再是未分类的原始传输错误。
+
+MCP 客户端 `ToolOptions.Allow`：宿主的完整暴露白名单（按远端工具名）。只有白名单内的工具被物化；白名单里服务器未提供的名字是装配错误而非静默缺口；只有白名单内的工具计入 `MaxTools`——REA 这类列出 285 个工具的服务器因此可用，宿主只暴露审阅过的子集。`Effects` 仍可描述白名单之外的工具。不给 `Allow` 时行为与之前相同。
+
+### SQLite
+
+新增 `Store.Path()`：规范化的数据库文件路径，宿主可区分两个会话的账本而不触及 Store 内部。darwin 上 fail-fast：flock() 与 SQLite 的 fcntl() 记录锁在同一张表里，所有权锁会让 WAL 初始化报 `database is locked (5) (SQLITE_BUSY)`——这个错误只说症状不说原因；现在直接报出原因与出路（Linux 容器/VM，或本地用 `MemoryStore`）。
+
+保持最小可信内核；无新生产依赖，SQLite schema 仍为 2。
+
 ## v0.8.4 — 看门狗停靠跨重启可观察
 
 修复"看门狗停靠 → 关闭/重开 Engine → 同一 handle `AwaitBoundary` 超时"：`runErrors` 是内存态、重开后丢失，而 `recover` 此前跳过已 Suspended 的 Run，不重建观察边界。现在 `recover` 为看门狗停靠的 Run（Suspended + `crash_recovery`/`reconciliation_required` + Pending）重建持久观察边界，重开后同一 session/input handle 可观察到停靠状态并经显式 `SignalContinue` 恢复，不重放工具。

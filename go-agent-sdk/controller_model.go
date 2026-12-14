@@ -19,6 +19,7 @@ func (c *controller) observeModel(out ioResult) error {
 		return ErrConflict
 	}
 	supervisor := req.Request.Purpose == "supervisor"
+	interrupted := false
 	if err = c.commit("model_settled", "", out.request, func(st *State, r *Run) error {
 		q, exists := st.Requests[out.request]
 		if !exists || !ownsRequest(q, *r, c.segment, c.epoch) {
@@ -51,6 +52,13 @@ func (c *controller) observeModel(out ioResult) error {
 		session.Usage.OutputTokens += q.Response.Usage.OutputTokens
 		session.Usage.Unknown = session.Usage.Unknown || q.Response.Usage.Unknown
 		st.Sessions[r.SessionID] = session
+		// A host stop (pause or cancel) cancels in-flight I/O. When this
+		// request's failure is observed before the controller reads the stop,
+		// the provider would be blamed for it and the run would end Failed
+		// instead of paused or cancelled — a parked tree that is failed by
+		// its own parking. The persisted stop intent is the authority: the
+		// stop owns the outcome and is applied on the next step.
+		interrupted = out.err != nil && st.StopIntents[r.ID] != ""
 		return nil
 	}); err != nil {
 		return err
@@ -58,7 +66,7 @@ func (c *controller) observeModel(out ioResult) error {
 	if req.Request.Purpose == "compact" {
 		return c.observeCompaction(out, req.Request)
 	}
-	if c.stop != "" {
+	if c.stop != "" || interrupted {
 		return nil
 	}
 	if out.err != nil {
@@ -98,6 +106,11 @@ func (c *controller) observeModel(out ioResult) error {
 	}
 	if len(d.Calls) > 0 {
 		diagnostic, err := c.decisionAdmission(req.Request, out.response, d.Calls)
+		if errors.Is(err, errForbiddenTool) {
+			// The tools the role was given are its contract: this is the
+			// denial such a call gets without admission, not a re-plan.
+			return c.fail(ReasonTool, fault("denied", err.Error()))
+		}
 		if err != nil {
 			return c.suspend(ReasonContext, "decision admission unavailable: "+err.Error(), "")
 		}

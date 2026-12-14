@@ -142,6 +142,31 @@ type realClock struct{}
 
 func (realClock) Now() time.Time { return time.Now().UTC() }
 
+// monotonicClock is the engine's default clock. Wall clocks step backwards
+// (NTP corrections, a VM resuming from sleep) while the ledger records
+// CreatedAt/UpdatedAt pairs whose order hosts and tests rely on; a settled
+// operation whose UpdatedAt precedes its CreatedAt is then a pure clock
+// artifact. Inside one engine process time therefore never moves back: a
+// reading that is not after the previous one is bumped by a nanosecond. The
+// skew this can introduce equals the size of a backward step and stays far
+// below any timeout or TTL the engine enforces. A host-supplied Clock is
+// wrapped in nothing and keeps its own semantics.
+type monotonicClock struct {
+	mu   sync.Mutex
+	last time.Time
+}
+
+func (c *monotonicClock) Now() time.Time {
+	c.mu.Lock()
+	defer c.mu.Unlock()
+	now := time.Now().UTC()
+	if !now.After(c.last) {
+		now = c.last.Add(time.Nanosecond)
+	}
+	c.last = now
+	return now
+}
+
 type randomIDs struct{}
 
 func (randomIDs) NewID() string {

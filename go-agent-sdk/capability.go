@@ -13,7 +13,7 @@ func resourcePresent(raw json.RawMessage) bool {
 	return len(bytes.TrimSpace(raw)) > 0 && !bytes.Equal(bytes.TrimSpace(raw), []byte("null"))
 }
 
-var runtimeToolNames = map[string]bool{"spawn_agent": true, "send_input": true, "wait_agents": true, "close_agent": true, "inspect_agent": true, "read_agent_result": true, "read_artifact": true, "read_context": true, "read_verdicts": true}
+var runtimeToolNames = map[string]bool{"spawn_agent": true, "send_input": true, "wait_agents": true, "wait_capability": true, "close_agent": true, "inspect_agent": true, "read_agent_result": true, "read_artifact": true, "read_context": true, "read_verdicts": true}
 
 type runtimeTool struct{ spec ToolDefinition }
 
@@ -27,6 +27,7 @@ func runtimeTools() []Tool {
 		effect                    Effect
 	}{
 		{"spawn_agent", "Delegate a bounded task to an allowed child role. Returns a durable child receipt.", `{"type":"object","properties":{"command_id":{"type":"string","minLength":1},"role":{"type":"object","properties":{"id":{"type":"string","minLength":1},"version":{"type":"string","minLength":1}},"required":["id","version"],"additionalProperties":false},"task":{"type":"string","minLength":1},"seed_mode":{"enum":["isolated","fork_projection"]},"evidence":{"type":"array","maxItems":32,"items":{"type":"object"}},"budget":{"type":"object"},"resource_limits":{}},"required":["role","task"],"additionalProperties":false}`, Idempotent},
+		{"wait_capability", "Wait for named capability evidence from any run in this tree; timeout does not cancel producers. Timeout is an integer nanosecond duration.", `{"type":"object","properties":{"requires":{"type":"array","minItems":1,"maxItems":128,"items":{"type":"string"}},"timeout":{"type":"integer","minimum":0,"maximum":9223372036854775807}},"required":["requires"],"additionalProperties":false}`, Idempotent},
 		{"send_input", "Durably enqueue guidance for a direct child. This does not approve tools or imply processing.", `{"type":"object","properties":{"target":{"type":"string","minLength":1},"text":{"type":"string","minLength":1}},"required":["target","text"],"additionalProperties":false}`, Idempotent},
 		{"wait_agents", "Wait for any or all direct children to terminate; timeout does not cancel them.", `{"type":"object","properties":{"targets":{"type":"array","minItems":1,"maxItems":32,"uniqueItems":true,"items":{"type":"string","minLength":1}},"mode":{"enum":["any","all"]},"timeout":{"type":"integer","minimum":0}},"required":["targets","mode"],"additionalProperties":false}`, Idempotent},
 		{"close_agent", "Request cooperative cancellation of a direct child subtree. No rollback is promised.", `{"type":"object","properties":{"target":{"type":"string","minLength":1}},"required":["target"],"additionalProperties":false}`, Idempotent},
@@ -38,7 +39,14 @@ func runtimeTools() []Tool {
 	}
 	out := make([]Tool, 0, len(defs))
 	for _, d := range defs {
-		out = append(out, runtimeTool{ToolDefinition{Name: d.name, Version: runtimeVersion, Description: d.description, Schema: runtimeSchema(d.name, json.RawMessage(d.schema)), Effect: d.effect}})
+		schema := json.RawMessage(d.schema)
+		if d.name == "spawn_agent" {
+			var object map[string]any
+			_ = json.Unmarshal(schema, &object)
+			object["properties"].(map[string]any)["requires"] = map[string]any{"type": "array", "maxItems": 128, "items": map[string]any{"type": "string"}}
+			schema, _ = json.Marshal(object)
+		}
+		out = append(out, runtimeTool{ToolDefinition{Name: d.name, Version: runtimeVersion, Description: d.description, Schema: runtimeSchema(d.name, schema), Effect: d.effect}})
 	}
 	return out
 }
@@ -82,7 +90,7 @@ func normalizeDelegation(p DelegationPolicy) (DelegationPolicy, error) {
 func addRuntimeRefs(d *AgentDefinition, artifacts bool) {
 	names := []string{}
 	if d.Delegation.Enabled {
-		names = []string{"spawn_agent", "send_input", "wait_agents", "close_agent", "inspect_agent", "read_agent_result"}
+		names = []string{"spawn_agent", "send_input", "wait_agents", "wait_capability", "close_agent", "inspect_agent", "read_agent_result"}
 	}
 	if artifacts {
 		names = append(names, "read_artifact")
@@ -226,6 +234,20 @@ func (e *Engine) visibleArtifact(st State, r Run, id string) (Artifact, bool) {
 				return a, ok && stored == a
 			}
 		}
+	}
+	// A forked child sees a projection of its ancestors' context, including
+	// artifact manifests they received; those artifacts stay readable for the
+	// descendant (same scope, same tree). Without this a child that follows a
+	// parent's "stored as artifact <id>" reference hits a fatal capability fault.
+	for oid, seen := r.ParentRunID, 0; oid != "" && seen < 64; seen++ {
+		anc, ok := st.Runs[oid]
+		if !ok || anc.Scope != r.Scope || rootID(anc) != rootID(r) {
+			break
+		}
+		if a, ok := e.visibleArtifact(st, anc, id); ok {
+			return a, true
+		}
+		oid = anc.ParentRunID
 	}
 	for _, oid := range r.Operations {
 		op := st.Operations[oid]

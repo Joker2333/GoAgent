@@ -45,9 +45,12 @@ func TestMemoryLimits(t *testing.T) {
 		}
 	})
 	t.Run("tool ID", func(t *testing.T) {
+		// An oversized id is never retained. It is repaired with a short
+		// synthetic one (see TestMalformedToolCallIDsAreRepaired) rather than
+		// refused, so the invariant is that nothing over the limit survives.
 		call := `{"tool_calls":[{"index":0,"id":"` + strings.Repeat("x", maxIdentityBytes+1) + `","function":{"name":"f","arguments":"{}"}}]}`
 		result, err := fixtureModel(t, chunk(call, "tool_calls")+sse("[DONE]")).Generate(context.Background(), request(), nil)
-		if err == nil || result.Complete || len(result.Calls) != 0 {
+		if err != nil || len(result.Calls) != 1 || result.Calls[0].ID == "" || len(result.Calls[0].ID) > maxIdentityBytes || strings.Contains(result.Calls[0].ID, "xxxx") {
 			t.Fatalf("result %+v, err %v", result, err)
 		}
 	})

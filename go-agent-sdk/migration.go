@@ -76,6 +76,12 @@ func migrationHistoryOwner(r Run) string {
 
 func upgradeStateV02(st *State) error {
 	defaults := NewState()
+	if err := ValidateCapabilityState(*st); err != nil {
+		return err
+	}
+	if st.Capabilities == nil {
+		st.Capabilities = defaults.Capabilities
+	}
 	if st.Sessions == nil {
 		st.Sessions = defaults.Sessions
 	}

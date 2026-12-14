@@ -285,3 +285,76 @@ func TestV02BuiltinNestedSchemasAndReservedNames(t *testing.T) {
 		t.Fatal("host overrode reserved runtime action")
 	}
 }
+
+// A forked child that follows a parent's "stored as artifact" reference must
+// be able to read it: the parent's artifacts are inherited evidence for the
+// descendant, while unrelated same-scope artifacts stay private.
+func TestV02DescendantReadsAncestorArtifacts(t *testing.T) {
+	c, _, _ := contextTestController(t, "")
+	artifacts := &contextArtifactFixture{}
+	c.engine.cfg.Artifacts = artifacts
+	caps := contextTestCaps()
+	caps.ContextWindowTokens = 7000
+	c.engine.cfg.ModelCapabilities["main"] = caps
+	var parent Artifact
+	var child Run
+	if err := c.engine.cfg.Store.Update(context.Background(), func(st *State) error {
+		r := st.Runs[c.run.ID]
+		r.Messages = contextTestHistory()
+		r.Definition.Tools = []ToolRef{{"read_artifact", "1"}}
+		var err error
+		parent, err = artifacts.Put(context.Background(), r.Scope, "text/plain", []byte("parent evidence"))
+		if err != nil {
+			return err
+		}
+		st.Artifacts[parent.ID] = parent
+		// The parent received the artifact inside a tool message.
+		r.Messages = append(r.Messages, Message{ID: "t-parent", Role: "tool", Artifacts: []Artifact{parent}})
+		r.Messages[len(r.Messages)-1].OperationID = "op-parent"
+		st.Runs[r.ID] = r
+		// A forked child in the same scope/tree, with no artifact of its own.
+		child = clone(r)
+		child.ID = "run-child"
+		child.ParentRunID = r.ID
+		child.RootRunID = r.ID
+		child.Messages = []Message{{ID: "c1", Role: "user", Text: "stored as artifact " + parent.ID}}
+		child.Operations = nil
+		child.Queue = nil
+		child.State = Running
+		st.Runs[child.ID] = child
+		st.AgentLinks[child.ID] = AgentLink{ParentRunID: r.ID, ChildRunID: child.ID}
+		return nil
+	}); err != nil {
+		t.Fatal(err)
+	}
+	gateway, err := newToolGateway(runtimeTools(), AuthorizerFunc(allowAll), c.engine.cfg.Clock, c.engine.cfg.IDs, 0)
+	if err != nil {
+		t.Fatal(err)
+	}
+	c.engine.gateway = gateway
+	call := orchestrationV02Call("read", "read_artifact", map[string]any{"id": parent.ID, "length": 64})
+	op, err := gateway.prepare(context.Background(), child, call)
+	if err != nil {
+		t.Fatal(err)
+	}
+	res, err := c.engine.readArtifact(context.Background(), child, op)
+	if err != nil || len(res.JSON) == 0 {
+		t.Fatalf("descendant could not read the ancestor's artifact: %v", err)
+	}
+	// An unrelated same-scope artifact remains invisible to the child.
+	secret, err := artifacts.Put(context.Background(), child.Scope, "text/plain", []byte("other task"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err = c.engine.cfg.Store.Update(context.Background(), func(st *State) error { st.Artifacts[secret.ID] = secret; return nil }); err != nil {
+		t.Fatal(err)
+	}
+	call = orchestrationV02Call("private", "read_artifact", map[string]any{"id": secret.ID})
+	op, err = gateway.prepare(context.Background(), child, call)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if _, err = c.engine.readArtifact(context.Background(), child, op); err == nil || asRuntimeError(err, "").Code != "capability" {
+		t.Fatal("unrelated artifact leaked to the descendant", err)
+	}
+}

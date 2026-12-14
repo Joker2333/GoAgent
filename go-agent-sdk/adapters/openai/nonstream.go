@@ -414,18 +414,32 @@ func DecodeNonStreamResponse(data []byte) (out agent.ModelResponse, err error) {
 		// A length terminal often contains incomplete function arguments. Do not
 		// parse or publish them, but complete usage can independently be settled.
 		settle()
-		return out, &agent.RuntimeError{Code: "provider_error", Message: "openai: response terminated without successful content"}
+		re := &agent.RuntimeError{Code: "provider_error", Message: "openai: response terminated without successful content"}
+		if choice.Finish == "length" && message.Content != nil {
+			re.Partial = *message.Content // hosts may stitch a continuation
+		}
+		return out, re
 	}
 	if len(calls) > maxCalls || choice.Finish == "tool_calls" && len(calls) == 0 || choice.Finish == "stop" && len(calls) != 0 {
 		return out, protocol("finish reason does not match native tool calls")
 	}
 	ids := make(map[string]bool)
-	for _, call := range calls {
-		if call.Type != "function" || strings.TrimSpace(call.ID) == "" || len(call.ID) > maxIdentityBytes || ids[call.ID] || strings.TrimSpace(call.Function.Name) == "" || len(call.Function.Name) > maxIdentityBytes || !validJSON([]byte(call.Function.Arguments)) {
+	for index, call := range calls {
+		if call.Type != "function" || strings.TrimSpace(call.Function.Name) == "" || len(call.Function.Name) > maxIdentityBytes || !validJSON([]byte(call.Function.Arguments)) {
 			return out, protocol("invalid native tool call")
 		}
-		ids[call.ID] = true
-		out.Calls = append(out.Calls, agent.ToolCall{ID: call.ID, Name: call.Function.Name, Arguments: json.RawMessage(call.Function.Arguments)})
+		id := strings.TrimSpace(call.ID)
+		// A missing, oversized or repeated id is repaired rather than
+		// refused: it only pairs a call with its result inside this one
+		// conversation, and both ends are written here. See stream.go.
+		for n := 0; id == "" || len(id) > maxIdentityBytes || ids[id]; n++ {
+			id = fmt.Sprintf("gen-%d", index)
+			if n > 0 {
+				id = fmt.Sprintf("%s-%d", id, n)
+			}
+		}
+		ids[id] = true
+		out.Calls = append(out.Calls, agent.ToolCall{ID: id, Name: call.Function.Name, Arguments: json.RawMessage(call.Function.Arguments)})
 	}
 	if message.Content != nil {
 		out.Text = *message.Content

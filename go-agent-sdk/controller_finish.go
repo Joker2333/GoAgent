@@ -5,9 +5,41 @@ import (
 	"encoding/json"
 	"errors"
 	"fmt"
+	"strings"
 )
 
+// largeOutputNoticePrefix starts the text that stands in for a result too
+// large to keep inline; the result itself is the artifact named after it.
+const largeOutputNoticePrefix = "large tool output stored as artifact "
+
+// ResultText returns the answer of a finished run in full. A run's final
+// answer larger than the inline limit is stored as an artifact and its place
+// holds the notice; a host that reads the answer as data (a task's JSON
+// deliverable) must get the answer, not the notice — an explore in the first
+// unattended soak delivered 8.8 KB of answer and was thrown away as "no
+// complete JSON object found".
+func (e *Engine) ResultText(ctx context.Context, scope Scope, res Result) (Result, error) {
+	if !strings.HasPrefix(res.Text, largeOutputNoticePrefix) || len(res.Artifacts) == 0 || e == nil || e.cfg.Artifacts == nil {
+		return res, nil
+	}
+	b, err := e.cfg.Artifacts.Get(ctx, scope, res.Artifacts[len(res.Artifacts)-1])
+	if err != nil {
+		return res, err
+	}
+	var stored struct {
+		Text string          `json:"text"`
+		JSON json.RawMessage `json:"json,omitempty"`
+	}
+	if err := json.Unmarshal(b, &stored); err != nil {
+		return res, err
+	}
+	out := res
+	out.Text, out.JSON = stored.Text, stored.JSON
+	return out, nil
+}
+
 func (c *controller) finish(state RunState, reason StopReason, result Result) error {
+	result = c.engine.adaptResult(result)
 	if len(result.Text)+len(result.JSON) > c.engine.cfg.MaxInlineBytes && c.engine.cfg.Artifacts != nil {
 		limited, err := c.limitResult(ToolResult{Text: result.Text, JSON: result.JSON})
 		if err != nil {
@@ -49,6 +81,7 @@ func (c *controller) finish(state RunState, reason StopReason, result Result) er
 		r.Reason = reason
 		r.Pending = nil
 		r.Result = clone(result)
+		publishCapabilities(st, r)
 		for _, a := range result.Artifacts {
 			st.Artifacts[a.ID] = a
 		}
@@ -99,7 +132,7 @@ func (c *controller) limitResult(r ToolResult) (ToolResult, error) {
 	if err != nil {
 		return ToolResult{}, err
 	}
-	r.Text = fmt.Sprintf("large tool output stored as artifact %s (%d bytes, sha256 %s)", a.ID, a.Size, a.SHA256)
+	r.Text = fmt.Sprintf(largeOutputNoticePrefix+"%s (%d bytes, sha256 %s)", a.ID, a.Size, a.SHA256)
 	r.JSON = nil
 	r.Artifacts = append(r.Artifacts, a)
 	return r, nil

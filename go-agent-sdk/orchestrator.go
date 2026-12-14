@@ -73,6 +73,10 @@ func boundedChildResult(st State, r Run) ChildResult {
 	return out
 }
 func waitReady(st State, w WaitRecord, now time.Time) (WaitResult, bool) {
+	if w.Kind == WaitCapability {
+		result, ready := capabilityWaitReady(st, w, now)
+		return WaitResult{TimedOut: result.TimedOut}, ready
+	}
 	result := WaitResult{}
 	complete := 0
 	for _, id := range w.Targets {
@@ -95,8 +99,12 @@ func waitReady(st State, w WaitRecord, now time.Time) (WaitResult, bool) {
 // effects). Operation segments may legitimately predate a pause/recovery resume.
 func ownedWaitOperation(st State, r Run, w WaitRecord) (Operation, error) {
 	op, exists := st.Operations[w.OperationID]
-	if w.RunID != r.ID || w.Automatic || w.OperationID == "" || !exists || op.ID != w.OperationID || op.RunID != r.ID || op.Scope != r.Scope || op.Kind != RuntimeControl || op.Tool != (ToolRef{Name: "wait_agents", Version: "1"}) || op.RootRunID != rootID(r) || op.ParentRunID != r.ParentRunID || op.GrantID != r.GrantID || op.CallID == "" {
-		return Operation{}, fault("invariant", "persistent wait has no matching internal wait_agents owner")
+	name := "wait_agents"
+	if w.Kind == WaitCapability {
+		name = "wait_capability"
+	}
+	if w.RunID != r.ID || w.Automatic || w.OperationID == "" || !exists || op.ID != w.OperationID || op.RunID != r.ID || op.Scope != r.Scope || op.Kind != RuntimeControl || op.Tool != (ToolRef{Name: name, Version: "1"}) || op.RootRunID != rootID(r) || op.ParentRunID != r.ParentRunID || op.GrantID != r.GrantID || op.CallID == "" {
+		return Operation{}, fault("invariant", "persistent wait has no matching internal wait owner")
 	}
 	listed := false
 	for _, id := range r.Operations {
@@ -105,8 +113,15 @@ func ownedWaitOperation(st State, r Run, w WaitRecord) (Operation, error) {
 			break
 		}
 	}
-	var spec WaitSpec
-	if !listed || json.Unmarshal(op.Arguments, &spec) != nil || spec.Mode != w.Mode || !reflect.DeepEqual(spec.Targets, w.Targets) {
+	valid := false
+	if w.Kind == WaitCapability {
+		var spec CapabilityWaitSpec
+		valid = json.Unmarshal(op.Arguments, &spec) == nil && reflect.DeepEqual(normalizeCaps(spec.Requires), w.Requires)
+	} else {
+		var spec WaitSpec
+		valid = json.Unmarshal(op.Arguments, &spec) == nil && spec.Mode == w.Mode && reflect.DeepEqual(spec.Targets, w.Targets)
+	}
+	if !listed || !valid {
 		return Operation{}, fault("invariant", "persistent wait differs from its admitted operation")
 	}
 	matched := false
@@ -209,6 +224,7 @@ func (e *Engine) applyRuntime(st *State, parent *Run, op Operation) (ToolResult,
 		if err := json.Unmarshal(op.Arguments, &spec); err != nil {
 			return ToolResult{}, false, err
 		}
+		spec.Requires = normalizeCaps(spec.Requires)
 		if spec.SeedMode == "" {
 			spec.SeedMode = SeedIsolated
 		}
@@ -306,16 +322,27 @@ func (e *Engine) applyRuntime(st *State, parent *Run, op Operation) (ToolResult,
 		if err := checkHistoryLimits(*st, child, e.cfg.Limits); err != nil {
 			return ToolResult{}, false, err
 		}
+		if len(spec.Requires) > 0 {
+			result, ready := capabilitiesReady(*st, child, spec.Requires)
+			if !ready {
+				child.State = Waiting
+				st.Waits[id] = WaitRecord{RunID: id, Kind: WaitCapability, Requires: clone(spec.Requires), Automatic: true}
+			} else {
+				capabilityNotice(&child, result)
+			}
+		}
 		st.Runs[id] = child
 		st.Sessions[sessionID] = SessionRecord{ID: sessionID, Scope: child.Scope, AgentID: role.ID, AgentVersion: role.Version, ActiveRun: id}
 		st.AgentLinks[id] = AgentLink{ParentRunID: parent.ID, ChildRunID: id, OperationID: op.ID}
 		st.Grants[grant.ID] = grant
 		initBudgetAccount(st, child, now)
-		st.WakeIntents[id] = WakeIntent{RunID: id, Epoch: child.ExecutionEpoch}
+		if child.State != Waiting {
+			st.WakeIntents[id] = WakeIntent{RunID: id, Epoch: child.ExecutionEpoch}
+		}
 		tree.TotalSpawns++
 		tree.Version++
 		st.Trees[rootID(*parent)] = tree
-		receipt := toolJSON(ChildReceipt{ParentRunID: parent.ID, ChildRunID: id, OperationID: op.ID, State: Created})
+		receipt := toolJSON(ChildReceipt{ParentRunID: parent.ID, ChildRunID: id, OperationID: op.ID, State: child.State})
 		if spec.CommandID != "" {
 			st.Commands[commandKey] = CommandReceipt{Digest: op.Digest, OperationID: op.ID, Result: clone(receipt)}
 		}
@@ -359,6 +386,28 @@ func (e *Engine) applyRuntime(st *State, parent *Run, op Operation) (ToolResult,
 		st.Inboxes[a.Target] = append(queue, msg)
 		appendEvent(st, target, "message_accepted", "", e.cfg.Clock, op.ID, "")
 		return toolJSON(msg), false, nil
+	case "wait_capability":
+		var spec CapabilityWaitSpec
+		if err := json.Unmarshal(op.Arguments, &spec); err != nil {
+			return ToolResult{}, false, err
+		}
+		spec.Requires = normalizeCaps(spec.Requires)
+		if len(spec.Requires) == 0 || spec.Timeout < 0 {
+			return ToolResult{}, false, fault("capability_wait", "requires must contain a nonblank capability and timeout must be nonnegative")
+		}
+		result, ready := capabilitiesReady(*st, *parent, spec.Requires)
+		if ready {
+			return toolJSON(result), false, nil
+		}
+		w := WaitRecord{RunID: parent.ID, OperationID: op.ID, Kind: WaitCapability, Requires: spec.Requires}
+		if spec.Timeout > 0 {
+			w.Deadline = now.Add(spec.Timeout)
+		}
+		st.Waits[parent.ID] = w
+		if err := transition(parent, Waiting); err != nil {
+			return ToolResult{}, false, err
+		}
+		return ToolResult{}, true, nil
 	case "wait_agents":
 		var spec WaitSpec
 		if err := json.Unmarshal(op.Arguments, &spec); err != nil {
@@ -662,6 +711,7 @@ func (c *controller) finishStoppedWait(state RunState, reason StopReason, result
 		r.Reason = reason
 		r.Pending = nil
 		r.Result = clone(result)
+		publishCapabilities(st, r)
 		for _, a := range result.Artifacts {
 			st.Artifacts[a.ID] = a
 		}
@@ -722,6 +772,13 @@ func (c *controller) settleWait() (bool, error) {
 		if !ready {
 			return ErrConflict
 		}
+		var caps CapabilityWaitResult
+		if w.Kind == WaitCapability {
+			caps, _ = capabilityWaitReady(*st, current, c.engine.cfg.Clock.Now())
+			if w.OperationID == "" {
+				capabilityNotice(r, caps)
+			}
+		}
 		if w.OperationID != "" {
 			op, err := ownedWaitOperation(*st, *r, current)
 			if err != nil {
@@ -732,12 +789,15 @@ func (c *controller) settleWait() (bool, error) {
 			}
 			op.State = Succeeded
 			op.Result = toolJSON(result)
+			if w.Kind == WaitCapability {
+				op.Result = toolJSON(caps)
+			}
 			for _, v := range result.Results {
 				op.Result.Artifacts = append(op.Result.Artifacts, v.Artifacts...)
 			}
 			op.UpdatedAt = c.engine.cfg.Clock.Now()
 			st.Operations[op.ID] = op
-		} else if w.Drain == "" {
+		} else if w.Drain == "" && w.Kind != WaitCapability {
 			b, _ := json.Marshal(result)
 			artifacts := []Artifact{}
 			for _, child := range result.Results {

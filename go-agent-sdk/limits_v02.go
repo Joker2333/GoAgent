@@ -3,6 +3,12 @@ package agent
 import "encoding/json"
 
 func checkStateBytes(st State, limits RuntimeLimits) error {
+	if err := ValidateCapabilityState(st); err != nil {
+		return err
+	}
+	if err := ValidateTreeContextState(st); err != nil {
+		return err
+	}
 	if limits.MaxStateBytes <= 0 {
 		return nil
 	}

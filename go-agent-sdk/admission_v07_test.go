@@ -157,3 +157,82 @@ func TestV07StopDiagnostics(t *testing.T) {
 		}
 	}
 }
+
+// A model that emits schema-invalid arguments gets the batch rejected with a
+// precise message, no effect, and may correct itself within MaxReplans; the
+// run must not die at prepare time with a kernel schema fault.
+func TestV07AdmissionFeedsBackSchemaInvalidArguments(t *testing.T) {
+	var sent, dispatch atomic.Int32
+	schema := json.RawMessage(`{"type":"object","properties":{"cmd":{"type":"string","minLength":1}},"required":["cmd"],"additionalProperties":false}`)
+	tool := ToolFunc{Spec: ToolDefinition{Name: "bounded", Version: "1", Effect: NonIdempotent, Schema: schema, MaxResultBytes: 1000}, Func: func(context.Context, ToolExecution) (ToolResult, error) {
+		dispatch.Add(1)
+		return ToolResult{Text: "observed"}, nil
+	}}
+	model := ModelFunc(func(_ context.Context, r ModelRequest, _ func(ModelDelta) error) (ModelResponse, error) {
+		switch sent.Add(1) {
+		case 1:
+			return v07Response(ToolCall{ID: "bad", Name: "bounded", Arguments: json.RawMessage(`{"cmd":123,"extra":true}`)}), nil
+		case 2:
+			if !strings.Contains(r.Instructions, "arguments violate the tool schema") || !strings.Contains(r.Instructions, "no calls executed") {
+				t.Error("missing schema rejection feedback")
+			}
+			return v07Response(ToolCall{ID: "good", Name: "bounded", Arguments: json.RawMessage(`{"cmd":"ls"}`)}), nil
+		}
+		return ModelResponse{Complete: true, Text: "done", Usage: Usage{InputTokens: 10, OutputTokens: 2}}, nil
+	})
+	e, s := newTestEngine(t, EngineConfig{Models: map[string]Model{"main": model}, Tools: []Tool{tool}}, AgentDefinition{Tools: []ToolRef{{"bounded", "1"}}, DecisionAdmission: DecisionAdmissionPolicy{MaxCalls: 4, MaxReplans: 2}})
+	b := await(t, start(t, s, Input{Goal: "test", Budget: Budget{Tokens: 100000}}))
+	if b.Run.State != Completed || dispatch.Load() != 1 {
+		t.Fatalf("schema slip should be corrected, not fatal: state=%s reason=%s dispatch=%d", b.Run.State, b.Run.Reason, dispatch.Load())
+	}
+	qs, err := e.Requests(context.Background(), b.Run.ID, testScope)
+	if err != nil {
+		t.Fatal(err)
+	}
+	var rejected int
+	for _, q := range qs {
+		if q.DecisionRejection.Code == "decision_arguments_invalid" {
+			rejected++
+		}
+	}
+	if rejected != 1 {
+		t.Fatalf("expected one recorded schema rejection, got %d", rejected)
+	}
+	// Exhausting MaxReplans on persistent invalid arguments suspends cleanly.
+	sent.Store(0)
+	var dispatch2 atomic.Int32
+	stubborn := ModelFunc(func(context.Context, ModelRequest, func(ModelDelta) error) (ModelResponse, error) {
+		return v07Response(ToolCall{ID: "bad", Name: "bounded", Arguments: json.RawMessage(`{"nope":1}`)}), nil
+	})
+	_, s2 := newTestEngine(t, EngineConfig{Models: map[string]Model{"main": stubborn}, Tools: []Tool{tool}}, AgentDefinition{Tools: []ToolRef{{"bounded", "1"}}, DecisionAdmission: DecisionAdmissionPolicy{MaxCalls: 4, MaxReplans: 1}})
+	b2 := await(t, start(t, s2, Input{Goal: "test", Budget: Budget{Tokens: 100000}}))
+	if b2.Run.State != Suspended || b2.Run.Reason != ReasonContext || dispatch2.Load() != 0 || b2.Run.Counters.ModelRequests != 2 {
+		t.Fatalf("persistent schema slips: state=%s reason=%s requests=%d", b2.Run.State, b2.Run.Reason, b2.Run.Counters.ModelRequests)
+	}
+}
+
+func TestV07SchemaViolationFeedbackIsPrecise(t *testing.T) {
+	var sent atomic.Int32
+	schema := json.RawMessage(`{"type":"object","properties":{"cmd":{"type":"string"},"timeout":{"type":"integer","minimum":1}},"required":["cmd"],"additionalProperties":false}`)
+	tool := ToolFunc{Spec: ToolDefinition{Name: "bounded", Version: "1", Effect: NonIdempotent, Schema: schema, MaxResultBytes: 1000}, Func: func(context.Context, ToolExecution) (ToolResult, error) {
+		return ToolResult{Text: "observed"}, nil
+	}}
+	var feedback string
+	model := ModelFunc(func(_ context.Context, r ModelRequest, _ func(ModelDelta) error) (ModelResponse, error) {
+		if sent.Add(1) == 1 {
+			return v07Response(ToolCall{ID: "bad", Name: "bounded", Arguments: json.RawMessage(`{"cmd":"ls","timeout":2.5,"zzz":1}`)}), nil
+		}
+		feedback = r.Instructions
+		return ModelResponse{Complete: true, Text: "done", Usage: Usage{InputTokens: 10, OutputTokens: 2}}, nil
+	})
+	_, s := newTestEngine(t, EngineConfig{Models: map[string]Model{"main": model}, Tools: []Tool{tool}}, AgentDefinition{Tools: []ToolRef{{"bounded", "1"}}, DecisionAdmission: DecisionAdmissionPolicy{MaxCalls: 4, MaxReplans: 2}})
+	await(t, start(t, s, Input{Goal: "test", Budget: Budget{Tokens: 100000}}))
+	for _, want := range []string{"'/timeout'", "want integer", "additional properties 'zzz' not allowed"} {
+		if !strings.Contains(feedback, want) {
+			t.Fatalf("feedback lacks %q: %q", want, feedback)
+		}
+	}
+	if strings.Contains(feedback, "agent-runtime.invalid") {
+		t.Fatalf("feedback leaks the opaque schema url: %q", feedback)
+	}
+}

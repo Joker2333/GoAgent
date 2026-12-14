@@ -47,7 +47,7 @@ func (c *controller) consume(op Operation) error {
 		return c.fail(ReasonDenied, op.Result.Error)
 	}
 	if op.State == FailedKnown {
-		if recoverableFailure(c.run.Definition, op) {
+		if recoverableFailure(c.run.Definition, op) || recoverableControlRejection(c.run.Definition, op) {
 			// The failure stays FailedKnown in the ledger (observed above, with
 			// the error text in the tool message); the model reads the observed
 			// negative result and decides the next step.
@@ -56,6 +56,33 @@ func (c *controller) consume(op Operation) error {
 		return c.fail(ReasonTool, op.Result.Error)
 	}
 	return nil
+}
+
+// recoverableControlRejection reports whether a failed runtime-control
+// operation is a delegation-policy rejection the model itself can correct:
+// spawning a role the policy does not allow, exceeding a depth or spawn
+// quota, messaging a closed child or overfilling an inbox. Such a rejection
+// says nothing about the health of the runtime, so for a role that opted into
+// decision admission it is returned as a tool observation ("role is not
+// allowed to spawn") and the next decision may pick an allowed role or
+// proceed alone. Ending the run here discarded every paid call of a
+// long-lived tree over one malformed request.
+//
+// Only policy codes qualify. Infrastructure outcomes (stopped trees, seed or
+// decode faults, conflicts, authorization, verification and host control)
+// keep their fatal or suspended semantics, and a role without decision
+// admission keeps the original fail-closed behavior. The bound is the
+// tree's control-operation and tool-operation budgets plus the host's
+// progress watchdogs; this never grants a capability.
+func recoverableControlRejection(d AgentDefinition, op Operation) bool {
+	if op.Kind != RuntimeControl || op.Purpose != "" || op.Result.Error == nil || d.DecisionAdmission.MaxReplans <= 0 {
+		return false
+	}
+	switch op.Result.Error.Code {
+	case "capability", "role", "depth_limit", "spawn_limit", "inbox_limit", "closed":
+		return true
+	}
+	return false
 }
 
 // recoverableFailure reports whether a FailedKnown operation may be consumed
@@ -93,8 +120,10 @@ func (c *controller) observePrepared(out ioResult) error {
 		return err
 	}
 	var admissionErr error
+	recordedStop := ""
 	if err := c.commit("operation_prepared", out.op.ID, "", func(st *State, r *Run) error {
 		if admissionErr = budgetAdmitOperation(st, *r, out.op.ID, out.op.Kind == RuntimeControl); admissionErr != nil {
+			recordedStop = st.StopIntents[r.ID]
 			return admissionErr
 		}
 		tree := st.Trees[rootID(*r)]
@@ -129,6 +158,9 @@ func (c *controller) observePrepared(out ioResult) error {
 				if err := c.rejectHostCommand(admissionErr); err != nil {
 					return err
 				}
+			}
+			if recordedStop != "" {
+				return c.applyRecordedStop(recordedStop)
 			}
 			return c.suspend(ReasonBudget, admissionErr.Error(), "")
 		}

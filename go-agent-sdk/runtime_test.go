@@ -444,3 +444,17 @@ func TestMemoryStoreRollbackAndCopies(t *testing.T) {
 		t.Fatal("mutable store view")
 	}
 }
+
+// The default clock never steps back inside one engine, even when two
+// readings land in the same wall-clock tick or the host clock is corrected.
+func TestMonotonicClockNeverMovesBackwards(t *testing.T) {
+	c := &monotonicClock{}
+	prev := c.Now()
+	for i := 0; i < 20000; i++ {
+		now := c.Now()
+		if !now.After(prev) {
+			t.Fatalf("reading %d did not advance: %v then %v", i, prev, now)
+		}
+		prev = now
+	}
+}

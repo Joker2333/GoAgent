@@ -47,6 +47,7 @@ type Store struct {
 	db               *storeConn // Pin data_version to one SQLite connection.
 	pool             *sql.DB
 	lock             *fileLock
+	path             string
 	closed           bool
 	claimed          bool
 	cache            agent.State
@@ -144,7 +145,7 @@ func OpenWithOptions(path string, options Options) (*Store, error) {
 		return nil, err
 	}
 	ok = true
-	return &Store{db: &storeConn{conn}, pool: db, lock: lock}, nil
+	return &Store{db: &storeConn{conn}, pool: db, lock: lock, path: canonical}, nil
 }
 
 // New is an alias for Open.
@@ -276,6 +277,14 @@ func decodeState(data []byte, version int) (agent.State, error) {
 	if version == schemaVersion {
 		required = append(required, "context_views", "compactions", "agent_links", "grants", "waits", "inboxes", "wake_intents", "trees", "stop_intents", "commands", "budget_accounts", "reservations")
 	}
+	// Optional for pre-capability schema-2 snapshots; if present it is a real
+	// persisted container, not permission to silently reconstruct a corrupt one.
+	if _, present := fields["capabilities"]; present {
+		required = append(required, "capabilities")
+	}
+	if _, present := fields["tree_contexts"]; present {
+		required = append(required, "tree_contexts")
+	}
 	for _, name := range required {
 		value := strings.TrimSpace(string(fields[name]))
 		if !strings.HasPrefix(value, "{") {
@@ -285,6 +294,12 @@ func decodeState(data []byte, version int) (agent.State, error) {
 	var s agent.State
 	if err := json.Unmarshal(data, &s); err != nil {
 		return agent.State{}, fmt.Errorf("decode sqlite state: %w", err)
+	}
+	if err := agent.ValidateCapabilityState(s); err != nil {
+		return agent.State{}, fmt.Errorf("invalid sqlite capability state: %w", err)
+	}
+	if err := agent.ValidateTreeContextState(s); err != nil {
+		return agent.State{}, fmt.Errorf("invalid sqlite tree context state: %w", err)
 	}
 	return s, nil
 }
@@ -378,6 +393,16 @@ func writeState(ctx context.Context, tx *sql.Tx, state agent.State) error {
 
 // Durable reports that successful updates are committed with WAL/FULL syncing.
 func (*Store) Durable() bool { return true }
+
+// Path is the canonical database file this store owns: symlink and relative
+// aliases resolve to it. It lets a host tell two sessions' ledgers apart
+// without reaching into the store.
+func (s *Store) Path() string {
+	if s == nil {
+		return ""
+	}
+	return s.path
+}
 
 // Acquire binds this Store object to a single Engine. The core Engine should
 // call this optional hook before recovery, in addition to Open's path/process

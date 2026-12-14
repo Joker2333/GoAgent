@@ -30,6 +30,7 @@ type Engine struct {
 	schedulerStopOnce sync.Once
 	schedulerErr      error
 	runErrors         map[RunID]error
+	rootCtxMu         sync.RWMutex // guards rootContexts; ioContext reads it without e.mu (lock order: e.mu -> rootCtxMu)
 	rootContexts      map[RunID]context.Context
 	observerSignals   observerSignals
 	executionWatches  map[RunID]executionWatch
@@ -46,7 +47,7 @@ func NewEngine(cfg EngineConfig) (*Engine, error) {
 		}
 	}
 	if gatewayNil(cfg.Clock) {
-		cfg.Clock = realClock{}
+		cfg.Clock = &monotonicClock{}
 	}
 	if gatewayNil(cfg.IDs) {
 		cfg.IDs = randomIDs{}
@@ -419,7 +420,9 @@ func (s *Session) Start(ctx context.Context, in Input) (*RunHandle, error) {
 	if duplicate {
 		return e.handleLocked(run.ID, run.SegmentID), nil
 	}
+	e.rootCtxMu.Lock()
 	e.rootContexts[run.ID] = ctx
+	e.rootCtxMu.Unlock()
 	return e.launchLocked(ctx, run), nil
 }
 func (s *Session) Run(ctx context.Context, in Input) (Boundary, error) {
@@ -564,6 +567,23 @@ func (e *Engine) Signal(ctx context.Context, id RunID, sig Signal) (*RunHandle, 
 		}
 		previousReason := r.Reason
 		delete(st.StopIntents, r.ID)
+		if sig.Kind == SignalContinue && previousReason == ReasonContext {
+			// An authenticated host that inspected a context suspension and
+			// explicitly continues asserts the cause was repaired. Lift the
+			// failure cooldown so this resume really retries context repair:
+			// the unchanged history would otherwise reproduce the same source
+			// digest and re-suspend on the same request without one attempt.
+			// The per-run summary request budget is not replenished here.
+			r.CompactionFailures = 0
+			r.CompactionSkipDigest = ""
+			// The same for a decision the admission kept rejecting: the limit
+			// counts consecutive rejections, and a host that continues the run
+			// after the limit was reached asks for one more bounded round.
+			// Without this the next attempt re-suspended on the very first
+			// decision and the tree only ever waited for the wall clock.
+			r.AdmissionRetryCount = 0
+			r.AdmissionFeedback = ""
+		}
 		if sig.Kind == SignalContinue && previousReason == ReasonPause {
 			for cid, child := range st.Runs {
 				if cid != r.ID && descendant(*st, cid, r.ID) && child.State == Suspended && child.Reason == ReasonPause {
@@ -607,7 +627,9 @@ func (e *Engine) Signal(ctx context.Context, id RunID, sig Signal) (*RunHandle, 
 	if duplicate {
 		return e.handleLocked(id, receipt.SegmentID), nil
 	}
+	e.rootCtxMu.Lock()
 	e.rootContexts[run.ID] = ctx
+	e.rootCtxMu.Unlock()
 	for _, cid := range resumedChildren {
 		e.rootContexts[cid] = ctx
 	}

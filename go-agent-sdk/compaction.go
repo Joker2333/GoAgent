@@ -192,6 +192,9 @@ func (c *controller) contextSnapshot(req ModelRequest, st State, p ContextPolicy
 		PinnedMessageIDs: clone(c.run.PinnedMessageIDs), Capabilities: c.engine.cfg.ModelCapabilities[req.Model],
 		CompressorCapabilities: c.engine.cfg.ModelCapabilities[model], CompressorModel: model,
 		Estimator: c.engine.cfg.TokenEstimator, Compressor: c.engine.cfg.Compressor, DisableMicrocompaction: c.engine.cfg.Artifacts == nil}
+	if host := extractTreeContext(req.Messages); len(host) > 0 {
+		s.Estimator = treeContextEstimator{base: s.Estimator, host: host}
+	}
 	s.SourceDigest = digest(s.Messages)
 	for _, m := range st.Inboxes[c.run.ID] {
 		if m.Delivered && !m.Processed {
@@ -297,6 +300,7 @@ func (c *controller) prepareMainContext(req *ModelRequest) (bool, error) {
 	// Each micro body needs at most one write and one install. The bound scales
 	// with the immutable source, not an unbounded retry loop or fixed four passes.
 	maxPasses := 2*len(c.run.Messages) + 8
+	host := extractTreeContext(req.Messages)
 	for pass := 0; pass < maxPasses; pass++ {
 		st, e := c.state()
 		if e != nil {
@@ -315,6 +319,7 @@ func (c *controller) prepareMainContext(req *ModelRequest) (bool, error) {
 			return true, c.suspend(ReasonContext, e.Error(), "")
 		}
 		req.Messages = clone(plan.Messages)
+		overlayTreeContext(req, host)
 		req.ContextViewID = c.run.ContextViewID
 		req.ContextRevision = s.ViewRevision
 		if !p.Enabled || plan.Action == "none" {
@@ -382,7 +387,20 @@ func (c *controller) prepareMainContext(req *ModelRequest) (bool, error) {
 				if plan.EstimatedInputTokens <= plan.CapacityTokens {
 					return false, nil
 				}
-				return true, c.suspendContextPlan(plan, s, p, "summary_failure_cooldown", "compaction failure cooldown; canonical history and previous view retained")
+				msg := "compaction failure cooldown; canonical history and previous view retained"
+				// Surface the underlying cause (e.g. compaction_protocol: model
+				// answered in prose) instead of swallowing it: cooldown alone
+				// cost a full debugging cycle in proj_007.
+				var lastErr string
+				for _, q := range st.Compactions {
+					if q.RunID == c.run.ID && q.Error != nil {
+						lastErr = q.Error.Message
+					}
+				}
+				if lastErr != "" {
+					msg += "; last failure: " + lastErr
+				}
+				return true, c.suspendContextPlan(plan, s, p, "summary_failure_cooldown", msg)
 			}
 			cycle := c.contextCycle(st)
 			attempts, _ := contextCycleCounts(st, c.run.ID, cycle)
@@ -453,11 +471,15 @@ func (c *controller) launchCompaction(input CompactionInput, plan ContextPlan, c
 	req.Model = input.Model
 	req.Purpose = "compact"
 	req.Tools = nil
-	req.MaxOutputTokens = input.MaxOutputTokens
-	req.Snapshot = c.stepSnapshot()
-	req.ContextViewID = c.run.ContextViewID
-	req.ContextRevision = input.Snapshot.ViewRevision
+	// The policy's summary bound is only the default output room. A host
+	// compressor may ask for more: a reasoning model spends part of the room
+	// before the summary appears, and a summary asked for exactly the bound
+	// came back cut off ("terminated with length") until the run had nothing
+	// left but to suspend. Never more than the compressor model declares. The
+	// accepted summary is still bounded by the policy, independently of this.
+	// Planning sizes the batch against this same room (compactionOutputRoom).
 	caps := input.Snapshot.CompressorCapabilities
+	req.MaxOutputTokens = compactionOutputRoom(req, input, caps)
 	p, err := normalizeContextPolicy(c.run.Definition.Context, input.Snapshot.Capabilities)
 	if err != nil {
 		return true, err
@@ -466,10 +488,16 @@ func (c *controller) launchCompaction(input CompactionInput, plan ContextPlan, c
 	if err != nil {
 		return true, c.suspend(ReasonContext, err.Error(), "")
 	}
+	// Estimated before the kernel's bookkeeping fields are attached: the
+	// estimator counts the whole request as JSON, the step snapshot is never
+	// sent to the model, and planning counts the request without it.
 	estimate, err := c.estimateRequest(req)
 	if err != nil {
 		return true, err
 	}
+	req.Snapshot = c.stepSnapshot()
+	req.ContextViewID = c.run.ContextViewID
+	req.ContextRevision = input.Snapshot.ViewRevision
 	if estimate > capacity {
 		return true, c.suspend(ReasonContext, "structured compaction request exceeds compressor capacity", "")
 	}

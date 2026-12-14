@@ -52,6 +52,11 @@ type RuntimeError struct {
 	Code      string `json:"code"`
 	Message   string `json:"message"`
 	Retryable bool   `json:"retryable"`
+	// Partial carries the text already emitted when a response was cut off by
+	// the output token limit (finish_reason=length). Not serialized: receipts
+	// keep comparing on Code/Message; the field exists so a host can stitch a
+	// continuation instead of regenerating from scratch. Empty otherwise.
+	Partial string `json:"-"`
 }
 
 func (e *RuntimeError) Error() string      { return e.Code + ": " + e.Message }
@@ -475,6 +480,7 @@ type Result struct {
 	Completeness string          `json:"completeness"`
 	Verification string          `json:"verification"`
 	Error        *RuntimeError   `json:"error,omitempty"`
+	Produces     []string        `json:"produces,omitempty"`
 }
 type Run struct {
 	RunV02
@@ -543,15 +549,17 @@ type Event struct {
 // update + audit persistence and defensive copies, not leak mutable references.
 type State struct {
 	StateV02
-	Sessions   map[string]SessionRecord    `json:"sessions"`
-	Runs       map[RunID]Run               `json:"runs"`
-	Operations map[OperationID]Operation   `json:"operations"`
-	Requests   map[RequestID]RequestRecord `json:"requests"`
-	Artifacts  map[string]Artifact         `json:"artifacts"`
-	Signals    map[string]SignalReceipt    `json:"signals"`
-	Boundaries map[SegmentID]Boundary      `json:"boundaries"`
-	Events     []Event                     `json:"events"`
-	NextCursor Cursor                      `json:"next_cursor"`
+	Sessions     map[string]SessionRecord      `json:"sessions"`
+	Runs         map[RunID]Run                 `json:"runs"`
+	Operations   map[OperationID]Operation     `json:"operations"`
+	Requests     map[RequestID]RequestRecord   `json:"requests"`
+	Artifacts    map[string]Artifact           `json:"artifacts"`
+	Signals      map[string]SignalReceipt      `json:"signals"`
+	Boundaries   map[SegmentID]Boundary        `json:"boundaries"`
+	Events       []Event                       `json:"events"`
+	NextCursor   Cursor                        `json:"next_cursor"`
+	Capabilities map[string][]CapabilityRecord `json:"capabilities,omitempty"`
+	TreeContexts map[RunID]map[string]string   `json:"tree_contexts,omitempty"`
 }
 
 func NewState() State {

@@ -14,10 +14,17 @@ import (
 // names. Unspecified tools are NonIdempotent regardless of server annotations.
 // Namespace and Version are required. Reassembly after server changes requires
 // a new Client and a new host-owned Version; no server version is trusted here.
+//
+// Allow, when non-nil, is the host's complete exposure allowlist: only those
+// remote tools are materialized, every allowed name must be offered by the
+// server, and only allowed tools count against MaxTools — a server with a
+// large catalog (REA advertises 285) is usable while the host exposes a
+// reviewed subset. Effects may still name tools outside Allow.
 type ToolOptions struct {
 	Namespace string
 	Version   string
 	Effects   map[string]agent.Effect
+	Allow     map[string]bool
 }
 
 type remoteTool struct {
@@ -50,6 +57,12 @@ func (c *Client) Tools(ctx context.Context, opts ToolOptions) ([]agent.Tool, err
 		}
 		effects[name] = effect
 	}
+	allow := opts.Allow
+	for name := range allow {
+		if !safeSegment(name) {
+			return nil, fmt.Errorf("mcp: unsafe remote name %q in host allowlist", name)
+		}
+	}
 	c.mu.Lock()
 	first := !c.discoveryStarted
 	if first {
@@ -57,7 +70,7 @@ func (c *Client) Tools(ctx context.Context, opts ToolOptions) ([]agent.Tool, err
 	}
 	c.mu.Unlock()
 	if first {
-		list, err := c.discover(ctx)
+		list, err := c.discover(ctx, allow)
 		c.mu.Lock()
 		c.discovered = list
 		c.discoveryErr = err
@@ -86,6 +99,9 @@ func (c *Client) Tools(ctx context.Context, opts ToolOptions) ([]agent.Tool, err
 	out := make([]agent.Tool, 0, len(c.discovered))
 	for _, remote := range c.discovered {
 		known[remote.Name] = true
+		if allow != nil && !allow[remote.Name] {
+			continue // offered by the server, not exposed by the host
+		}
 		effect := agent.NonIdempotent
 		if explicit, ok := effects[remote.Name]; ok {
 			effect = explicit
@@ -106,6 +122,11 @@ func (c *Client) Tools(ctx context.Context, opts ToolOptions) ([]agent.Tool, err
 			return nil, fmt.Errorf("mcp: host Effects references undiscovered tool %q", name)
 		}
 	}
+	for name := range allow {
+		if !known[name] {
+			return nil, fmt.Errorf("mcp: host allowlist references undiscovered tool %q", name)
+		}
+	}
 	return out, nil
 }
 func safeSegment(s string) bool {
@@ -120,12 +141,18 @@ func safeSegment(s string) bool {
 	}
 	return true
 }
-func (c *Client) discover(ctx context.Context) ([]remoteTool, error) {
+
+// discover reads the whole catalog once. allow, when non-nil, is the host's
+// exposure allowlist: only allowed tools count against MaxTools, so a large
+// server catalog is bounded by what the host exposes rather than by what the
+// server advertises. Every offered name is still returned so the caller can
+// tell "not offered" from "not allowed".
+func (c *Client) discover(ctx context.Context, allow map[string]bool) ([]remoteTool, error) {
 	var all []remoteTool
 	names := map[string]bool{}
 	cursors := map[string]bool{}
 	cursor := ""
-	total := 0
+	total, exposed := 0, 0
 	for page := 0; page < c.cfg.MaxPages; page++ {
 		c.mu.Lock()
 		stale := c.stale
@@ -169,8 +196,11 @@ func (c *Client) discover(ctx context.Context) ([]remoteTool, error) {
 			}
 			names[remote.Name] = true
 			all = append(all, remote)
-			if len(all) > c.cfg.MaxTools {
-				return nil, errors.New("mcp: tool count exceeds limit")
+			if allow == nil || allow[remote.Name] {
+				exposed++
+				if exposed > c.cfg.MaxTools {
+					return nil, errors.New("mcp: tool count exceeds limit")
+				}
 			}
 		}
 		if result.NextCursor == nil {

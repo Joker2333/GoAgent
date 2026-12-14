@@ -204,6 +204,66 @@ func (g *ToolGateway) resolve(def AgentDefinition, name string) (ToolRef, gatewa
 	return ref, entry, nil
 }
 
+// validateArguments checks raw model arguments exactly the way prepare does
+// (host normalization, canonical JSON, schema validation) without creating an
+// operation. Decision admission uses it to feed an invalid call back to the
+// model as a rejected batch instead of letting prepare raise a kernel fault
+// that ends the run.
+func (g *ToolGateway) validateArguments(def AgentDefinition, call ToolCall) error {
+	_, entry, err := g.resolve(def, call.Name)
+	if err != nil {
+		// Unavailable/forbidden tools keep their existing path (admission's
+		// decision_tool_unavailable, or prepare's deny/fail).
+		return nil
+	}
+	args := gatewayBytes(call.Arguments)
+	if entry.definition.Normalize != nil {
+		if args, err = gatewayNormalize(entry.definition.Normalize, args); err != nil {
+			return err
+		}
+	}
+	doc, _, err := gatewayJSON(args)
+	if err != nil {
+		return err
+	}
+	if err := entry.schema.Validate(doc); err != nil {
+		return fmt.Errorf("%s", describeSchemaViolation(err))
+	}
+	return nil
+}
+
+// describeSchemaViolation flattens a jsonschema validation error into the
+// leaf causes only ("at /timeout: type: expected integer, but got number"),
+// dropping the root "validation failed with <schema url>" line that carries
+// no information a model can act on. Bounded so feedback stays a single line.
+func describeSchemaViolation(err error) string {
+	var ve *jsonschema.ValidationError
+	if !errors.As(err, &ve) {
+		return err.Error()
+	}
+	var leaves []string
+	var walk func(e *jsonschema.ValidationError)
+	walk = func(e *jsonschema.ValidationError) {
+		if len(e.Causes) == 0 {
+			if line := strings.TrimSpace(e.Error()); line != "" {
+				leaves = append(leaves, line)
+			}
+			return
+		}
+		for _, c := range e.Causes {
+			walk(c)
+		}
+	}
+	walk(ve)
+	if len(leaves) == 0 {
+		return err.Error()
+	}
+	if len(leaves) > 3 {
+		leaves = append(leaves[:3], "…")
+	}
+	return strings.Join(leaves, "; ")
+}
+
 func (g *ToolGateway) prepare(ctx context.Context, run Run, call ToolCall) (Operation, error) {
 	return g.preparePurpose(ctx, run, call, "")
 }

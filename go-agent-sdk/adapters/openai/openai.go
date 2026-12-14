@@ -26,8 +26,10 @@ import (
 	"net/http"
 	"net/url"
 	"strings"
+	"time"
 
 	agent "github.com/Joker2333/GoAgent/go-agent-sdk"
+	"github.com/Joker2333/GoAgent/go-agent-sdk/internal/streamidle"
 )
 
 // Config configures an immutable, concurrently usable Model. BaseURL defaults to
@@ -42,14 +44,34 @@ type Config struct {
 	Model      string
 	Client     *http.Client
 	MaxRetries int
+	// DisableThinking asks a reasoning-capable compatible server not to
+	// reason before answering ("thinking": {"type": "disabled"}, the parameter
+	// DeepSeek- and GLM-style servers accept). It is sent only when set: other
+	// servers reject unknown fields. For a summarizer this is exactly right —
+	// a compaction summary does not need a chain of thought, and reasoning
+	// models spent the whole output budget on one and returned the summary
+	// cut off. Callers must know their server accepts the field.
+	DisableThinking bool
+	// StreamIdleTimeout bounds how long a streaming response may deliver no
+	// bytes before the attempt is abandoned. A gateway that accepted the
+	// request and then went silent would otherwise hold the run until the
+	// overall request deadline. The failure is reported as a retryable
+	// provider error (the class of a failed transport attempt), never as a
+	// caller cancellation and never with a partial result. Keep it below the
+	// request deadline or it never fires; a reasoning server that streams no
+	// reasoning tokens can legitimately stay silent for minutes before its
+	// first byte. Zero (the default) installs no idle bound.
+	StreamIdleTimeout time.Duration
 }
 
 // Model implements agent.Model using net/http, with no provider SDK.
 type Model struct {
-	endpoint string
-	apiKey   string
-	model    string
-	client   *http.Client
+	endpoint          string
+	apiKey            string
+	model             string
+	client            *http.Client
+	disableThinking   bool
+	streamIdleTimeout time.Duration
 }
 
 var _ agent.Model = (*Model)(nil)
@@ -70,6 +92,9 @@ func New(cfg Config) (*Model, error) {
 	if strings.ContainsAny(cfg.APIKey, "\r\n") {
 		return nil, fmt.Errorf("openai: APIKey contains an invalid header character")
 	}
+	if cfg.StreamIdleTimeout < 0 {
+		return nil, fmt.Errorf("openai: StreamIdleTimeout must not be negative")
+	}
 	u.Path = strings.TrimRight(u.Path, "/") + "/chat/completions"
 	u.RawPath = ""
 	client := cfg.Client
@@ -78,7 +103,7 @@ func New(cfg Config) (*Model, error) {
 	}
 	copyClient := *client
 	copyClient.CheckRedirect = func(*http.Request, []*http.Request) error { return http.ErrUseLastResponse }
-	return &Model{endpoint: u.String(), apiKey: cfg.APIKey, model: cfg.Model, client: &copyClient}, nil
+	return &Model{endpoint: u.String(), apiKey: cfg.APIKey, model: cfg.Model, client: &copyClient, disableThinking: cfg.DisableThinking, streamIdleTimeout: cfg.StreamIdleTimeout}, nil
 }
 
 // HTTPError classifies a failed HTTP attempt. Retryable is true only for 429 and
@@ -116,7 +141,17 @@ func (m *Model) Generate(ctx context.Context, req agent.ModelRequest, emit func(
 	if err != nil {
 		return result, err
 	}
-	hreq, err := http.NewRequestWithContext(ctx, http.MethodPost, m.endpoint, bytes.NewReader(body))
+	// With an idle bound the request gets its own cancellable context: the
+	// idle timer cancels it (which closes the body and unblocks the read)
+	// while the caller's ctx stays untouched, so the adapter can tell the two
+	// apart. Without the bound nothing changes.
+	reqCtx := ctx
+	var idleCancel context.CancelFunc
+	if m.streamIdleTimeout > 0 {
+		reqCtx, idleCancel = context.WithCancel(ctx)
+		defer idleCancel()
+	}
+	hreq, err := http.NewRequestWithContext(reqCtx, http.MethodPost, m.endpoint, bytes.NewReader(body))
 	if err != nil {
 		return result, err
 	}
@@ -137,9 +172,14 @@ func (m *Model) Generate(ctx context.Context, req agent.ModelRequest, emit func(
 	hresp, err := m.client.Do(hreq)
 	if err != nil {
 		if ctx.Err() != nil {
-			err = ctx.Err()
+			return result, ctx.Err()
 		}
-		return result, err
+		// A failed attempt is classified, not passed through: hosts retry a
+		// class, and the raw transport error (`Post "…": EOF`) reached the
+		// ledger as an unclassified provider error that ended runs a second
+		// attempt would have carried. The non-stream adapter already reports
+		// this class the same way.
+		return result, &agent.RuntimeError{Code: "provider_error", Message: "openai: HTTP transport failed", Retryable: true}
 	}
 	defer hresp.Body.Close()
 	result.ProviderRequestID = hresp.Header.Get("X-Request-Id")
@@ -173,7 +213,19 @@ func (m *Model) Generate(ctx context.Context, req agent.ModelRequest, emit func(
 	if parseErr != nil || mediaType != "text/event-stream" {
 		return result, protocol("expected text/event-stream response")
 	}
-	err = readStream(ctx, hresp.Body, &result, emit)
+	var idle *streamidle.Reader
+	streamBody := io.Reader(hresp.Body)
+	if idleCancel != nil {
+		idle = streamidle.New(hresp.Body, m.streamIdleTimeout, idleCancel)
+		streamBody = idle
+	}
+	err = readStream(ctx, streamBody, &result, emit)
+	if idle != nil && idle.TimedOut() && ctx.Err() == nil {
+		// The provider accepted the request and then stopped sending bytes.
+		// Reported like a failed transport attempt: a class a host may retry,
+		// never a caller cancellation and never a partial result.
+		return result, &agent.RuntimeError{Code: "provider_error", Message: fmt.Sprintf("openai: HTTP transport failed: stream idle for %s with no bytes from the provider", m.streamIdleTimeout), Retryable: true}
+	}
 	if err != nil && ctx.Err() != nil {
 		err = ctx.Err()
 	}
@@ -214,6 +266,12 @@ type wireRequest struct {
 	StreamOptions struct {
 		IncludeUsage bool `json:"include_usage"`
 	} `json:"stream_options"`
+	Thinking *wireThinking `json:"thinking,omitempty"`
+}
+
+// wireThinking is the DeepSeek/GLM-style reasoning switch.
+type wireThinking struct {
+	Type string `json:"type"`
 }
 
 type wireMessage struct {
@@ -253,6 +311,9 @@ func (m *Model) requestBody(req agent.ModelRequest) ([]byte, error) {
 		return nil, invalidRequest("MaxOutputTokens cannot be negative")
 	}
 	w := wireRequest{Model: model, MaxTokens: req.MaxOutputTokens, N: 1, Stream: true, Messages: make([]wireMessage, 0, len(req.Messages)+1)}
+	if m.disableThinking {
+		w.Thinking = &wireThinking{Type: "disabled"}
+	}
 	w.StreamOptions.IncludeUsage = true
 	if req.Instructions != "" {
 		text := req.Instructions

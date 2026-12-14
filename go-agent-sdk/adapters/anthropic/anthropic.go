@@ -16,14 +16,17 @@ import (
 	"bytes"
 	"context"
 	"encoding/json"
+	"errors"
 	"fmt"
 	"io"
 	"mime"
 	"net/http"
 	"net/url"
 	"strings"
+	"time"
 
 	agent "github.com/Joker2333/GoAgent/go-agent-sdk"
+	"github.com/Joker2333/GoAgent/go-agent-sdk/internal/streamidle"
 )
 
 // Config is copied by New. BaseURL defaults to https://api.anthropic.com/v1;
@@ -42,12 +45,18 @@ type Config struct {
 	Client     *http.Client
 	MaxRetries int
 	APIVersion string
+	// StreamIdleTimeout bounds how long a streaming response may deliver no
+	// bytes before the attempt is abandoned (the openai adapter documents the
+	// same knob). The failure is reported as a retryable provider error, the
+	// class of a failed transport attempt. Zero installs no idle bound.
+	StreamIdleTimeout time.Duration
 }
 
 // Model implements agent.Model without a provider SDK.
 type Model struct {
 	endpoint, apiKey, model, version string
 	client                           *http.Client
+	streamIdleTimeout                time.Duration
 }
 
 var _ agent.Model = (*Model)(nil)
@@ -72,6 +81,9 @@ func New(cfg Config) (*Model, error) {
 	if !validHeader(cfg.APIKey) || !validHeader(version) || strings.TrimSpace(version) == "" {
 		return nil, fmt.Errorf("anthropic: APIKey or APIVersion contains invalid header characters")
 	}
+	if cfg.StreamIdleTimeout < 0 {
+		return nil, fmt.Errorf("anthropic: StreamIdleTimeout must not be negative")
+	}
 	u.Path = strings.TrimRight(u.Path, "/") + "/messages"
 	u.RawPath = ""
 	client := cfg.Client
@@ -80,7 +92,7 @@ func New(cfg Config) (*Model, error) {
 	}
 	copyClient := *client
 	copyClient.CheckRedirect = func(*http.Request, []*http.Request) error { return http.ErrUseLastResponse }
-	return &Model{endpoint: u.String(), apiKey: cfg.APIKey, model: cfg.Model, version: version, client: &copyClient}, nil
+	return &Model{endpoint: u.String(), apiKey: cfg.APIKey, model: cfg.Model, version: version, client: &copyClient, streamIdleTimeout: cfg.StreamIdleTimeout}, nil
 }
 
 func validHeader(s string) bool {
@@ -106,8 +118,18 @@ func (e *HTTPError) Error() string {
 
 type transportError struct{ cause error }
 
-func (e *transportError) Error() string { return "anthropic: HTTP transport failed" }
+func (e *transportError) Error() string { return ErrTransportFailed.Error() }
 func (e *transportError) Unwrap() error { return e.cause }
+func (e *transportError) Is(target error) bool {
+	return target == ErrTransportFailed
+}
+
+// ErrTransportFailed marks a failed HTTP attempt (connection, TLS, EOF before
+// headers). The adapter never retries; a host matches it with errors.Is to
+// decide whether another attempt is worth recording. It is exported because
+// the cairn retry layer classifies failures by error identity, and a
+// transport failure is the class most worth retrying.
+var ErrTransportFailed = errors.New("anthropic: HTTP transport failed")
 
 // Generate emits display-only text; tool arguments and calls are not emitted.
 func (m *Model) Generate(ctx context.Context, req agent.ModelRequest, emit func(agent.ModelDelta) error) (result agent.ModelResponse, err error) {
@@ -126,7 +148,16 @@ func (m *Model) Generate(ctx context.Context, req agent.ModelRequest, emit func(
 	if err != nil {
 		return result, err
 	}
-	hreq, err := http.NewRequestWithContext(ctx, http.MethodPost, m.endpoint, bytes.NewReader(body))
+	// With an idle bound the request gets its own cancellable context: the
+	// idle timer cancels it (closing the body and unblocking the read) while
+	// the caller's ctx stays untouched. Without the bound nothing changes.
+	reqCtx := ctx
+	var idleCancel context.CancelFunc
+	if m.streamIdleTimeout > 0 {
+		reqCtx, idleCancel = context.WithCancel(ctx)
+		defer idleCancel()
+	}
+	hreq, err := http.NewRequestWithContext(reqCtx, http.MethodPost, m.endpoint, bytes.NewReader(body))
 	if err != nil {
 		return result, invalidRequest("cannot construct HTTP request")
 	}
@@ -181,7 +212,20 @@ func (m *Model) Generate(ctx context.Context, req agent.ModelRequest, emit func(
 	if parseErr != nil || media != "text/event-stream" {
 		return result, protocol("expected text/event-stream response")
 	}
-	err = readStream(ctx, resp.Body, &result, emit)
+	var idle *streamidle.Reader
+	streamBody := io.Reader(resp.Body)
+	if idleCancel != nil {
+		idle = streamidle.New(resp.Body, m.streamIdleTimeout, idleCancel)
+		streamBody = idle
+	}
+	err = readStream(ctx, streamBody, &result, emit)
+	if idle != nil && idle.TimedOut() && ctx.Err() == nil {
+		// The provider accepted the request and then stopped sending bytes:
+		// a failed attempt, not a caller cancellation and not a partial
+		// result. Reported in the same retryable class as a transport
+		// failure so a host records a new attempt before retrying.
+		return result, &agent.RuntimeError{Code: "provider_error", Message: fmt.Sprintf("anthropic: HTTP transport failed: stream idle for %s with no bytes from the provider", m.streamIdleTimeout), Retryable: true}
+	}
 	if err != nil && ctx.Err() != nil {
 		err = ctx.Err()
 	}

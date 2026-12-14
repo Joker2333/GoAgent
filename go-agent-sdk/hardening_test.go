@@ -292,3 +292,37 @@ func TestInvalidSupervisorVerdictsSuspend(t *testing.T) {
 		})
 	}
 }
+
+// staleIO fires only past deadline+grace and only while a step is active. The
+// deadline is the one captured at launch (ioLimit); run.Budget is owned by the
+// controller goroutine and must not influence the scheduler's decision.
+func TestStaleIOWatchdogBounds(t *testing.T) {
+	now := time.Now()
+	mk := func(kind string, started time.Time, limit time.Duration) *controller {
+		return &controller{inflight: true, ioStarted: started, ioLimit: limit, activeIO: ioIdentity{kind: kind},
+			run: Run{Budget: Budget{RequestTimeout: 24 * time.Hour, ToolTimeout: 24 * time.Hour}}}
+	}
+	if mk("model", now.Add(-time.Minute), 8*time.Minute).staleIO(now) {
+		t.Fatal("fresh I/O must not be stale")
+	}
+	if mk("model", now.Add(-(8*time.Minute + staleIOGrace - time.Second)), 8*time.Minute).staleIO(now) {
+		t.Fatal("grace must be honored")
+	}
+	if !mk("model", now.Add(-(8*time.Minute + staleIOGrace + time.Second)), 8*time.Minute).staleIO(now.Add(time.Second)) {
+		t.Fatal("I/O past deadline+grace must be stale")
+	}
+	if !mk("tool", now.Add(-(4*time.Minute + staleIOGrace + time.Second)), 4*time.Minute).staleIO(now) {
+		t.Fatal("tool steps use the ToolTimeout they were launched with")
+	}
+	if !mk("lookup", now.Add(-(4*time.Minute + staleIOGrace + time.Second)), 4*time.Minute).staleIO(now) {
+		t.Fatal("every tool-class step uses the deadline it was launched with, not RequestTimeout")
+	}
+	if mk("model", now.Add(-time.Hour), 0).staleIO(now) {
+		t.Fatal("a step launched without a configured deadline is never stale")
+	}
+	idle := mk("model", now.Add(-time.Hour), time.Minute)
+	idle.inflight = false
+	if idle.staleIO(now) {
+		t.Fatal("idle controller must not be stale")
+	}
+}
