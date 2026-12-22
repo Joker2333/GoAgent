@@ -49,7 +49,7 @@ func rootID(r Run) RunID {
 func budgetFault(message string) error { return fault("budget", message) }
 
 func budgetValid(b Budget) error {
-	if b.ModelRequests < 0 || b.ToolOperations < 0 || b.Tokens < 0 || b.ActiveDuration < 0 || b.RequestTimeout < 0 || b.ToolTimeout < 0 {
+	if b.ModelRequests < 0 || b.ToolOperations < 0 || b.Tokens < 0 || b.ActiveDuration < 0 || b.RequestTimeout < 0 || b.ToolTimeout < 0 || b.WrapUpBefore < 0 {
 		return fmt.Errorf("budget values must be nonnegative")
 	}
 	return nil
@@ -445,6 +445,26 @@ func budgetRemainingDuration(st State, r Run, now time.Time) time.Duration {
 
 func budgetTimeExceeded(st State, r Run, now time.Time) bool {
 	return budgetRemainingDuration(st, r, now) <= 0
+}
+
+// wrapUpWindow reports whether the run has entered its Budget.WrapUpBefore
+// window (remaining time <= WrapUpBefore > 0). It reads the live ledger so
+// the inherited tree budget (parent deadline, ancestor active duration) is
+// honored, and returns the remaining duration for the notice text.
+func (c *controller) wrapUpWindow() (bool, time.Duration) {
+	if c.run.Budget.WrapUpBefore <= 0 || c.run.WrapUpNotified {
+		return false, 0
+	}
+	st, err := c.state()
+	if err != nil || c.stop != "" {
+		return false, 0
+	}
+	r, ok := st.Runs[c.run.ID]
+	if !ok {
+		return false, 0
+	}
+	left := budgetRemainingDuration(st, r, c.engine.cfg.Clock.Now())
+	return left > 0 && left <= c.run.Budget.WrapUpBefore, left
 }
 
 // inheritBudget deliberately does not normalize: zero means inherit the

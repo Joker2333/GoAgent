@@ -199,12 +199,29 @@ func (e *Engine) validateDefinition(d AgentDefinition) error {
 		if compact == "" {
 			compact = d.Model
 		}
-		if e.cfg.Models[compact] == nil {
-			return fmt.Errorf("missing compressor model %q", compact)
-		}
-		caps := e.cfg.ModelCapabilities[compact]
-		if caps.ContextWindowTokens <= 0 || caps.MaxOutputTokens <= 0 || caps.ProtocolFingerprint == "" {
-			return fmt.Errorf("compressor requires explicit model capabilities")
+		if d.Context.MicrocompactOnly {
+			if e.cfg.Artifacts == nil {
+				return fmt.Errorf("microcompact_only context requires an ArtifactStore")
+			}
+		} else {
+			if e.cfg.Models[compact] == nil {
+				return fmt.Errorf("missing compressor model %q", compact)
+			}
+			caps := e.cfg.ModelCapabilities[compact]
+			if caps.ContextWindowTokens <= 0 || caps.MaxOutputTokens <= 0 || caps.ProtocolFingerprint == "" {
+				return fmt.Errorf("compressor requires explicit model capabilities")
+			}
+			// A reasoning reserve is an explicit host promise that the
+			// compressor can emit summary+reasoning in one response; if the
+			// declared output cannot hold both, the reserve would be silently
+			// clipped and the summary starved again — refuse up front. Without
+			// a reserve the legacy behavior stands: the summary is simply
+			// bounded by what the model emits (compactionOutputRoom caps it).
+			if d.Context.ReasoningTokens > 0 {
+				if need := int64(d.Context.MaxSummaryTokens) + int64(d.Context.ReasoningTokens); need > int64(caps.MaxOutputTokens) {
+					return fmt.Errorf("context policy: max_summary_tokens+reasoning_tokens (%d) exceed compressor model %q output (%d); raise its MaxOutputTokens or lower the reserves", need, compact, caps.MaxOutputTokens)
+				}
+			}
 		}
 		if d.Context.RequireProtocolEstimator {
 			for _, model := range []string{d.Model, compact} {

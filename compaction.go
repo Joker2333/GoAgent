@@ -7,7 +7,6 @@ import (
 	"encoding/hex"
 	"encoding/json"
 	"fmt"
-	"io"
 	"strings"
 	"time"
 )
@@ -85,21 +84,84 @@ func (DefaultCompressor) ParseResponse(r ModelResponse) (ContextSummary, error) 
 	}
 	b := r.JSON
 	if len(b) == 0 {
-		b = []byte(r.Text)
+		text := []byte(r.Text)
+		_, end, ok := summaryJSONObjectSpan(text)
+		if !ok {
+			return s, fault("compaction_protocol", "summary response contains no JSON object")
+		}
+		// Exactly one object: prose around it is fine, a second object is
+		// not (it would be ambiguous which one is the summary).
+		if _, _, again := summaryJSONObjectSpan(text[end:]); again {
+			return s, fault("compaction_protocol", "summary must contain exactly one JSON object")
+		}
+		b = text[:end]
+		b = summaryJSONObject(b)
 	}
+	if len(b) == 0 {
+		return s, fault("compaction_protocol", "summary response contains no JSON object")
+	}
+	// Fences and surrounding prose are tolerated (reasoning-style models wrap
+	// their JSON); unknown fields are NOT: a summary is untrusted model output
+	// and a stray "approved"/"verification" key is an attempt to smuggle
+	// authority, not a harmless extension. Type errors name the field so the
+	// operator sees what the model actually emitted.
 	d := json.NewDecoder(bytes.NewReader(b))
 	d.DisallowUnknownFields()
 	if err := d.Decode(&s); err != nil {
-		return s, fault("compaction_protocol", err.Error())
-	}
-	var extra any
-	if err := d.Decode(&extra); err != io.EOF {
-		return s, fault("compaction_protocol", "summary must contain exactly one JSON object")
+		return s, fault("compaction_protocol", "summary is not a valid version-1 summary object: "+err.Error())
 	}
 	if s.SchemaVersion != 1 || strings.TrimSpace(s.Summary) == "" {
 		return s, fault("compaction_protocol", "nonempty version-1 summary required")
 	}
 	return s, nil
+}
+
+// summaryJSONObjectSpan finds the first balanced top-level JSON object in
+// model text, skipping ```json fences and surrounding prose. It is a
+// tokenizer-level scan (string-aware) so braces inside JSON strings do not
+// confuse it. It returns the object's byte range; ok is false when no
+// complete object exists.
+func summaryJSONObjectSpan(text []byte) (start, end int, ok bool) {
+	inString, escaped := false, false
+	depth := 0
+	for i := 0; i < len(text); i++ {
+		c := text[i]
+		if inString {
+			if escaped {
+				escaped = false
+			} else if c == '\\' {
+				escaped = true
+			} else if c == '"' {
+				inString = false
+			}
+			continue
+		}
+		switch c {
+		case '"':
+			inString = true
+		case '{':
+			if depth == 0 {
+				start = i
+			}
+			depth++
+		case '}':
+			if depth > 0 {
+				depth--
+				if depth == 0 {
+					return start, i + 1, true
+				}
+			}
+		}
+	}
+	return 0, 0, false
+}
+
+func summaryJSONObject(text []byte) []byte {
+	s, e, ok := summaryJSONObjectSpan(text)
+	if !ok {
+		return nil
+	}
+	return text[s:e]
 }
 
 // validateSummaryReferences binds every reference to a real selected source.
@@ -312,8 +374,14 @@ func (c *controller) prepareMainContext(req *ModelRequest) (bool, error) {
 		}
 		s.ToolArtifacts = micro
 		s.DisableMicrocompaction = disableMicro
-		_, committed := contextCycleCounts(st, c.run.ID, c.contextCycle(st))
+		attempts, committed := contextCycleCounts(st, c.run.ID, c.contextCycle(st))
 		s.ContinueToTarget = committed > 0 || microProjected
+		// Model-free fallback: only once the policy allows it AND the current
+		// cycle already spent its summary attempts on failures. Never arms on
+		// a healthy path, so semantic summarization keeps priority.
+		if p.FallbackCompact && !disableMicro && attempts >= p.MaxRequestsPerCycle && c.run.CompactionFailures > 0 {
+			s.FallbackCompaction = true
+		}
 		plan, e := safeContextPlan(manager, s, p)
 		if e != nil {
 			return true, c.suspend(ReasonContext, e.Error(), "")
@@ -375,7 +443,11 @@ func (c *controller) prepareMainContext(req *ModelRequest) (bool, error) {
 			if plan.EstimatedInputTokens <= plan.CapacityTokens {
 				return false, nil
 			}
-			return true, c.suspendContextPlan(plan, s, p, "", plan.Reason)
+			reason := plan.Reason
+			if strings.TrimSpace(reason) == "" {
+				reason = blockedContextReason(s, p, plan)
+			}
+			return true, c.suspendContextPlan(plan, s, p, "", reason)
 		case "compact":
 			if plan.Compaction == nil {
 				return true, c.suspend(ReasonContext, "summary plan missing source", "")
@@ -405,7 +477,16 @@ func (c *controller) prepareMainContext(req *ModelRequest) (bool, error) {
 			cycle := c.contextCycle(st)
 			attempts, _ := contextCycleCounts(st, c.run.ID, cycle)
 			if attempts >= p.MaxRequestsPerCycle || c.run.CompactionAttempts >= p.MaxRequestsPerRun {
-				return true, c.suspendContextPlan(plan, s, p, "summary_request_limit", "summary request limit reached (cycle/run)")
+				msg := "summary request limit reached (cycle/run)"
+				// The operator must be able to tell WHY the allowed attempts
+				// were spent; "limit reached" alone hides the parse/reference
+				// error that actually consumed them.
+				for _, q := range st.Compactions {
+					if q.RunID == c.run.ID && q.Error != nil && q.Error.Message != "" {
+						msg += "; last failure: " + q.Error.Message
+					}
+				}
+				return true, c.suspendContextPlan(plan, s, p, "summary_request_limit", msg)
 			}
 			return c.launchCompaction(*plan.Compaction, plan, cycle)
 		default:
@@ -709,6 +790,67 @@ func (c *controller) observeCompaction(out ioResult, req ModelRequest) error {
 	}
 	return nil
 }
+
+// blockedContextReason produces an operator-readable explanation when the
+// planner reports "blocked" without one: it names the protection mode, the
+// protected floor against capacity, and how many groups were eligible.
+func blockedContextReason(s ContextSnapshot, p ContextPolicy, plan ContextPlan) string {
+	_, floor, _ := protectedContextFloor(s, p)
+	mode := p.ProtectionMode
+	if mode == "" {
+		mode = ContextProtectionWholeUserTurn
+	}
+	groups, _ := contextEligible(s, p)
+	// Name the escape hatch for the common agent-loop shape: ONE user message
+	// followed by many settled tool exchanges. Under whole_user_turn that turn
+	// is the entire history, so nothing is eligible; the documented opt-ins
+	// are settled_exchange protection or CompactWithinUserTurn.
+	hint := ""
+	if mode == ContextProtectionWholeUserTurn && !p.CompactWithinUserTurn {
+		// Count settled exchanges over ALL groups, not only the eligible ones:
+		// under whole_user_turn nothing is eligible, which is the whole point.
+		allGroups, _ := contextGroups(s.Messages)
+		if u, total, settled := singleUserTurnShape(s, allGroups); u == 1 && settled >= 2 {
+			hint = fmt.Sprintf(" This run is a single user turn followed by %d settled tool exchanges (%d messages); whole_user_turn protects all of it by design. Set protection_mode=settled_exchange or compact_within_user_turn=true to make older exchanges eligible.", settled, total)
+		}
+	}
+	switch {
+	case floor > plan.CapacityTokens:
+		return fmt.Sprintf("protected context under %s protection occupies ~%d of %d capacity tokens; nothing outside the protected floor is eligible, so summarization cannot make the request fit (raise the context window, lower KeepRecentTurns, or use settled_exchange protection)%s", mode, floor, plan.CapacityTokens, hint)
+	case len(groups) == 0:
+		return fmt.Sprintf("no compactable tool exchange outside the %s protected floor (keep_recent_turns=%d); the request needs ~%d tokens but capacity is %d%s", mode, p.KeepRecentTurns, plan.EstimatedInputTokens, plan.CapacityTokens, hint)
+	default:
+		return fmt.Sprintf("context blocked: request needs ~%d tokens, capacity is %d, %d group(s) eligible under %s protection but the plan could not reduce enough", plan.EstimatedInputTokens, plan.CapacityTokens, len(groups), mode)
+	}
+}
+
+// kernelUserOrigins are user-role messages the runtime itself appends. They
+// are never the operator's turn.
+var kernelUserOrigins = map[string]bool{
+	"delegation_brief": true, "agent_inbox": true, "host_inbox": true, "host_input": true,
+	"host_control_result": true, "host_tree_context": true, "child_results": true,
+	"compaction_input": true, "context_summary": true, "context_recovery": true,
+	"capability_satisfied": true, "capability_timeout": true, "runtime_wait_aborted": true,
+}
+
+// singleUserTurnShape counts real (non-kernel) user messages and settled
+// exchanges so the blocked prompt can recognize the plain agent-loop shape.
+// It only informs the message; it never changes protection.
+func singleUserTurnShape(s ContextSnapshot, groups []contextGroup) (userTurns, total, settled int) {
+	total = len(s.Messages)
+	for _, m := range s.Messages {
+		if m.Role == "user" && !kernelUserOrigins[m.Origin] {
+			userTurns++
+		}
+	}
+	for _, g := range groups {
+		if contextSettledExchange(s, g, map[MessageID]bool{}, false) {
+			settled++
+		}
+	}
+	return userTurns, total, settled
+}
+
 func (c *controller) compactionFailureBoundary(record CompactionRecord, p ContextPolicy, cause error) error {
 	st, err := c.state()
 	if err != nil {
@@ -730,6 +872,17 @@ func (c *controller) compactionFailureBoundary(record CompactionRecord, p Contex
 	}
 	capacity, err := contextCapacity(s.Capabilities, req.MaxOutputTokens, p.HeadroomTokens)
 	if err != nil || n > capacity {
+		// Over capacity: with a model-free fallback available, let the next
+		// planning pass archive old tool results instead of parking here.
+		// The fallback arms itself only when the cycle's attempts are spent
+		// (which this failure just ensured) and never fabricates a summary.
+		if p.FallbackCompact && c.engine.cfg.Artifacts != nil {
+			if _, floor, floorErr := protectedContextFloor(s, p); floorErr == nil && floor < capacity {
+				return nil
+			}
+			// Protected floor alone exceeds capacity: archiving cannot help.
+			return c.suspend(ReasonContext, "summary failed and the protected context alone exceeds capacity; archiving older results cannot make the request fit: "+cause.Error(), "")
+		}
 		return c.suspend(ReasonContext, "summary failed; previous view retained: "+cause.Error(), "")
 	}
 	// Still fits: exactly the next main request may proceed under SkipDigest.

@@ -126,6 +126,13 @@ type Budget struct {
 	Deadline       time.Time     `json:"deadline"`
 	RequestTimeout time.Duration `json:"request_timeout"`
 	ToolTimeout    time.Duration `json:"tool_timeout"`
+	// WrapUpBefore requests a soft cut before the time budget ends: once the
+	// remaining active duration / deadline is within this window, the next
+	// model request carries a "wrap up now" notice, and that one decision is
+	// the last — any tool calls it proposes are recorded as not_executed and
+	// the run completes with the model's final text (Completeness=partial).
+	// Zero keeps the hard cut (suspend/cancel at exhaustion) unchanged.
+	WrapUpBefore time.Duration `json:"wrap_up_before,omitempty"`
 }
 type Usage struct {
 	InputTokens  int64 `json:"input_tokens"`
@@ -183,6 +190,10 @@ type StepSnapshot struct {
 }
 
 type ModelRequest struct {
+	// WrapUp marks the host-announced final decision (Budget.WrapUpBefore).
+	// The strategy must treat this request as final: tool calls are recorded
+	// as not_executed instead of dispatched.
+	WrapUp   bool          `json:"wrap_up,omitempty"`
 	Snapshot *StepSnapshot `json:"step_snapshot,omitempty"`
 	RequestV02
 	ID              RequestID    `json:"id"`

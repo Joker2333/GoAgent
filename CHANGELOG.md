@@ -1,5 +1,28 @@
 # 变更记录
 
+## v0.9.1 — 推理模型压缩、单轮次智能体循环与截止收尾
+
+针对使用者接入 deepseek-chat 等推理模型时的四项反馈。新增能力全部 opt-in，默认行为不变。
+
+### 压缩（GA-1）
+
+- **`ContextPolicy.ReasoningTokens`**：为推理型压缩器的隐藏 reasoning 预留输出空间。压缩请求的输出上限变为 `MaxSummaryTokens + ReasoningTokens`（不超过模型声明输出），被接纳的摘要仍只受 `MaxSummaryTokens` 约束。设置后 `MaxSummaryTokens` 不再被模型输出截顶；`Register` 校验两者之和不超过压缩模型声明输出，否则报错指出该模型。零值保留旧行为。
+- **宽松框架、严格权威**：`DefaultCompressor.ParseResponse` 容忍 ```json 围栏与前后散文（字符串感知的首个平衡对象提取），仍拒绝未知字段（`approved`/`verification` 等越权键是走私权威，不是无害扩展）、第二个对象、`null` 与非法类型；错误文本点名违规字段。
+- **可读诊断**：`summary_request_limit` 挂起现在附带消耗掉配额的最后一次失败原文；`context_blocked` 不再出现空 prompt——按保护模式、受保护 floor 与容量给出原因。
+- **`ContextPolicy.FallbackCompact`**：本规划周期的摘要尝试全部失败后，把受保护 floor 之外的旧工具交换归档到 ArtifactStore 并替换为逐字预览 stub（年龄裁剪，同 `PruneToolResults`），不再调用模型、不伪造事实。`compactionFailureBoundary` 在装不下时让位给兜底而不是直接挂起；若 stub 后仍超容量，如实挂起并说明约束。需要 ArtifactStore。
+
+### 单用户轮次智能体循环（GA-2）
+
+默认 `whole_user_turn` 保护保持不变（契约测试覆盖）。`context_blocked` prompt 现在识别"一条真实用户消息 + 多次已结算工具交换"形态，并直接指出两条出路：`protection_mode=settled_exchange` 或 `compact_within_user_turn=true`。`MicrocompactOnly` 隐含轮次内保留，否则在常见智能体循环下永远无可归档对象。
+
+### 工具结果体积（GA-3）
+
+**`ContextPolicy.MicrocompactOnly`**：不配压缩模型也能跑上下文管理——按年龄把旧工具结果归档并替换为 stub，永不规划语义摘要。不要求 `CompressorModel` 或其能力元数据（`Register`/`ValidateAgent` 相应放行），需要 ArtifactStore。与 `FallbackCompact` 互斥。
+
+### 截止收尾（GA-4）
+
+**`Budget.WrapUpBefore`**：距活跃时长/截止时间剩余不超过该值时，下一次主请求注入"这是最后一次决策，不要调用工具"的宿主提示（每段恰好一次，跨恢复持久化）。该决策的工具调用记为 `not_executed`（保持 assistant/tool 配对），运行以模型文本完成且 `Completeness=partial`。零值保留硬切断。
+
 ## v0.9.0 — 模块搬到仓库根、许可证、能力编排与无人值守加固
 
 **破坏性布局变更**：模块从 `go-agent-sdk/` 子目录搬到仓库根，module path 由 `github.com/Joker2333/GoAgent/go-agent-sdk` 改为与仓库地址一致的 `github.com/Joker2333/GoAgent`，版本标签由 `go-agent-sdk/vX.Y.Z` 改为 `vX.Y.Z`。使用者可直接 `go get github.com/Joker2333/GoAgent@v0.9.0` 并 `import agent "github.com/Joker2333/GoAgent"`，子包路径去掉 `/go-agent-sdk` 一层（如 `github.com/Joker2333/GoAgent/adapters/sqlite`）。旧 import 路径对应的历史标签 `go-agent-sdk/v0.7.0`～`v0.8.4` 保留可用但不再更新；迁移只需全局替换 import 前缀。新增 Apache-2.0 `LICENSE`（v0.8.4 及更早版本未附带许可证文件）。

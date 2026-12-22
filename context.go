@@ -83,6 +83,27 @@ type ContextPolicy struct {
 	// artifact reference. Canonical history is never rewritten. Without an
 	// ArtifactStore this option is inert (nothing is ever dropped).
 	PruneToolResults bool `json:"prune_tool_results,omitempty"`
+	// ReasoningTokens reserves output room for a reasoning-style compressor
+	// (deepseek-chat, o-series, ...): the compaction request's output bound
+	// becomes MaxSummaryTokens + ReasoningTokens, so hidden reasoning no
+	// longer starves the visible summary JSON. The accepted summary is still
+	// bounded by MaxSummaryTokens alone. Zero keeps the legacy bound.
+	ReasoningTokens int `json:"reasoning_tokens,omitempty"`
+	// MicrocompactOnly runs context management WITHOUT a compressor model:
+	// large/old tool results are archived to the ArtifactStore and replaced by
+	// bounded verbatim previews (age-based, like PruneToolResults); semantic
+	// summarization is never planned, so no CompressorModel or compressor
+	// capabilities are required. Requires an ArtifactStore; without one it is
+	// inert. Useful for hosts whose compressor is a reasoning model that cannot
+	// reliably emit the summary JSON, or that simply never want model summaries.
+	MicrocompactOnly bool `json:"microcompact_only,omitempty"`
+	// FallbackCompact enables a model-free compaction when every summary
+	// attempt in a planning cycle has failed: the oldest settled tool
+	// exchanges beyond the protected floor are archived to the run's
+	// ArtifactStore and replaced by bounded stubs (no semantic summary, no
+	// fabricated facts). Requires an ArtifactStore; without one it is inert.
+	// Default false preserves suspend-on-summary-failure.
+	FallbackCompact bool `json:"fallback_compact,omitempty"`
 }
 
 func DefaultContextPolicy() ContextPolicy {
@@ -95,7 +116,7 @@ func DefaultContextPolicy() ContextPolicy {
 // of default. A disabled policy does not require capacity metadata.
 func normalizeContextPolicy(p ContextPolicy, caps ModelCapabilities) (ContextPolicy, error) {
 	if p.TriggerPercent < 0 || p.TargetPercent < 0 || p.HeadroomTokens < 0 || p.KeepRecentTurns < 0 || p.KeepRecentTokens < 0 ||
-		p.MaxSummaryTokens < 0 || p.MaxRequestsPerCycle < 0 || p.MaxRequestsPerRun < 0 ||
+		p.MaxSummaryTokens < 0 || p.MaxRequestsPerCycle < 0 || p.MaxRequestsPerRun < 0 || p.ReasoningTokens < 0 ||
 		p.MicrocompactThresholdBytes < 0 || p.MicrocompactPreviewBytes < 0 || p.MaxFailures < 0 || p.KeepRecentExchanges < 0 || p.MaxGroupsPerBatch < 0 {
 		return p, fmt.Errorf("context policy: negative option")
 	}
@@ -133,7 +154,11 @@ func normalizeContextPolicy(p ContextPolicy, caps ModelCapabilities) (ContextPol
 	}
 	if p.MaxSummaryTokens == 0 {
 		p.MaxSummaryTokens = d.MaxSummaryTokens
-		if caps.MaxOutputTokens > 0 && caps.MaxOutputTokens < p.MaxSummaryTokens {
+		// Legacy default: an unset summary bound follows the model's declared
+		// output so the request can always fit. Hosts that reserve reasoning
+		// room (ReasoningTokens > 0) or set MaxSummaryTokens explicitly opt out;
+		// Register then checks summary+reserve against the compressor's output.
+		if caps.MaxOutputTokens > 0 && p.ReasoningTokens <= 0 && caps.MaxOutputTokens < p.MaxSummaryTokens {
 			p.MaxSummaryTokens = caps.MaxOutputTokens
 		}
 	}
@@ -154,6 +179,9 @@ func normalizeContextPolicy(p ContextPolicy, caps ModelCapabilities) (ContextPol
 	}
 	if p.TargetPercent >= p.TriggerPercent || p.TriggerPercent > 100 || p.TargetPercent < 1 {
 		return p, fmt.Errorf("context policy: require 0 < target < trigger <= 100")
+	}
+	if p.MicrocompactOnly && p.FallbackCompact {
+		return p, fmt.Errorf("context policy: microcompact_only already excludes semantic summaries; fallback_compact is redundant")
 	}
 	if p.MaxRequestsPerCycle > p.MaxRequestsPerRun {
 		return p, fmt.Errorf("context policy: cycle summary limit cannot exceed run limit")
@@ -299,8 +327,14 @@ type ContextSnapshot struct {
 	ContinueToTarget       bool                   `json:"continue_to_target,omitempty"`
 	ToolArtifacts          map[MessageID]Artifact `json:"tool_artifacts,omitempty"`
 	DisableMicrocompaction bool                   `json:"disable_microcompaction,omitempty"`
-	Estimator              TokenEstimator         `json:"-"`
-	Compressor             Compressor             `json:"-"`
+	// FallbackCompaction is set by the controller only after every semantic
+	// summary attempt in the current cycle has failed and the policy opted
+	// into FallbackCompact. It lets the planner stub old tool results by age
+	// (like PruneToolResults) instead of suspending: no model is involved and
+	// no facts are fabricated — bodies are archived, previews are verbatim.
+	FallbackCompaction bool           `json:"fallback_compaction,omitempty"`
+	Estimator          TokenEstimator `json:"-"`
+	Compressor         Compressor     `json:"-"`
 }
 
 type ContextArtifactWrite struct {
@@ -669,8 +703,9 @@ func contextEligible(s ContextSnapshot, p ContextPolicy) ([]contextGroup, error)
 		if err != nil {
 			return nil, err
 		}
-	} else if !autonomous && !exchangeMode && p.CompactWithinUserTurn && len(groups) > 0 {
-		// Opt-in for host-driven workers (Cairn explore/colony): the brief is
+	} else if !autonomous && !exchangeMode && (p.CompactWithinUserTurn || p.MicrocompactOnly) && len(groups) > 0 {
+		// Opt-in for host-driven workers (Cairn explore/colony) and plain
+		// agent loops: the brief is
 		// ONE user message followed by an unbounded tool chain, so counting
 		// user turns never reaches KeepRecentTurns and the whole turn — the
 		// entire history — stays protected; compaction can never fire and the
@@ -696,7 +731,7 @@ func contextEligible(s ContextSnapshot, p ContextPolicy) ([]contextGroup, error)
 		// material, even if a caller forgot to pin them. The within-user-turn
 		// opt-in has the same rule: the host brief that opened the turn stays
 		// raw even when retention moved past it.
-		if (autonomous || exchangeMode || p.CompactWithinUserTurn) && !contextSettledExchange(s, g, unsafe, exchangeMode) {
+		if (autonomous || exchangeMode || p.CompactWithinUserTurn || p.MicrocompactOnly) && !contextSettledExchange(s, g, unsafe, exchangeMode) {
 			continue
 		}
 		pinned := false
@@ -712,6 +747,7 @@ func contextEligible(s ContextSnapshot, p ContextPolicy) ([]contextGroup, error)
 	}
 	return out, nil
 }
+
 func contextNewView(s ContextSnapshot) ContextView {
 	v := ContextView{RunID: s.RunID, Scope: s.Scope, GrantID: s.GrantID, Revision: s.ViewRevision + 1, SourceDigest: s.SourceDigest,
 		SourceMessageIDs: contextIDs(s.Messages), ConfigFingerprint: s.ConfigFingerprint, Configuration: s.Configuration, Replacements: map[MessageID]Message{}}
@@ -816,6 +852,12 @@ func (DefaultContextManager) Plan(s ContextSnapshot, p ContextPolicy) (ContextPl
 	}
 	if micro, handled, e := planContextMicro(s, p, groups, covered, plan); handled || e != nil {
 		return micro, e
+	}
+	if p.MicrocompactOnly {
+		// Nothing left to archive: say so plainly instead of falling into the
+		// semantic planner (which would need a compressor this host never set).
+		plan.Action, plan.Reason = "blocked", "microcompact_only: every eligible tool result is already a stub; no semantic summary is configured"
+		return plan, nil
 	}
 	return planContextSemantic(s, p, groups, covered, plan)
 }

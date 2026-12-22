@@ -369,7 +369,10 @@ func (e *Engine) normalizeAgentUsability(d AgentDefinition) (AgentDefinition, er
 }
 
 func (e *Engine) validateCapacityUsability(d AgentDefinition) error {
-	if d.Context.Enabled {
+	if d.Context.Enabled && !d.Context.MicrocompactOnly {
+		// microcompact_only never talks to a compressor model, so its capacity
+		// and registration are not required (validateDefinition checks the
+		// ArtifactStore instead).
 		model := d.Context.CompressorModel
 		if model == "" {
 			model = d.Model

@@ -10,3 +10,7 @@ artifacts/
 coverage.html
 *.test
 .DS_Store
+
+# macOS Finder duplicates ("name 2.ext")
+* 2.*
+* 2

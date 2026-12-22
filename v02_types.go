@@ -140,6 +140,9 @@ type RunV02 struct {
 	InboxDelivered       uint64                     `json:"inbox_delivered,omitempty"`
 	InboxProcessed       uint64                     `json:"inbox_processed,omitempty"`
 	DeferredFinish       *DeferredFinish            `json:"deferred_finish,omitempty"`
+	// WrapUpNotified is set when the wrap-up notice was injected, so the
+	// window is announced exactly once per run segment.
+	WrapUpNotified bool `json:"wrap_up_notified,omitempty"`
 }
 
 type RequestV02 struct {

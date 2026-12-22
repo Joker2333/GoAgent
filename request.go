@@ -4,6 +4,7 @@ import (
 	"context"
 	"encoding/json"
 	"fmt"
+	"time"
 )
 
 func (c *controller) buildRequest(purpose string, evidence *EvidenceBundle) error {
@@ -66,6 +67,13 @@ func (c *controller) buildRequest(purpose string, evidence *EvidenceBundle) erro
 		// slips are rejected even without an opt-in admission policy).
 		if c.run.AdmissionFeedback != "" {
 			r.Instructions += "\nPrevious candidate was NOT executed and NOT added as tool calls. Replan: " + c.run.AdmissionFeedback
+		}
+		if wrapUp, left := c.wrapUpWindow(); wrapUp && !c.run.WrapUpNotified {
+			// Persist the flag in the same commit that admits the request so
+			// the notice is announced exactly once per segment, including
+			// across a resume (the flag lives on the run).
+			r.Instructions += fmt.Sprintf("\nHOST TIME BUDGET NOTICE: about %s remain before the run's time budget is exhausted. This is your LAST decision: do not call tools. Reply now with your final answer, stating what was completed, what remains unfinished, and any partial results.", left.Round(time.Second))
+			r.WrapUp = true
 		}
 		if handled, err := c.prepareMainContext(&r); handled || err != nil {
 			return err

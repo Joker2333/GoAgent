@@ -3,6 +3,7 @@ package agent
 import (
 	"encoding/json"
 	"errors"
+	"strings"
 )
 
 func (c *controller) observeModel(out ioResult) error {
@@ -103,6 +104,26 @@ func (c *controller) observeModel(out ioResult) error {
 			return c.fail(ReasonProtocol, fault("protocol", "invalid or duplicate tool call"))
 		}
 		seen[call.ID] = true
+	}
+	if len(d.Calls) > 0 && req.Request.WrapUp {
+		// The host announced the last decision; tool calls would not finish
+		// inside the budget. Record them as not executed (keeping the
+		// assistant/tool pairing intact for providers) and complete with the
+		// model's own text, marked partial so nobody reads it as a full result.
+		text := strings.TrimSpace(out.response.Text)
+		if text == "" {
+			text = "run reached its time budget before completing; the final decision proposed tool calls that were not executed"
+		}
+		if err := c.commit("wrap_up_final", "", out.request, func(st *State, r *Run) error {
+			markInboxProcessed(st, r, req.Request.InboxThrough)
+			r.Messages = append(r.Messages, Message{Role: "assistant", Text: out.response.Text, ToolCalls: clone(d.Calls)})
+			r.Queue = clone(d.Calls)
+			discardQueuedCalls(r, "time budget exhausted before execution (wrap-up decision)")
+			return nil
+		}); err != nil {
+			return err
+		}
+		return c.finish(Completed, "", Result{Text: text, Completeness: "partial", Verification: "unverified"})
 	}
 	if len(d.Calls) > 0 {
 		diagnostic, err := c.decisionAdmission(req.Request, out.response, d.Calls)

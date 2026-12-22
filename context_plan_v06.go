@@ -26,7 +26,7 @@ func planContextMicro(s ContextSnapshot, p ContextPolicy, groups []contextGroup,
 			// Age-based pruning (PruneToolResults) stubs every old tool result:
 			// code reads and test output are usually 2-8 KB each, so a size-only
 			// threshold never touches the bulk of a source-audit history.
-			if !p.PruneToolResults && len(m.Text)+len(m.JSON) <= p.MicrocompactThresholdBytes {
+			if !p.PruneToolResults && !s.FallbackCompaction && !p.MicrocompactOnly && len(m.Text)+len(m.JSON) <= p.MicrocompactThresholdBytes {
 				continue
 			}
 			if _, exists := v.Replacements[m.ID]; !exists {
@@ -57,7 +57,7 @@ func planContextMicro(s ContextSnapshot, p ContextPolicy, groups []contextGroup,
 		if a.ID == "" || a.Scope != s.Scope || a.Size < 0 || a.SHA256 == "" {
 			return plan, true, fmt.Errorf("invalid stored microcompaction artifact")
 		}
-		if !p.PruneToolResults {
+		if !p.PruneToolResults && !s.FallbackCompaction && !p.MicrocompactOnly {
 			// Legacy size-gated microcompaction: one body at a time, and only
 			// when that single replacement already reduces the request.
 			replacement := microMessage(m, a, p.MicrocompactPreviewBytes, s.OperationStates[m.OperationID])
@@ -89,7 +89,7 @@ func planContextMicro(s ContextSnapshot, p ContextPolicy, groups []contextGroup,
 		}
 		v.Replacements[m.ID] = replacement
 	}
-	if p.PruneToolResults && len(v.Replacements) > baseReplacements {
+	if (p.PruneToolResults || s.FallbackCompaction || p.MicrocompactOnly) && len(v.Replacements) > baseReplacements {
 		messages, n, err := estimateContextView(s, v)
 		if err != nil {
 			return plan, true, err
@@ -358,6 +358,10 @@ func compactionOutputRoom(built ModelRequest, in CompactionInput, caps ModelCapa
 	if built.MaxOutputTokens > room {
 		room = built.MaxOutputTokens
 	}
+	// Reserve room for hidden reasoning on top of the visible summary bound.
+	// normalizeContextPolicy has already verified the sum fits the declared
+	// output, so this never exceeds caps when ReasoningTokens is configured.
+	room += in.Snapshot.Configuration.Policy.ReasoningTokens
 	if caps.MaxOutputTokens > 0 && room > caps.MaxOutputTokens {
 		room = caps.MaxOutputTokens
 	}
